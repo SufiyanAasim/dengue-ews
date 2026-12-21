@@ -1,0 +1,2004 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Dengue Outbreak Prediction & Early Warning API",
+    "description": "Leakage-proof numerical SIR/SI dengue forecasting and analysis API.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "summary": "Health",
+        "description": "Check database connectivity and return service status.",
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Health Api V1 Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/regions": {
+      "get": {
+        "summary": "List Regions",
+        "description": "Return all configured study regions and D1 limitation statements.",
+        "operationId": "list_regions_api_v1_regions_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "type": "array",
+                  "title": "Response List Regions Api V1 Regions Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/data/cases": {
+      "get": {
+        "summary": "Get Cases",
+        "description": "Return stored weekly dengue cases with provenance source_id.",
+        "operationId": "get_cases_api_v1_data_cases_get",
+        "parameters": [
+          {
+            "name": "start_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Start Date"
+            }
+          },
+          {
+            "name": "end_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "End Date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "title": "Response Get Cases Api V1 Data Cases Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/data/weather": {
+      "get": {
+        "summary": "Get Weather",
+        "description": "Return stored weekly meteorological observations.",
+        "operationId": "get_weather_api_v1_data_weather_get",
+        "parameters": [
+          {
+            "name": "start_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Start Date"
+            }
+          },
+          {
+            "name": "end_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "End Date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "title": "Response Get Weather Api V1 Data Weather Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/data/quality": {
+      "get": {
+        "summary": "Get Data Quality",
+        "description": "Return generated data quality report.",
+        "operationId": "get_data_quality_api_v1_data_quality_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Data Quality Api V1 Data Quality Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/simulate": {
+      "post": {
+        "summary": "Simulate Ode",
+        "description": "Run live Euler or RK4 ODE simulation over a validated horizon and forcing.",
+        "operationId": "simulate_ode_api_v1_simulate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Simulate Ode Api V1 Simulate Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/solver-study": {
+      "get": {
+        "summary": "Get Solver Study",
+        "description": "Return stored solver convergence study.",
+        "operationId": "get_solver_study_api_v1_solver_study_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Solver Study Api V1 Solver Study Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/solver-study/run": {
+      "post": {
+        "summary": "Run Solver Study Job",
+        "description": "Execute solver study job and record status in model_runs.",
+        "operationId": "run_solver_study_job_api_v1_solver_study_run_post",
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Run Solver Study Job Api V1 Solver Study Run Post"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calibration/{run_id}": {
+      "get": {
+        "summary": "Get Calibration Run",
+        "description": "Return stored calibration run metadata.",
+        "operationId": "get_calibration_run_api_v1_calibration__run_id__get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Calibration Run Api V1 Calibration  Run Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calibration/{run_id}/trace": {
+      "get": {
+        "summary": "Get Calibration Trace",
+        "description": "Return Golden Section Search iteration trace for a stored run.",
+        "operationId": "get_calibration_trace_api_v1_calibration__run_id__trace_get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "title": "Response Get Calibration Trace Api V1 Calibration  Run Id  Trace Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/thresholds": {
+      "post": {
+        "summary": "Compute Thresholds",
+        "description": "Compute critical transmission temperatures via Newton-Raphson and Bisection.\n\nWithout an explicit beta0 the latest calibrated forecast beta0 is used.",
+        "operationId": "compute_thresholds_api_v1_thresholds_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThresholdsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Compute Thresholds Api V1 Thresholds Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/peak": {
+      "post": {
+        "summary": "Compute Peak",
+        "description": "Locate primary incidence peak and secondary prevalence peak via Bisection.",
+        "operationId": "compute_peak_api_v1_peak_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PeakRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Compute Peak Api V1 Peak Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/burden": {
+      "post": {
+        "summary": "Compute Burden",
+        "description": "Compute Trapezoid, composite Simpson, and ODE cumulative burden + capacity duration.",
+        "operationId": "compute_burden_api_v1_burden_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BurdenRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Compute Burden Api V1 Burden Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/forecast/latest": {
+      "get": {
+        "summary": "Get Latest Forecast",
+        "description": "Return the latest persisted forecast run and its weekly predictions.",
+        "operationId": "get_latest_forecast_api_v1_forecast_latest_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Latest Forecast Api V1 Forecast Latest Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/forecast": {
+      "post": {
+        "summary": "Run Live Forecast",
+        "description": "Run a strictly causal forecast from origin over 4..12 weeks.",
+        "operationId": "run_live_forecast_api_v1_forecast_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ForecastRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Run Live Forecast Api V1 Forecast Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/scenario": {
+      "post": {
+        "summary": "Run Scenario",
+        "description": "Compare baseline vs temperature/rainfall scenario over a horizon.",
+        "operationId": "run_scenario_api_v1_scenario_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScenarioRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Run Scenario Api V1 Scenario Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/backtest/summary": {
+      "get": {
+        "summary": "Get Backtest Summary",
+        "description": "Return latest stored back-test run summary and verdict.",
+        "operationId": "get_backtest_summary_api_v1_backtest_summary_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Backtest Summary Api V1 Backtest Summary Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/backtest/origins": {
+      "get": {
+        "summary": "Get Backtest Origins",
+        "description": "Return available chronological back-test origins.",
+        "operationId": "get_backtest_origins_api_v1_backtest_origins_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "type": "array",
+                  "title": "Response Get Backtest Origins Api V1 Backtest Origins Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/backtest/compare": {
+      "get": {
+        "summary": "Compare Backtest Origin",
+        "description": "Compare causal forecast at a past origin against actual observations and baselines.",
+        "operationId": "compare_backtest_origin_api_v1_backtest_compare_get",
+        "parameters": [
+          {
+            "name": "origin",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Origin"
+            }
+          },
+          {
+            "name": "weather_mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "observed",
+                "climatology",
+                "persistence"
+              ],
+              "type": "string",
+              "default": "climatology",
+              "title": "Weather Mode"
+            }
+          },
+          {
+            "name": "horizon_weeks",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 12,
+              "minimum": 1,
+              "default": 12,
+              "title": "Horizon Weeks"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Compare Backtest Origin Api V1 Backtest Compare Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/backtest/runs/{run_id}": {
+      "get": {
+        "summary": "Get Backtest Run",
+        "description": "Return a specific stored back-test run by run_id.",
+        "operationId": "get_backtest_run_api_v1_backtest_runs__run_id__get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Backtest Run Api V1 Backtest Runs  Run Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/risk/current": {
+      "get": {
+        "summary": "Get Current Risk",
+        "description": "Return the latest persisted forecast risk level (heuristic, D12).",
+        "operationId": "get_current_risk_api_v1_risk_current_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Current Risk Api V1 Risk Current Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/methods/golden-section": {
+      "post": {
+        "summary": "Method Golden Section",
+        "description": "Run from-scratch Golden Section Search with SciPy cross-check.",
+        "operationId": "method_golden_section_api_v1_methods_golden_section_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GoldenSectionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Method Golden Section Api V1 Methods Golden Section Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/methods/bisection": {
+      "post": {
+        "summary": "Method Bisection",
+        "description": "Run from-scratch Bisection with SciPy cross-check.",
+        "operationId": "method_bisection_api_v1_methods_bisection_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BisectionMethodRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Method Bisection Api V1 Methods Bisection Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/methods/newton": {
+      "post": {
+        "summary": "Method Newton",
+        "description": "Run from-scratch Newton-Raphson with SciPy cross-check.",
+        "operationId": "method_newton_api_v1_methods_newton_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewtonMethodRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Method Newton Api V1 Methods Newton Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/methods/interpolation": {
+      "post": {
+        "summary": "Method Interpolation",
+        "description": "Run from-scratch linear or Newton divided-difference interpolation with SciPy check.",
+        "operationId": "method_interpolation_api_v1_methods_interpolation_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InterpolationMethodRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Method Interpolation Api V1 Methods Interpolation Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/methods/integration": {
+      "post": {
+        "summary": "Method Integration",
+        "description": "Run from-scratch Trapezoid or composite Simpson integration with SciPy check.",
+        "operationId": "method_integration_api_v1_methods_integration_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IntegrationMethodRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Method Integration Api V1 Methods Integration Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/methods/interpolation/dengue": {
+      "post": {
+        "summary": "Method Interpolation Dengue",
+        "description": "Demonstrate linear & Newton interpolation on a real flagged gap + Runge phenomenon.",
+        "operationId": "method_interpolation_dengue_api_v1_methods_interpolation_dengue_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InterpolationDengueRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Method Interpolation Dengue Api V1 Methods Interpolation Dengue Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/methods/ode-compare": {
+      "post": {
+        "summary": "Method Ode Compare",
+        "description": "Compare Euler vs RK4 across step sizes against SciPy DOP853 on the dengue model.",
+        "operationId": "method_ode_compare_api_v1_methods_ode_compare_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OdeCompareRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Method Ode Compare Api V1 Methods Ode Compare Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/methods/golden-section/dengue": {
+      "post": {
+        "summary": "Method Golden Dengue",
+        "description": "Run coarse unimodality scan + Golden Section Search on real dengue calibration SSE.",
+        "operationId": "method_golden_dengue_api_v1_methods_golden_section_dengue_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GoldenDengueRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Method Golden Dengue Api V1 Methods Golden Section Dengue Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/methods/thresholds-demo": {
+      "post": {
+        "summary": "Method Thresholds Demo",
+        "description": "Newton-Raphson vs Bisection on R0^2(T) - 1 = 0 with R0^2 curve and SciPy check.",
+        "operationId": "method_thresholds_demo_api_v1_methods_thresholds_demo_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThresholdsDemoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Method Thresholds Demo Api V1 Methods Thresholds Demo Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/methods/peak-bisection": {
+      "post": {
+        "summary": "Method Peak Bisection",
+        "description": "Bisection peak detection on d(incidence)/dt = 0 with SciPy brentq cross-check.",
+        "operationId": "method_peak_bisection_api_v1_methods_peak_bisection_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PeakBisectionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Method Peak Bisection Api V1 Methods Peak Bisection Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/methods/integration/dengue": {
+      "post": {
+        "summary": "Method Integration Dengue",
+        "description": "Compare Trapezoid, Simpson 1/3+3/8, ODE cumulative, and SciPy on dengue incidence.",
+        "operationId": "method_integration_dengue_api_v1_methods_integration_dengue_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IntegrationDengueRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Method Integration Dengue Api V1 Methods Integration Dengue Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/methods/errors-worked": {
+      "get": {
+        "summary": "Method Errors Worked",
+        "description": "Return worked per-week error arithmetic for a back-test origin.",
+        "operationId": "method_errors_worked_api_v1_methods_errors_worked_get",
+        "parameters": [
+          {
+            "name": "origin",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Origin"
+            }
+          },
+          {
+            "name": "weather_mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "observed",
+                "climatology",
+                "persistence"
+              ],
+              "type": "string",
+              "default": "climatology",
+              "title": "Weather Mode"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Method Errors Worked Api V1 Methods Errors Worked Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/methods/map": {
+      "get": {
+        "summary": "Method Map",
+        "description": "Return the registry mapping each numerical method to code, dashboard use, and tests.",
+        "operationId": "method_map_api_v1_methods_map_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": {
+                      "type": "string"
+                    },
+                    "type": "object"
+                  },
+                  "type": "array",
+                  "title": "Response Method Map Api V1 Methods Map Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BisectionMethodRequest": {
+        "properties": {
+          "function_name": {
+            "type": "string",
+            "enum": [
+              "cubic_root",
+              "cos_minus_x"
+            ],
+            "title": "Function Name",
+            "default": "cubic_root"
+          },
+          "a": {
+            "type": "number",
+            "title": "A",
+            "default": 1.0
+          },
+          "b": {
+            "type": "number",
+            "title": "B",
+            "default": 2.0
+          },
+          "tol": {
+            "type": "number",
+            "maximum": 0.1,
+            "exclusiveMinimum": 0.0,
+            "title": "Tol",
+            "default": 1e-06
+          }
+        },
+        "type": "object",
+        "title": "BisectionMethodRequest"
+      },
+      "BurdenRequest": {
+        "properties": {
+          "origin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin"
+          },
+          "horizon_weeks": {
+            "type": "integer",
+            "maximum": 12.0,
+            "minimum": 1.0,
+            "title": "Horizon Weeks",
+            "default": 12
+          },
+          "step_h": {
+            "type": "number",
+            "title": "Step H",
+            "default": 0.25
+          },
+          "capacity_per_week": {
+            "type": "number",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Capacity Per Week",
+            "default": 500.0
+          },
+          "beta0": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 20.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Beta0"
+          }
+        },
+        "type": "object",
+        "title": "BurdenRequest"
+      },
+      "ForecastRequest": {
+        "properties": {
+          "origin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin"
+          },
+          "horizon_weeks": {
+            "type": "integer",
+            "maximum": 12.0,
+            "minimum": 4.0,
+            "title": "Horizon Weeks",
+            "default": 12
+          },
+          "weather_mode": {
+            "type": "string",
+            "enum": [
+              "climatology",
+              "persistence",
+              "observed"
+            ],
+            "title": "Weather Mode",
+            "default": "climatology"
+          },
+          "step_h": {
+            "type": "number",
+            "title": "Step H",
+            "default": 0.25
+          },
+          "capacity_per_week": {
+            "type": "number",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Capacity Per Week",
+            "default": 500.0
+          }
+        },
+        "type": "object",
+        "title": "ForecastRequest"
+      },
+      "GoldenDengueRequest": {
+        "properties": {
+          "train_end": {
+            "type": "string",
+            "title": "Train End",
+            "default": "2013-12-23"
+          },
+          "tol": {
+            "type": "number",
+            "maximum": 0.1,
+            "exclusiveMinimum": 1e-07,
+            "title": "Tol",
+            "default": 0.0001
+          }
+        },
+        "type": "object",
+        "title": "GoldenDengueRequest"
+      },
+      "GoldenSectionRequest": {
+        "properties": {
+          "function_name": {
+            "type": "string",
+            "enum": [
+              "quadratic",
+              "r0_like"
+            ],
+            "title": "Function Name",
+            "default": "quadratic"
+          },
+          "a": {
+            "type": "number",
+            "title": "A",
+            "default": 0.0
+          },
+          "b": {
+            "type": "number",
+            "title": "B",
+            "default": 6.0
+          },
+          "tol": {
+            "type": "number",
+            "maximum": 0.1,
+            "exclusiveMinimum": 0.0,
+            "title": "Tol",
+            "default": 1e-05
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "min",
+              "max"
+            ],
+            "title": "Mode",
+            "default": "min"
+          }
+        },
+        "type": "object",
+        "title": "GoldenSectionRequest"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "IntegrationDengueRequest": {
+        "properties": {
+          "origin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin",
+            "default": "2013-06-03"
+          },
+          "horizon_weeks": {
+            "type": "integer",
+            "maximum": 26.0,
+            "minimum": 4.0,
+            "title": "Horizon Weeks",
+            "default": 12
+          },
+          "capacity_per_week": {
+            "type": "number",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Capacity Per Week",
+            "default": 500.0
+          }
+        },
+        "type": "object",
+        "title": "IntegrationDengueRequest"
+      },
+      "IntegrationMethodRequest": {
+        "properties": {
+          "x": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "minItems": 2,
+            "title": "X"
+          },
+          "y": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "minItems": 2,
+            "title": "Y"
+          },
+          "rule": {
+            "type": "string",
+            "enum": [
+              "trapezoid",
+              "simpson_composite"
+            ],
+            "title": "Rule",
+            "default": "simpson_composite"
+          }
+        },
+        "type": "object",
+        "required": [
+          "x",
+          "y"
+        ],
+        "title": "IntegrationMethodRequest"
+      },
+      "InterpolationDengueRequest": {
+        "properties": {
+          "runge_degree": {
+            "type": "integer",
+            "maximum": 18.0,
+            "minimum": 4.0,
+            "title": "Runge Degree",
+            "default": 10
+          }
+        },
+        "type": "object",
+        "title": "InterpolationDengueRequest"
+      },
+      "InterpolationMethodRequest": {
+        "properties": {
+          "x": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "minItems": 2,
+            "title": "X"
+          },
+          "y": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "minItems": 2,
+            "title": "Y"
+          },
+          "xq": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Xq"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "linear",
+              "newton"
+            ],
+            "title": "Method",
+            "default": "linear"
+          }
+        },
+        "type": "object",
+        "required": [
+          "x",
+          "y",
+          "xq"
+        ],
+        "title": "InterpolationMethodRequest"
+      },
+      "NewtonMethodRequest": {
+        "properties": {
+          "function_name": {
+            "type": "string",
+            "enum": [
+              "cubic_root",
+              "cos_minus_x"
+            ],
+            "title": "Function Name",
+            "default": "cubic_root"
+          },
+          "x0": {
+            "type": "number",
+            "title": "X0",
+            "default": 1.5
+          },
+          "tol": {
+            "type": "number",
+            "maximum": 0.1,
+            "exclusiveMinimum": 0.0,
+            "title": "Tol",
+            "default": 1e-08
+          },
+          "max_iter": {
+            "type": "integer",
+            "maximum": 200.0,
+            "minimum": 1.0,
+            "title": "Max Iter",
+            "default": 50
+          }
+        },
+        "type": "object",
+        "title": "NewtonMethodRequest"
+      },
+      "OdeCompareRequest": {
+        "properties": {
+          "origin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin",
+            "default": "2013-06-03"
+          },
+          "horizon_weeks": {
+            "type": "integer",
+            "maximum": 26.0,
+            "minimum": 4.0,
+            "title": "Horizon Weeks",
+            "default": 12
+          },
+          "beta0": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 20.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Beta0"
+          }
+        },
+        "type": "object",
+        "title": "OdeCompareRequest"
+      },
+      "PeakBisectionRequest": {
+        "properties": {
+          "origin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin",
+            "default": "2013-06-03"
+          },
+          "horizon_weeks": {
+            "type": "integer",
+            "maximum": 30.0,
+            "minimum": 6.0,
+            "title": "Horizon Weeks",
+            "default": 20
+          },
+          "tol": {
+            "type": "number",
+            "maximum": 0.1,
+            "exclusiveMinimum": 1e-09,
+            "title": "Tol",
+            "default": 1e-05
+          }
+        },
+        "type": "object",
+        "title": "PeakBisectionRequest"
+      },
+      "PeakRequest": {
+        "properties": {
+          "origin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin"
+          },
+          "horizon_weeks": {
+            "type": "integer",
+            "maximum": 12.0,
+            "minimum": 1.0,
+            "title": "Horizon Weeks",
+            "default": 12
+          },
+          "step_h": {
+            "type": "number",
+            "title": "Step H",
+            "default": 0.25
+          },
+          "beta0": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 20.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Beta0"
+          }
+        },
+        "type": "object",
+        "title": "PeakRequest"
+      },
+      "ScenarioRequest": {
+        "properties": {
+          "origin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin"
+          },
+          "horizon_weeks": {
+            "type": "integer",
+            "maximum": 12.0,
+            "minimum": 1.0,
+            "title": "Horizon Weeks",
+            "default": 12
+          },
+          "step_h": {
+            "type": "number",
+            "title": "Step H",
+            "default": 0.25
+          },
+          "capacity_per_week": {
+            "type": "number",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Capacity Per Week",
+            "default": 500.0
+          },
+          "temp_delta_c": {
+            "type": "number",
+            "maximum": 10.0,
+            "minimum": -10.0,
+            "title": "Temp Delta C",
+            "default": 2.0
+          },
+          "rain_scale": {
+            "type": "number",
+            "maximum": 5.0,
+            "minimum": 0.0,
+            "title": "Rain Scale",
+            "default": 1.5
+          }
+        },
+        "type": "object",
+        "title": "ScenarioRequest"
+      },
+      "SimulateRequest": {
+        "properties": {
+          "method": {
+            "type": "string",
+            "enum": [
+              "euler",
+              "rk4"
+            ],
+            "title": "Method",
+            "default": "rk4"
+          },
+          "step_h": {
+            "type": "number",
+            "title": "Step H",
+            "default": 0.25
+          },
+          "horizon_weeks": {
+            "type": "integer",
+            "maximum": 12.0,
+            "minimum": 1.0,
+            "title": "Horizon Weeks",
+            "default": 12
+          },
+          "origin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin"
+          },
+          "beta0": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 20.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Beta0"
+          },
+          "temp_delta_c": {
+            "type": "number",
+            "maximum": 10.0,
+            "minimum": -10.0,
+            "title": "Temp Delta C",
+            "default": 0.0
+          },
+          "rain_scale": {
+            "type": "number",
+            "maximum": 5.0,
+            "minimum": 0.0,
+            "title": "Rain Scale",
+            "default": 1.0
+          }
+        },
+        "type": "object",
+        "title": "SimulateRequest"
+      },
+      "ThresholdsDemoRequest": {
+        "properties": {
+          "beta0": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 20.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Beta0"
+          },
+          "tol": {
+            "type": "number",
+            "maximum": 0.1,
+            "exclusiveMinimum": 1e-10,
+            "title": "Tol",
+            "default": 1e-06
+          }
+        },
+        "type": "object",
+        "title": "ThresholdsDemoRequest"
+      },
+      "ThresholdsRequest": {
+        "properties": {
+          "beta0": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 20.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Beta0"
+          },
+          "tol": {
+            "type": "number",
+            "maximum": 0.01,
+            "exclusiveMinimum": 0.0,
+            "title": "Tol",
+            "default": 1e-06
+          },
+          "rain_mm_week": {
+            "type": "number",
+            "maximum": 1500.0,
+            "minimum": 0.0,
+            "title": "Rain Mm Week",
+            "default": 0.0
+          }
+        },
+        "type": "object",
+        "title": "ThresholdsRequest"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
