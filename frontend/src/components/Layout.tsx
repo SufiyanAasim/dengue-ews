@@ -50,7 +50,7 @@ function useServerWaking(): boolean {
 }
 
 /** Release codename shown next to the version in the rail footer. */
-const RELEASE_NAME = "Syrup";
+const RELEASE_NAME = "Tablet";
 
 /** Health check with its measured round-trip time. */
 function useApiStatus(): { label: string; ok: boolean | null; ms: number | null } {
