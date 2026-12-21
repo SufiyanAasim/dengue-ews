@@ -109,3 +109,18 @@ All numerical values cited below come from `docs/results.json`.
     Decision/Rule (b) restricts SciPy strictly to independent verification and automated tests so every from-scratch algorithm has an external numerical oracle.
 42. **What happens if the database is stopped or an invalid step size is sent to `/api/v1/simulate`?**
     A stopped DB returns `503 application/problem+json` without stack traces; a step size not dividing 1 week returns `422 application/problem+json` from Pydantic v2 validation.
+
+## I. Provincial Forecast & Data (D17)
+
+43. **Where does the current case data come from, and is it live?**
+    From the weekly PDF bulletins of NIH, Islamabad: 209 files, with an unbroken weekly run since 29 May 2023. It is not live. A bulletin appears some weeks after its week, and `scripts/refresh_data.py` loads new ones.
+44. **Why is there no forecast for Karachi?**
+    The bulletins list Karachi's districts in only 11 weeks, most of them in one season. A forecast needs several seasons to learn from and others to be tested on. Splitting the Sindh total would invent numbers.
+45. **Why is the main forecast a regression and not the host–vector model?**
+    Both were run on the same provinces and weeks, and the regression had smaller log errors in every case. The host–vector model still explains the mechanism and carries the numerical methods.
+46. **Which numerical method does the provincial forecast use?**
+    Gaussian elimination with partial pivoting, to solve the normal equations of the ridge regression. The ridge term also keeps the matrix well conditioned.
+47. **Why does the forecast not use weather, although weather drives dengue?**
+    It was tested. Over the three provinces together it gave no gain, most likely because the season terms already carry the usual weather. It helped in Khyber Pakhtunkhwa at 1–4 weeks, so it should be tested again with more seasons.
+48. **How do you make sure that the back-test does not see the future?**
+    Every past forecast gets the series cut at its start week, and the levels and error ranges are built from the same cut. A test changes later values and checks that the forecast stays the same.

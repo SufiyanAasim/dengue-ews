@@ -4,7 +4,7 @@
 
 # Dengue EWS
 
-**Dengue outbreak prediction and early warning for Pakistan, with from-scratch numerical methods, measured forecast error, rule-based warnings and a traceable technical workspace**
+**Dengue forecasts and outbreak warnings for the provinces of Pakistan, from official weekly bulletins, with measured errors, from-scratch numerical methods and a traceable technical workspace**
 
 [![Python](https://img.shields.io/badge/Python-3.12%20%7C%203.13-0f766e?style=flat&logo=python&logoColor=white)](docs/development/development.md)
 [![Version](https://img.shields.io/badge/version-v3.0.0-0f766e?style=flat)](docs/releases/v3.0.0.md)
@@ -16,9 +16,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-e9a23b?style=flat)](CONTRIBUTING.md)
 
-Read the dengue situation in plain language, see expected cases for the next
-4–12 weeks, check how often past warnings were right, and follow every number
-back to its data source, equation and numerical method.
+Read the current dengue situation by province in plain language, see expected cases
+for the next 1–12 weeks, check how often past warnings were right, and follow every
+number back to its bulletin, method and test.
 
 [**Web app**](https://dengue-ews.vercel.app) · [**Antibiotic notes**](docs/releases/v3.0.0.md) · [**API docs**](https://dengue-ews-api.onrender.com/docs) · [**API health**](https://dengue-ews-api.onrender.com/api/v1/health) · [**User guide**](docs/guides/user-guide.md) · [**Changelog**](CHANGELOG.md) · [**Roadmap**](ROADMAP.md) · [**Report a bug**](.github/ISSUE_TEMPLATE/bug_report.yml)
 
@@ -27,12 +27,12 @@ back to its data source, equation and numerical method.
 ---
 
 > [!IMPORTANT]
-> **Read this first.** The case data ends on 20 November 2017, so the dashboard runs in
-> *historical demonstration mode*. Across 82 past start weeks the model beats "next week = this
-> week" (mean MAE skill **+0.116**) and the seasonal average (**+0.400**), which it labels
-> *moderate skill (not yet accurate)*. When its settings are chosen without the season being
-> tested, skill against persistence falls to **−0.064**. Warning levels are heuristic rules.
-> **Not for clinical or emergency use.**
+> **Read this first.** The data comes from the weekly bulletins of the National Institute of Health
+> (NIH) and ends with the week to 22 November 2026; bulletins appear some weeks late. Counts are
+> **suspected** cases. The forecasts have smaller errors than "next weeks = this week" for all three
+> provinces, but the gain in the first four weeks is small (10–22%) and **they have been too low
+> during outbreaks**. There is no forecast for Karachi, because weekly data for the city covers only
+> 11 weeks. **Not for clinical or emergency use.**
 
 Built for the Numerical Analysis course (GSC 321 / GSL-321) at Bahria University, Karachi Campus.
 
@@ -40,60 +40,68 @@ Built for the Numerical Analysis course (GSC 321 / GSL-321) at Bahria University
 
 ## ✨ Features
 
-### 🩺 Situation overview
+### 🩺 Situation by province
 
-- **Generated summary** of the latest reported week, the change from the week before and the
-  expected direction, written from the data and the stored forecast.
-- **Warning level with its meaning** and the rule that set it, next to four key figures.
-- Reported and predicted cases on one chart, with the range of past forecast errors shaded.
-- **Historical demonstration mode** notice, and the date of the latest data in the top bar.
+- **Suspected cases of the newest week** for Sindh, Khyber Pakhtunkhwa, Balochistan, Punjab and
+  Islamabad, with the change, the rate per 100,000 people and the usual level for the season.
+- A written summary and preparedness considerations, generated from the data and the forecast.
+- The date and age of the newest bulletin on every main page.
 
-### 📈 Predictions with measured error
+### 📈 Forecasts with measured error
 
-- Weekly case forecasts for the next **4–12 weeks**, refitted to the 8 weeks before the start week.
-- Three weather assumptions: 10-year average, repeat the start week, or a labelled hindcast.
-- Past start weeks show what was reported afterwards, next to what the model expected.
-- `peak_status` says when cases are still rising at the end of the period instead of reporting a
-  false peak.
-- **Weather scenarios** compare the baseline with a warmer or wetter what-if.
+- Expected weekly cases for the next **1–12 weeks** in Sindh, Khyber Pakhtunkhwa and Balochistan.
+- **Run forecast** fits the model on the server for any start week since May 2024, using only the
+  weeks up to it, and shows what was reported afterwards.
+- A range built from the errors of earlier forecasts, the direction, and the expected peak week.
+- Chosen by a rolling back-test against "no change", the same week last year, the same model with
+  weather, and the host–vector model.
 
 ### 🚨 Early warnings with a track record
 
-- **Low / Moderate / High / Critical** levels from documented rules in
-  [`risk_rules.yaml`](src/dengue_ews/forecast/risk_rules.yaml).
-- 14 of 17 High or Critical warnings (**82%**) were followed within 4 weeks by a week at or above
-  the planning capacity of 500 reported cases.
-- 14 of 22 start weeks that led into such a week (**64%**) had a warning; the rest are shown as
-  misses, not hidden.
-- Lead time before the peak is listed for every back-tested season.
+- **Normal / Elevated / High / Critical** from each province's own past.
+- A **warning** when the expected cases reach the High level within four weeks, a **watch** when only
+  the upper end of the range does.
+- In the back-test, 44 of 48 weeks with a warning were followed by a High week within four weeks, but
+  20 of 64 weeks before a High week had only a watch. A watch was a false alarm in many weeks; both
+  records are shown per province.
 
-### 🗺️ Honest coverage
+### 🗺️ Map and districts
 
-- **Dengue Trends** compares outbreak seasons week by week and lists totals per year.
-- **Risk Map** lists which areas have a forecast. Only national weekly data supports one, so
-  provinces and cities are marked "Not available" rather than given an invented level.
+- Province levels on a map, and reported cases by district for Khyber Pakhtunkhwa and Sindh in the
+  weeks for which NIH publishes them, Karachi included.
+- Areas without a forecast are marked, with the reason.
+
+### 🌦️ Weather and environment
+
+- Observed weather, the 2010–2022 average, a 16-day forecast, and how suitable the temperature is for
+  transmission.
+- The result of the test whether weather improves the case forecast. It did not, so it is not used.
 
 ### 🧮 From-scratch numerical engine
 
 - Euler and classical RK4, Bisection, Newton–Raphson, Golden Section Search, linear and Newton
-  divided-difference interpolation, trapezoid and composite Simpson 1/3 + 3/8.
+  divided-difference interpolation, trapezoid, composite Simpson 1/3 + 3/8, and Gaussian elimination
+  with partial pivoting.
 - Observed convergence orders, step-by-step iterations and a SciPy cross-check on the method pages.
 - No SciPy, scikit-learn or statsmodels in `numerics/`, `model/` or `forecast/`, enforced by a
   static audit and a test.
 
 ### 🔬 Data & Methodology workspace
 
-- Data sources, data quality, model equations, critical temperature, model comparison,
-  back-testing, error analysis and technical parameters.
+- Data sources, data quality, forecast validation with every past warning, model equations, critical
+  temperature, model comparison, back-testing, error analysis and technical parameters.
+- The **national study 2013–2017**: the host–vector (SIR/SI) model on confirmed national cases, with
+  weather scenarios. The numerical method pages run on it.
 - Every method page explains what the method does, why the system needs it, where it is
   implemented and where it stops working.
 
 ### 🧪 Quality and provenance
 
-- 82 strictly causal rolling-origin forecasts; leakage is checked by tests.
-- Leave-one-season-out evaluation, ablations and two simple baselines.
-- SHA-256 manifest for the raw downloads and a NOAA cross-check of the weather series
-  (temperature r = 0.987).
+- Every past forecast uses only what was known at the time; leakage is checked by tests.
+- Bulletin rows are added up against the printed totals, and the monthly sums against OpenDengue
+  (correlation 0.96 over 41 months).
+- Missing reports stay missing: no case count is interpolated or read as zero.
+- SHA-256 manifest for the raw downloads and a station cross-check of the weather.
 
 ---
 
@@ -102,8 +110,10 @@ Built for the Numerical Analysis course (GSC 321 / GSL-321) at Bahria University
 | Overview | Predictions |
 | :---: | :---: |
 | ![Overview page](docs/images/01_overview.png) | ![Predictions page](docs/images/04_forecast.png) |
-| **Early Warnings** | **Golden Section method** |
-| ![Early Warnings page](docs/images/18_warnings.png) | ![Golden Section page](docs/images/11_method_golden.png) |
+| **Early Warnings** | **Risk Map** |
+| ![Early Warnings page](docs/images/18_warnings.png) | ![Risk Map page](docs/images/19_risk_map.png) |
+| **Weather & Environment** | **Golden Section method** |
+| ![Weather page](docs/images/20_environment.png) | ![Golden Section page](docs/images/11_method_golden.png) |
 
 ---
 
@@ -113,13 +123,13 @@ Built for the Numerical Analysis course (GSC 321 / GSL-321) at Bahria University
 ┌──────────────────────────────────────────────────────────────────────────┐
 │                        React dashboard (Vercel)                          │
 │ Overview · Dengue Trends · Predictions · Risk Map · Early Warnings       │
-│ Data & Methodology workspace with 8 numerical method pages               │
+│ Weather · Data & Methodology workspace with 8 numerical method pages     │
 └────────────────────────────────────┬─────────────────────────────────────┘
                                      │ HTTPS + JSON
                                      ▼
 ┌──────────────────────────────────────────────────────────────────────────┐
 │                     FastAPI service /api/v1 (Render)                     │
-│ 34 endpoints · RFC 7807 errors · request ids · rate limit · time limit   │
+│ 41 endpoints · RFC 7807 errors · request ids · rate limit · time limit   │
 └──────────────────┬────────────────────────────────────┬──────────────────┘
                    │ stored runs                        │ live computation
                    ▼                                    ▼
@@ -133,8 +143,8 @@ Built for the Numerical Analysis course (GSC 321 / GSL-321) at Bahria University
                    └─────────────────┬──────────────────┘
                                      ▼
 ┌──────────────────────────────────────────────────────────────────────────┐
-│ data pipeline: weekly alignment, gap flags, checksums                    │
-│ OpenDengue V1.4 cases · NASA POWER weather · NOAA GHCN-Daily check       │
+│ data pipeline: PDF extraction, totals check, weekly alignment, checksums │
+│ NIH bulletins · OpenDengue · NASA POWER · NOAA station · Open-Meteo      │
 └──────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -144,13 +154,18 @@ PostgreSQL. The API serves those results and runs light computations on request.
 [model and methods](docs/architecture/model-and-methods.md) and
 [design decisions](docs/architecture/decisions.md).
 
-### The model in brief
+### The models in brief
 
-Humans move between susceptible, infectious and recovered (SIR); mosquitoes are susceptible or
-infectious (SI). Karachi temperature sets the biting, transmission, incubation and mortality
-rates (Mordecai et al., 2017). Rainfall and humidity terms exist but are switched off, because
-turning them on made the back-test worse (MAE 574.86 → 589.09 with rainfall, 646.18 with
-humidity).
+**Provincial forecast.** For every province and number of weeks ahead, a ridge regression predicts
+the growth of log(1 + cases) from recent growth and the time of year. The normal equations are solved
+with the project's own Gaussian elimination. Method and rules:
+[regional-forecast.md](docs/guides/regional-forecast.md). Results:
+[evaluation report](docs/guides/regional-evaluation.md).
+
+**Host–vector model.** Humans move between susceptible, infectious and recovered (SIR); mosquitoes are
+susceptible or infectious (SI), with rates that depend on temperature (Mordecai et al., 2017). It runs
+the national study, the critical temperatures, the scenarios and the numerical method pages. On the
+provincial data it was less accurate than the regression, so it does not make those forecasts.
 
 ---
 
@@ -232,22 +247,35 @@ The Vite server passes `/api` to port 8000. The [Makefile](Makefile) wraps the c
 ### Ask for a forecast
 
 ```bash
-curl -X POST http://localhost:8000/api/v1/forecast \
+curl -X POST http://localhost:8000/api/v1/regional/forecast \
   -H "Content-Type: application/json" \
-  -d '{"origin": "2017-09-04", "horizon_weeks": 4}'
+  -d '{"region": "sindh", "horizon_weeks": 8}'
 ```
 
 | Endpoint | Purpose |
 | --- | --- |
 | `GET /api/v1/health` | Service, database and version |
-| `GET /api/v1/risk/current` | Latest warning level and the rule that set it |
-| `GET /api/v1/forecast/latest` | Stored forecast shown on the Overview |
-| `POST /api/v1/forecast` | 4–12 week forecast from any start week |
+| `GET /api/v1/regional/outlook` | Forecast, level and warning of every province |
+| `POST /api/v1/regional/forecast` | Fit and run the forecast from any start week |
+| `GET /api/v1/regional/evaluation` | Back-test and warning record of a province |
+| `GET /api/v1/regional/districts` | Reported cases by district |
+| `GET /api/v1/regional/environment` | Observed, usual and forecast weather |
 | `POST /api/v1/scenario` | Warmer or wetter what-if against the baseline |
 | `POST /api/v1/thresholds` | Critical temperatures where R₀² = 1 |
 | `GET /api/v1/backtest/summary` | Back-test metrics, verdict and warning skill |
 
-All 34 endpoints: [API reference](docs/api/api.md) · [OpenAPI schema](docs/api/openapi.json).
+### Update the data
+
+```bash
+python scripts/refresh_data.py                # new bulletins, weather, checks, back-test, reports
+python -m dengue_ews.cli load-data
+```
+
+NIH offers no programming interface, so the refresh reads the PDF tables. A scheduled workflow looks
+for new bulletins every Monday; publishing them is a normal commit. Details:
+[processing log](data/metadata/processing_log.md).
+
+All 41 endpoints: [API reference](docs/api/api.md) · [OpenAPI schema](docs/api/openapi.json).
 
 ---
 
@@ -287,13 +315,14 @@ Step by step: [deployment guide](docs/deployment/deployment.md).
 dengue-ews/
 ├── .github/
 │   ├── ISSUE_TEMPLATE/       # Bug, feature, question, documentation and security forms
-│   ├── workflows/            # Lint, test, build, security, production and preview deploys
+│   ├── workflows/            # Lint, test, build, security, data refresh, deploys
 │   ├── CODEOWNERS
 │   ├── PULL_REQUEST_TEMPLATE.md
 │   └── dependabot.yml
 ├── data/
 │   ├── raw/                  # Downloaded sources (not in git) and MANIFEST.json checksums
 │   ├── interim/              # Extraction log for the NIH bulletins
+│   ├── metadata/             # Dataset inventory, dictionary, processing log, quality report
 │   ├── processed/            # Weekly cases and weather, study outputs, back-test cache
 │   └── reference/            # Published totals, used only for sanity checks
 ├── docs/
@@ -311,14 +340,14 @@ dengue-ews/
 │       ├── api/              # Typed client and types generated from OpenAPI
 │       ├── components/       # Layout, charts, provenance and method introductions
 │       ├── lib/              # Turns API data into the plain-language summaries
-│       ├── pages/            # Main pages, methodology/ and methods/
+│       ├── pages/            # Main pages, methodology/, methods/ and national/
 │       └── test/             # Vitest unit and component tests
 ├── notebooks/                # Exploratory notebook for the first methods
 ├── scripts/                  # Downloads, studies, report generators and audits
 ├── src/dengue_ews/
-│   ├── numerics/             # Interpolation, integration, ODE, roots, optimisation, errors
+│   ├── numerics/             # Interpolation, integration, ODE, roots, optimisation, linear, errors
 │   ├── model/                # Host–vector equations, thermal traits, calibration, analysers
-│   ├── forecast/             # Forecaster, baselines, back-test, error bands, warning rules
+│   ├── forecast/             # Provincial forecast and warnings; national forecaster, back-tests
 │   ├── data/                 # Weekly alignment, gap handling, checksums, PDF extraction
 │   ├── db/                   # SQLAlchemy models, Alembic migrations, loaders
 │   ├── api/                  # FastAPI app, routes, schemas and error handling
@@ -351,6 +380,7 @@ dengue-ews/
 | Newton–Raphson | Critical temperatures, where R₀²(T) = 1 | [`roots.py`](src/dengue_ews/numerics/roots.py) |
 | Bisection | Peak week and capacity crossings | [`roots.py`](src/dengue_ews/numerics/roots.py) |
 | Trapezoid and Simpson 1/3 + 3/8 | Total expected cases over the forecast | [`integration.py`](src/dengue_ews/numerics/integration.py) |
+| Gaussian elimination with partial pivoting | Fitting the provincial forecast | [`linear.py`](src/dengue_ews/numerics/linear.py) |
 | MAE, RMSE, relative error, observed order | Judging forecasts and solvers | [`errors.py`](src/dengue_ews/numerics/errors.py) |
 
 ---
@@ -369,9 +399,9 @@ npm run lint && npm run typecheck && npm test && npm run build
 npx playwright test                                      # needs the API and dashboard running
 ```
 
-For v3.0.0, 77 backend tests pass and 3 are skipped (they need the raw NIH bulletins, which are
-not in git), with 95% line coverage of `numerics/`. The dashboard has 12 unit and component tests
-and 3 end-to-end tests that compare the pages with the live API. The
+113 backend tests pass, with 96% line coverage of `numerics/`; the ones that read the raw NIH
+bulletins are skipped where those files are absent. The dashboard has 16 unit and component tests and
+5 end-to-end tests that compare the pages with the running API. The
 [verification matrix](docs/development/verification-matrix.md) links each requirement to its tests.
 
 ---
@@ -383,7 +413,7 @@ traces, requests are rate and time limited, and CORS allows only the configured 
 vulnerabilities privately using [SECURITY.md](SECURITY.md).
 
 This remains an academic demonstration, not a surveillance service. Operational use would need
-current local case reports, validation on more seasons and review by public-health professionals.
+timely confirmed case reports, validation on more seasons and review by public-health professionals.
 [Results and limits](docs/guides/results-and-limits.md) says what the system cannot claim.
 
 ---
@@ -428,7 +458,11 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT
 
 ## ❓ FAQ
 
-**Why national data with Karachi weather?** Public weekly data for Karachi or Sindh covers fewer than three outbreak seasons; national data covers three (decision D1).
+**Is this live data?** No. It is as current as the newest NIH bulletin, which appears some weeks after the week it describes. Only the weather forecast is fetched live.
+
+**Why is there no forecast for Karachi?** NIH lists its districts in only 11 weeks. A forecast needs several seasons, and splitting the Sindh total would invent numbers. The [research report](docs/architecture/data-research.md) says which data would change this.
+
+**Why is weather not used in the forecast?** It was tested and gave no gain over the three provinces together. The time of year already carries the usual weather.
 
 **Why no SciPy?** The project demonstrates the course methods. SciPy is used only to check them: in tests, audits and the comparison shown on the method pages.
 
@@ -442,12 +476,14 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT
 
 [MIT License](LICENSE) © 2026 M Sufiyan Aasim, Muhammad Umer Qureshi, Muhammad Umer.
 
-Data keeps its own licence: OpenDengue (CC BY 4.0), NASA POWER (public domain), NOAA GHCN-Daily (public domain).
+Data keeps its own licence: NIH bulletins (public official reports), Open-Meteo (CC BY 4.0), OCHA HDX boundaries (CC BY-IGO), OpenDengue (CC BY 4.0), NASA POWER (public domain), NOAA GHCN-Daily (public domain).
 
 ## 🙏 Acknowledgements
 
-- **Cases**: OpenDengue V1.4, Clarke et al., global dengue surveillance database (CC BY 4.0).
-- **Weather**: NASA Langley Research Center POWER Project, funded through the NASA Earth Science Applied Sciences Program (24.86 N, 67.01 E).
+- **Provincial cases**: National Institute of Health, Islamabad, IDSR Weekly Public Health Bulletin.
+- **National cases**: OpenDengue V1.4, Clarke et al., global dengue surveillance database (CC BY 4.0).
+- **Weather**: NASA Langley Research Center POWER Project, funded through the NASA Earth Science Applied Sciences Program. Weather forecast by Open-Meteo.com.
+- **Population and map**: Pakistan Bureau of Statistics, Census 2023; OCHA HDX administrative boundaries.
 - **Cross-check**: NOAA GHCN-Daily station PKM00041780 (Jinnah International Airport, Karachi).
 - **Thermal traits**: Mordecai et al. (2017), *PLOS Neglected Tropical Diseases*, doi:10.1371/journal.pntd.0005568.
 - **Methods**: Bahria University Numerical Analysis Lab Manual (GSL-321).

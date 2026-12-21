@@ -24,14 +24,18 @@ The original whole-history fit (from a $10^{-6}$ seed at the start of 2013) was 
 - **What the system CANNOT claim:** It does **not** anticipate sudden outbreak onsets (August 2013, August 2017) before they appear in the data, and out of sample it is no better than persistence.
 - **What the system MUST NOT be used for:** Clinical diagnosis, individual patient triage, or sole operational resource allocation without local surveillance verification.
 
-## 3.4 Complete Method-to-Feature Mapping Table
+## 3.4 Provincial Forecast (2023 onwards)
+The figures above belong to the national study. The forecasts on the main pages come from a regression per province, evaluated separately: [regional-evaluation.md](regional-evaluation.md). In short: smaller errors than "no change" for all three provinces, by a small margin in the first four weeks; too low in outbreak weeks; and only one or two outbreak starts per province to judge the warnings.
+
+## 3.5 Complete Method-to-Feature Mapping Table
 
 | Numerical Method | Module | API Endpoint(s) | Dashboard Page(s) | Test File(s) |
 | :--- | :--- | :--- | :--- | :--- |
 | **Linear & Newton Interpolation** | [interpolation.py](../../src/dengue_ews/numerics/interpolation.py) | `/api/v1/methods/interpolation/dengue`, `/api/v1/data/cases` | Data, Data Quality, Method: Interpolation | [test_numerics_interpolation.py](../../tests/test_numerics_interpolation.py) |
-| **Euler & RK4 ODE Solvers** | [ode.py](../../src/dengue_ews/numerics/ode.py) | `/api/v1/simulate`, `/api/v1/solver-study`, `/api/v1/methods/ode-compare` | Forecast, Scenario, Method: Euler vs RK4 | [test_numerics_ode.py](../../tests/test_numerics_ode.py), [test_solver_study.py](../../tests/test_solver_study.py) |
+| **Euler & RK4 ODE Solvers** | [ode.py](../../src/dengue_ews/numerics/ode.py) | `/api/v1/simulate`, `/api/v1/solver-study`, `/api/v1/methods/ode-compare` | Host–vector forecast, Weather scenarios, Method: Euler vs RK4 | [test_numerics_ode.py](../../tests/test_numerics_ode.py), [test_solver_study.py](../../tests/test_solver_study.py) |
 | **Golden Section & Unimodality Scan** | [optimize.py](../../src/dengue_ews/numerics/optimize.py) | `/api/v1/calibration/{run_id}/trace`, `/api/v1/methods/golden-section/dengue` | Method: Golden Section | [test_numerics_roots_opt.py](../../tests/test_numerics_roots_opt.py), [test_calibration.py](../../tests/test_calibration.py) |
 | **Newton-Raphson Root Finder** | [roots.py](../../src/dengue_ews/numerics/roots.py) | `/api/v1/thresholds`, `/api/v1/methods/thresholds-demo` | Critical Temp, Method: Newton-Raphson | [test_numerics_roots_opt.py](../../tests/test_numerics_roots_opt.py), [test_analysis.py](../../tests/test_analysis.py) |
-| **Bisection Root Finder** | [roots.py](../../src/dengue_ews/numerics/roots.py) | `/api/v1/peak`, `/api/v1/methods/peak-bisection` | Forecast, Method: Bisection Peak | [test_analysis.py](../../tests/test_analysis.py) |
-| **Trapezoid & Simpson 1/3 + 3/8** | [integration.py](../../src/dengue_ews/numerics/integration.py) | `/api/v1/burden`, `/api/v1/methods/integration/dengue` | Forecast, Method: Integration | [test_numerics_integration.py](../../tests/test_numerics_integration.py) |
+| **Bisection Root Finder** | [roots.py](../../src/dengue_ews/numerics/roots.py) | `/api/v1/peak`, `/api/v1/methods/peak-bisection` | Host–vector forecast, Method: Bisection Peak | [test_analysis.py](../../tests/test_analysis.py) |
+| **Trapezoid & Simpson 1/3 + 3/8** | [integration.py](../../src/dengue_ews/numerics/integration.py) | `/api/v1/burden`, `/api/v1/methods/integration/dengue` | Host–vector forecast, Method: Integration | [test_numerics_integration.py](../../tests/test_numerics_integration.py) |
+| **Gaussian Elimination** | [linear.py](../../src/dengue_ews/numerics/linear.py) | `/api/v1/regional/forecast`, `/api/v1/regional/outlook` | Overview, Predictions, Early Warnings | [test_regional.py](../../tests/test_regional.py) |
 | **Error Measures & Order Fit** | [errors.py](../../src/dengue_ews/numerics/errors.py) | `/api/v1/backtest/summary`, `/api/v1/backtest/compare`, `/api/v1/methods/errors-worked` | Forecast vs Actual, Back-Test, Method: Errors | [test_numerics_errors.py](../../tests/test_numerics_errors.py), [test_forecast.py](../../tests/test_forecast.py) |

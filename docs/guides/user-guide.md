@@ -1,49 +1,46 @@
 # User guide
 
-The dashboard is for public-health planners and students. It shows Pakistan's weekly dengue
-cases (2013–2017) next to Karachi weather, predicts the next 4–12 weeks, issues a rule-based
-warning level, and explains, step by step, how each number is computed.
+The dashboard is for public-health planners and students. It shows suspected dengue cases by
+province from the weekly bulletins of the National Institute of Health (NIH), forecasts the next
+12 weeks for Sindh, Khyber Pakhtunkhwa and Balochistan, and says when an outbreak is likely.
 
-> **Read this first.** The latest data is the week of 20 November 2017, so the dashboard runs in
-> *historical demonstration mode*: it shows what the system would have said at that point, not
-> current surveillance. Forecasts have moderate skill and are not accurate enough for decisions
-> on their own. Warning levels are heuristic rules, not probabilities. Never use the dashboard
-> for clinical decisions.
+> **Read this first.** Bulletins appear some weeks after the week they describe. Every main page
+> shows the date and age of the newest one, and part of the forecast period has usually passed
+> already. Counts are suspected cases. Forecasts have been too low during outbreaks. Never use the
+> dashboard for clinical decisions.
 
 ## Main pages
 
 | Page | What you see | How to use it |
 | :--- | :--- | :--- |
-| **Overview** (`/`) | A written summary of the latest week, the warning level and what it means, four key figures, reported and predicted cases on one chart, observations, the area covered, and preparedness considerations | Start here. Every sentence is generated from the data and the stored forecast; "About this prediction" says where each part comes from. |
-| **Dengue Trends** (`/trends`) | Weekly cases with outbreak seasons shaded, seasons compared week by week, a table per year, and cases next to Karachi weather | Use it to see how this season compares with earlier ones. |
-| **Predictions** (`/predictions`) | Expected cases for the next 4–12 weeks with the range of past errors, how reliable the forecast is, and where its inputs come from | Choose the start week, the forecast period, the weather assumption and the planning capacity. A past start week also shows what was reported later. The technical details (calibration, peak root, burden integrals) are in the expandable section at the bottom. |
-| **Weather scenarios** (`/predictions/scenario`) | Baseline vs a warmer or wetter scenario | A what-if simulation, not a prediction. Move the sliders; the curves update after a short pause. |
-| **Risk Map** (`/risk-map`) | Which areas the system can forecast and warn for | The data is national, so only Pakistan as a whole has a level. Provinces and cities are listed as "Not available" rather than given an invented level. |
-| **Early Warnings** (`/warnings`) | The current level, what each level means, how often past warnings were right, and how early they came in each season | Read the track record before relying on a level. |
+| **Overview** (`/`) | The current warnings in one line, all provinces in a table, a written summary, four key figures and the chart of one province, and preparedness considerations | Start here. Select a province in the table or above the chart. |
+| **Dengue Trends** (`/trends`) | Weekly cases of five areas, the years on one calendar, a table per year, and cases next to temperature and rainfall | Compare this season with earlier ones. Gaps in a line are weeks that were not reported. |
+| **Predictions** (`/predictions`) | Expected cases for 1, 4, 8 or 12 weeks with a range, the direction, the peak, and past errors | Choose the province, the start week and the period, then press **Run forecast**. The model is fitted on the server with the weeks up to the start week. For an earlier start week the table also shows what was reported later. |
+| **Risk Map** (`/risk-map`) | The level of each province, and reported cases by district for Khyber Pakhtunkhwa and Sindh | Select a province on the map. Choose one of the weeks for which NIH lists districts. |
+| **Early Warnings** (`/warnings`) | For each province: what changed, what is expected, when, why, how reliable such signals were, and what to consider | Read the record of past warnings at the bottom before relying on a signal. |
+| **Weather** (`/environment`) | Observed weather, the usual weather, a 16-day forecast, and how suitable the temperature is for transmission | Background information. The case forecast does not use weather, because it did not make it better. |
 
-### Weather assumptions on the Predictions page
+### Reading the levels and signals
 
-| Option | Meaning |
+| Level | Rule |
 | :--- | :--- |
-| **10-year average** (default) | Future weeks use the average of the 10 previous years. A real forecast. |
-| **Repeat the start week** | The start week's weather is repeated. |
-| **What actually happened (hindcast)** | Uses the weather that really happened, which is only known afterwards. Marked as a hindcast. |
+| Critical | Higher than 97.5% of the province's weeks so far |
+| High | Higher than 90% |
+| Elevated | Higher than 75% |
+| Normal | Below that |
 
-The planning capacity box moves the capacity line and the weeks-above-capacity figure only. The
-warning level always uses the system's fixed capacity of 500 cases a week.
+A **warning** means that the expected number of cases reaches the High level within four weeks. A
+**watch** means that only the upper end of the range does. A watch misses little but is often a
+false alarm; a warning is usually right but often comes when cases are already high.
 
-### Reading the warning level
+The levels compare a province with its own past. They do not compare provinces with each other and
+say nothing about hospital capacity.
 
-| Level | Rule (capacity = 500 reported cases per week) |
-| :--- | :--- |
-| Critical | Forecast peak at or above capacity, and cases growing at least 1.25× or already at capacity |
-| High | Forecast peak at least half of capacity while the temperature is inside the transmission band, or cases growing at least 1.5× to a peak of 100 or more |
-| Moderate | Cases growing at least 1.15× while the temperature is inside the band, or a peak of at least 20% of capacity |
-| Low | None of the above |
+### Areas without a forecast
 
-The exact thresholds are in `src/dengue_ews/forecast/risk_rules.yaml`. In the back-test, a
-High or Critical warning was followed by a week above capacity within 4 weeks in 82% of cases,
-and when capacity was reached within 4 weeks, a warning had been given 64% of the time.
+- **Punjab** did not report in most weeks, and **Islamabad** has too few cases.
+- **Karachi**: its districts appear in 11 bulletins only. The Risk Map shows those counts. No
+  Karachi forecast is made or estimated from the Sindh total.
 
 ## Data & Methodology
 
@@ -53,7 +50,9 @@ The technical workspace, for readers who want to check the work.
 | :--- | :--- |
 | Overview (`/methodology`) | The three kinds of output (simulation, forecast, warning) and links to everything below |
 | Data Sources | Where every number comes from, with citations and the weekly records as CSV |
-| Data Quality | Gaps, filled weeks and the NOAA station cross-check |
+| Data Quality | Completeness and checks of the bulletins; gaps and the station cross-check of the national study |
+| Forecast Validation | Errors of all past provincial forecasts, the comparison with simpler rules, and every past warning |
+| National study 2013–2017 | The older national series, the host–vector forecast on it, and the weather scenarios |
 | Mathematical Models | The host–vector equations, $R_0$, and how a forecast is produced |
 | Critical Temperature | $R_0^2$ against temperature and the band where outbreaks can grow |
 | Numerical Methods | One page per method (below) |
@@ -61,6 +60,9 @@ The technical workspace, for readers who want to check the work.
 | Back-testing | Error and skill per season and horizon, the verdict, and the leave-one-season-out check |
 | Error Analysis | MAE, RMSE and relative error worked by hand |
 | Technical Parameters | The stored run, fitted values, solver settings, warning rules and back-test run |
+
+Model Comparison, Back-testing, Error Analysis, Technical Parameters and the method pages all use
+the national study. The bar at the top says so.
 
 ### Numerical method pages
 
@@ -95,10 +97,9 @@ jumps instead of crossing zero, so the page bisects the smooth peak of infectiou
 
 ## Navigation and shortcuts
 
-The left sidebar has the six sections; Predictions and Data & Methodology open to show their
-pages. Collapse the sidebar to icons with the button in the top bar or the `[` key. `T`
+The left sidebar has the seven sections; Data & Methodology opens to show its pages. Collapse the sidebar to icons with the button in the top bar or the `[` key. `T`
 switches between the light and dark theme and Ctrl+Enter (Cmd+Enter on a Mac) opens
 Predictions. The top bar always shows the area covered and the date of the latest data.
 
-Addresses from version 2 (`/forecast`, `/data`, `/methods/newton` and so on) still work and
+Older addresses (`/forecast`, `/data`, `/methods/newton`, `/predictions/scenario` and so on) still work and
 redirect to the new pages.
