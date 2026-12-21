@@ -1,0 +1,11 @@
+name: Question
+description: Ask how something works.
+labels: [question]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: Check README.md and docs/troubleshooting/troubleshooting.md first.
+    validations:
+      required: true
