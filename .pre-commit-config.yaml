@@ -1,0 +1,18 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.4
+    hooks:
+      - id: ruff
+        args: [src, tests, scripts]
+  - repo: local
+    hooks:
+      - id: mypy-core
+        name: mypy (numerics, model, forecast)
+        entry: python -m mypy src/dengue_ews/numerics src/dengue_ews/model src/dengue_ews/forecast
+        language: system
+        pass_filenames: false
+      - id: static-audit
+        name: static AST & placeholder audit
+        entry: python scripts/audit_static.py
+        language: system
+        pass_filenames: false
