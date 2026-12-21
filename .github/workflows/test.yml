@@ -92,6 +92,13 @@ jobs:
         run: |
           pip install -e .
           python -m dengue_ews.cli bootstrap
+      - name: Drop the runner's Microsoft apt source
+        # The hosted Ubuntu image lists packages.microsoft.com, which can fail apt-get update
+        # (403 / unsigned InRelease). Playwright's --with-deps runs apt-get update, and nothing
+        # here needs packages from that source.
+        run: |
+          grep -rl "packages.microsoft.com" /etc/apt/sources.list.d/ 2>/dev/null | xargs -r sudo rm -f
+          sudo apt-get update
       - name: Install frontend and browsers
         working-directory: frontend
         run: |
