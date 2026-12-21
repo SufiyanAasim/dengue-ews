@@ -1,0 +1,46 @@
+# Looks for new NIH bulletins every Monday and rebuilds the regional data set. It changes
+# nothing in the repository: the result is kept as an artifact, and the run summary says
+# whether there is a new week to commit.
+name: Refresh data
+
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    name: Rebuild regional data
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[data]"
+      - uses: actions/cache@v4
+        with:
+          path: data/raw/nih_idsr
+          key: nih-bulletins-${{ github.run_id }}
+          restore-keys: nih-bulletins-
+      - name: OpenDengue extract (used for the cross-check)
+        run: python scripts/download_opendengue.py
+      - name: Refresh
+        run: python scripts/refresh_data.py | tee refresh.txt
+      - name: Summary
+        run: |
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat refresh.txt >> "$GITHUB_STEP_SUMMARY"
+          git diff --stat -- data/processed/regional >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regional-data
+          path: |
+            data/processed/regional
+            data/raw/MANIFEST.json
