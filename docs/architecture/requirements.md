@@ -80,7 +80,7 @@ Every numerical algorithm implemented in `dengue_ews.numerics` maps directly to 
 | **Database** | PostgreSQL 16, SQLAlchemy 2.0, Alembic | Relational storage for data, runs, traces, and forecasts (`M9`, `D14`). |
 | **Frontend** | React 18 + TypeScript (Vite), Tailwind CSS, Plotly.js | Interactive dashboard (`M10`). |
 | **Data Sources** | OpenDengue, WHO, NASA POWER API | Real historical epidemiological & meteorological data with provenance manifests. |
-| **Quality & CI** | `pytest`, `ruff`, `mypy`, GitHub Actions, Docker Compose | Automated lint, type check, AST import guard, and unit tests on every commit. |
+| **Quality & CI** | `pytest`, `ruff`, `mypy`, GitHub Actions | Automated lint, type check, AST import guard, and unit tests on every commit. |
 
 ---
 

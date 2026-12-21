@@ -83,4 +83,4 @@ flowchart TB
 
 ## 4. Stack Confirmation
 
-The proposed stack (Python 3.12, FastAPI, Pydantic v2, Uvicorn, NumPy, Pandas, PostgreSQL 16, SQLAlchemy 2.0, Alembic, React 18 + TypeScript + Vite + Tailwind + Plotly.js, Docker Compose, GitHub Actions) is **retained without changes**. Any future deviation will be logged in [DECISIONS.md](decisions.md).
+The proposed stack (Python 3.12, FastAPI, Pydantic v2, Uvicorn, NumPy, Pandas, PostgreSQL 16, SQLAlchemy 2.0, Alembic, React 18 + TypeScript + Vite + Tailwind + Plotly.js, GitHub Actions) is **retained without changes**. Any future deviation will be logged in [DECISIONS.md](decisions.md).

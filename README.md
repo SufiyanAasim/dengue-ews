@@ -31,7 +31,6 @@ Numerical Analysis course (GSC 321 / GSL-321) at Bahria University, Karachi Camp
 - [Quick start](#quick-start)
 - [Configuration](#configuration)
 - [Running locally](#running-locally)
-- [Docker](#docker)
 - [Cloud deployment](#cloud-deployment)
 - [API documentation](#api-documentation)
 - [Project structure](#project-structure)
@@ -129,13 +128,13 @@ the API serves stored results plus light live computations. Details:
 | Frontend | React 18, TypeScript, Vite, Tailwind CSS, Plotly.js, KaTeX |
 | Testing | pytest, SciPy (reference only), Vitest, Playwright |
 | Quality | ruff, mypy (strict), ESLint, custom static and math audits |
-| Deployment | Render (API + PostgreSQL), Vercel (frontend), Docker |
+| Deployment | Render (API + PostgreSQL), Vercel (frontend) |
 
 ## Requirements
 
 - Python 3.12 or 3.13
 - Node.js 22 or newer
-- PostgreSQL 16 (local or Docker)
+- PostgreSQL 16 (local)
 
 ## Installation
 
@@ -154,7 +153,7 @@ cd frontend && npm ci && cd ..
 
 ```bash
 cp .env.example .env
-docker compose up -d db                       # PostgreSQL on localhost:5432
+# ensure PostgreSQL 16 is running and DATABASE_URL matches
 python -m dengue_ews.cli bootstrap            # migrate, load, calibrate, back-test, forecast
 uvicorn dengue_ews.api.app:app --reload       # http://localhost:8000/docs
 cd frontend && npm run dev                    # http://localhost:5173
@@ -190,14 +189,6 @@ cd frontend && npm run dev -- --host 127.0.0.1 --port 5173
 The Vite dev server proxies `/api` to port 8000. The [Makefile](Makefile) wraps these
 commands (`make bootstrap`, `make run-api`, `make run-frontend`, `make test`, `make lint`).
 
-## Docker
-
-```bash
-docker compose up --build        # PostgreSQL + API on http://localhost:8000
-```
-
-The API container runs `bootstrap` before starting, so the database is ready on first start.
-
 ## Cloud deployment
 
 - **Backend**: Render Blueprint from [render.yaml](render.yaml) (web service + PostgreSQL).
@@ -231,7 +222,7 @@ curl -X POST http://localhost:8000/api/v1/forecast \
 ├── docs/
 │   ├── api/             API reference and OpenAPI schema
 │   ├── architecture/    Requirements, data, model, decisions
-│   ├── deployment/      Render, Vercel and Docker
+│   ├── deployment/      Render and Vercel
 │   ├── development/     Development guide, rules, verification, performance
 │   ├── guides/          User guide, methods, calibration, results
 │   ├── images/          Screenshots and figures
@@ -242,7 +233,7 @@ curl -X POST http://localhost:8000/api/v1/forecast \
 ├── scripts/             Downloads, studies, report generators, audits
 ├── src/dengue_ews/      Python package (numerics, model, forecast, data, db, api)
 ├── tests/               pytest suite
-├── Dockerfile, docker-compose.yml, render.yaml
+├── render.yaml
 └── pyproject.toml, alembic.ini, Makefile
 ```
 
@@ -275,7 +266,7 @@ Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
 | Member | Role | Areas |
 |---|---|---|
-| M Sufiyan Aasim (main author) | MLOps Engineer | Host–vector model, calibration, forecast and back-test (`model`, `forecast`), data pipeline, audits, CI, Docker, Render and Vercel deployment |
+| M Sufiyan Aasim (main author) | MLOps Engineer | Host–vector model, calibration, forecast and back-test (`model`, `forecast`), data pipeline, audits, CI, Render and Vercel deployment |
 | Muhammad Umer Qureshi | Developer | Numerical methods (`src/dengue_ews/numerics`), REST API and database layer (`api`, `db`) |
 | Muhammad Umer | Developer | React dashboard (`frontend/`) and user-facing documentation |
 
