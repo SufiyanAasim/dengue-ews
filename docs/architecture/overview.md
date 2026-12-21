@@ -18,7 +18,7 @@ flowchart TB
     end
 
     subgraph Storage["Persistence"]
-        RAW["data/raw/ + manifest.json"]
+        RAW["data/raw/ + MANIFEST.json"]
         PROC["data/processed/"]
         DB[("PostgreSQL 16<br/>(SQLAlchemy 2.0 + Alembic)")]
     end
@@ -53,7 +53,7 @@ flowchart TB
 ## 2. Data Flow
 
 1. **Acquisition & Provenance (`M1`, `dengue_ews.data`):**
-   - Raw epidemiological and meteorological files are stored in `data/raw/` with a committed `data/raw/manifest.json` recording URL, retrieval timestamp, licence, and SHA-256 hash.
+   - Raw epidemiological and meteorological files are stored in `data/raw/` with a committed `data/raw/MANIFEST.json` recording URL, retrieval timestamp, licence, and SHA-256 hash.
    - Weekly alignment maps all observations to `week_start` (Monday ISO week start).
    - Short gaps (`<= 2` weeks) are filled via linear interpolation (default) or local Newton divided-difference (`degree <= 3`), setting `is_interpolated = True`. Gaps `> 2` weeks remain `NaN`/missing.
 2. **Offline Calibration & Back-testing (`M2`–`M8`, CLI scripts):**

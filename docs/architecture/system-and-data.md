@@ -7,7 +7,7 @@ The **Dengue Outbreak Prediction and Early Warning System** is structured as a m
 - **Epidemic Model (`src/dengue_ews/model/`)**: Host–vector SIR/SI ODEs, Mordecai et al. (2017) thermal traits, weekly weather forcing, recent-window Golden Section calibration, and threshold/peak/burden analyzers.
 - **Forecasting & Back-Testing (`src/dengue_ews/forecast/`)**: Strictly causal `forecast()`, persistence and seasonal-naive baselines, multiprocessing rolling-origin back-tests, empirical residual quantiles (`back-test error range`), heuristic risk rules (`risk_rules.yaml`), and data-driven verdict generation.
 - **Persistence & API (`src/dengue_ews/db/`, `src/dengue_ews/api/`)**: PostgreSQL + SQLAlchemy 2.0 + Alembic (12 tables including `data_sources` per D14 and `weather_history` per D16) and FastAPI `/api/v1` with Pydantic v2 validation and RFC 7807 `application/problem+json` errors.
-- **Frontend (`frontend/`)**: React 18 + TypeScript + Vite + Tailwind CSS + Plotly.js + KaTeX (8 planner pages + 8 interactive numerical method pages).
+- **Frontend (`frontend/`)**: React 18 + TypeScript + Vite + Tailwind CSS + Plotly.js + KaTeX (22 pages in six sections, including 8 interactive numerical method pages).
 
 ## 1.2 Data Sources & Preprocessing
 - **Region & Resolution (D1):** `Pakistan (National)`, `Week` (ISO week starting Monday), spanning `256` total calendar weeks (`106` observed case weeks across outbreak seasons `[2013, 2014, 2017]`; `256` observed weather weeks).
