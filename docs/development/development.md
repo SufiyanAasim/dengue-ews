@@ -43,6 +43,7 @@ The `.[data]` extra installs PyMuPDF, needed only to re-extract the NIH PDF repo
 data/raw/           Downloaded sources (not in git) + MANIFEST.json with SHA-256 checksums
 data/interim/       Intermediate extraction outputs
 data/processed/     Canonical weekly CSVs, study outputs, default back-test cache
+data/metadata/      Dataset inventory, data dictionary, processing log, quality report
 data/reference/     Published totals used only for sanity checks
 docs/               Architecture, API, deployment, guides, images, releases
 frontend/           React + TypeScript + Vite dashboard
@@ -51,7 +52,7 @@ scripts/            Data download, study and report generators, audits
 src/dengue_ews/     Python package
   numerics/         From-scratch numerical methods (no SciPy)
   model/            Host–vector ODE model, thermal traits, calibration, analysers
-  forecast/         Forecaster, baselines, back-test, error bands, risk rules
+  forecast/         Provincial forecast and warnings; national forecaster and back-test
   data/             Data build pipeline and source parsers
   db/               SQLAlchemy models, Alembic migrations, loaders
   api/              FastAPI app, routes and schemas
@@ -63,11 +64,39 @@ tests/              pytest suite
 | Command | What it does |
 | :--- | :--- |
 | `python -m dengue_ews.cli migrate` | Alembic upgrade to head |
-| `python -m dengue_ews.cli load-data` | Upsert processed CSVs into PostgreSQL |
+| `python -m dengue_ews.cli load-data` | Upsert the national and provincial data into PostgreSQL |
 | `python -m dengue_ews.cli run-calibration [--train-end YYYY-MM-DD]` | Window calibration, stored as `cal_<date>` |
 | `python -m dengue_ews.cli run-backtest` | Back-test (cached) and store the summary |
 | `python -m dengue_ews.cli run-forecast [--origin ...] [--horizon N]` | Forecast and risk, stored |
+| `python -m dengue_ews.cli evaluate-regional` | Repeat the back-test of the provincial forecast (about 10 s) |
 | `python -m dengue_ews.cli bootstrap` | All of the above in order; safe to repeat |
+
+## Updating the provincial data
+
+```bash
+pip install -e ".[data]"
+python scripts/refresh_data.py          # new bulletins, weather, checks, back-test, reports
+git diff --stat data docs/guides        # look at what changed
+python -m dengue_ews.cli load-data      # into the local database
+```
+
+The *Refresh data* workflow does the first step every Monday and offers the result as a download;
+it never changes the repository. Commit the changed files to publish a new week: Render loads them
+when the API starts. Steps and cleaning rules: [processing log](../../data/metadata/processing_log.md).
+
+If NIH changes the layout of the bulletins, the totals check in
+`src/dengue_ews/data/nih_weekly.py` stops matching and `quality.json` lists the week.
+
+### Adding a region
+
+1. Put the weekly series in the format of `data/processed/regional/cases.csv` (see the
+   [data dictionary](../../data/metadata/data_dictionary.md)) by extending
+   `src/dengue_ews/data/regional.py`. Record the source in `data/raw/MANIFEST.json`.
+2. Add the region and its weather points to `src/dengue_ews/data/regions.py`. Set
+   `forecast=True` only if it reports every week and has more than a year of data.
+3. Run `python scripts/refresh_data.py` and read the evaluation report before showing a forecast.
+4. Add it to the region lists in `frontend/src/components/Regional.tsx` and to `RegionCode` in
+   `frontend/src/api/client.ts`.
 
 ## Rebuilding data and results
 

@@ -1,5 +1,10 @@
 # Data Sources Investigation & Provenance Inventory
 
+> The provincial data used by the main pages (209 NIH bulletins from 2021 to 2026, weather for six
+> cities, census, boundaries) is described in the [data research report](data-research.md) and listed in
+> [dataset_inventory.csv](../../data/metadata/dataset_inventory.csv). This page covers the sources that
+> were examined for the national study of 2013–2017.
+
 All sources below were investigated, and obtainable datasets were downloaded via idempotent scripts in `scripts/download_*.py` with SHA-256 checksums recorded in [MANIFEST.json](../../data/raw/MANIFEST.json).
 
 ---
@@ -29,7 +34,7 @@ All sources below were investigated, and obtainable datasets were downloaded via
 - **Variables:** Weekly suspected/reported disease counts (`Dengue`, `AD`, `ILI`, `Malaria`, etc.).
 - **Access Method & Format:** Direct PDF downloads from `https://www.nih.org.pk/phb/weekly-bulletin` (`phb.nih.org.pk` itself redirects to `/login`).
 - **Licence:** Public Health Surveillance Report (NIH Pakistan).
-- **Reliability & Limitations:** Official primary source, but only 26 PDFs (mid-2021 to April 2022) are publicly accessible without login; several Karachi districts (`South`, `Central`, `Korangi`) are absent or not reporting in IDSR; Dengue row is omitted in weeks below reporting threshold. Case definition is `Suspected/Reported (IDSR)`.
+- **Reliability & Limitations:** Official primary source. The first search found only the 26 PDFs linked on that page (mid-2021 to April 2022); the later bulletins were found in December 2026 and are now used ([data-research.md](data-research.md)). In these 26 files, several Karachi districts (`South`, `Central`, `Korangi`) are absent or not reporting in IDSR; Dengue row is omitted in weeks below reporting threshold. Case definition is `Suspected/Reported (IDSR)`.
 - **VERIFIED:** Downloaded all 26 available PDFs via `scripts/download_nih_idsr.py`. Extracted `243` rows (`151` Sindh district rows across `16` unique weeks; `34` Karachi district rows totaling `168` cases) via `scripts/extract_nih_idsr.py` with `0` failures, and spot-checked 10 rendered Page 2 images (Section 8 below).
 
 ---

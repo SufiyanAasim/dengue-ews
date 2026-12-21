@@ -142,3 +142,24 @@ Extend the 10 proposal tables with:
   ranges were tested and made forecasts much worse.
 - **Consequence:** the reporting fraction $\rho$ is not identified and is reported as null. The
   whole-history fit remains available (`window_weeks=None`) for comparison and teaching.
+
+---
+
+### D17 — Provincial Forecasts from the NIH Bulletins
+- **Problem:** the national weekly series ends in November 2017, so the system could only show what
+  it would have said then. D1 also ruled out Sindh for lack of three seasons.
+- **Finding:** the NIH weekly bulletins give an unbroken weekly series from 29 May 2023 for Sindh,
+  Khyber Pakhtunkhwa, Balochistan and Islamabad, now four seasons.
+- **Decision:** the main pages use this series. Sindh, Khyber Pakhtunkhwa and Balochistan get
+  forecasts and warnings; Punjab (too many missing reports) and Islamabad (too few cases) do not.
+  Karachi has district figures in 11 weeks only, so its observed counts are shown and no forecast
+  is made or derived from the provincial total.
+- **Model:** ridge regression of log growth on recent growth and season, one per province and
+  horizon. It was chosen on weeks before 24 November 2025 against persistence, the same week last
+  year and the same regression with weather. The host–vector model was less accurate on the same
+  weeks. Results: [evaluation report](../guides/regional-evaluation.md).
+- **Levels:** percentiles (75, 90, 97.5) of the province's own past, because no official limits per
+  province were found. D12 stays in force for the national study.
+- **Consequence:** the national study and the host–vector model are kept, labelled as a study of
+  2013–2017, under Data & Methodology. Different case definitions (suspected and confirmed) are
+  never joined into one series.
