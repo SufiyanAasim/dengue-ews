@@ -27,6 +27,7 @@ from dengue_ews.db.persist import (
     persist_calibration_run,
     persist_forecast_run,
 )
+from dengue_ews.db.regional import load_regional_data
 from dengue_ews.db.session import session_scope
 from dengue_ews.forecast.backtest import (
     DEFAULT_BACKTEST_DIR,
@@ -36,6 +37,7 @@ from dengue_ews.forecast.backtest import (
 )
 from dengue_ews.forecast.bands import compute_backtest_error_bands
 from dengue_ews.forecast.forecaster import forecast, window_calibration_kwargs
+from dengue_ews.forecast.regional_backtest import evaluate
 from dengue_ews.forecast.risk import evaluate_risk_level
 from dengue_ews.model.calibration import calibrate_beta0
 from dengue_ews.model.traits import load_model_parameters
@@ -60,6 +62,7 @@ def cmd_load_data() -> dict[str, int]:
         stats = load_processed_weekly_data(session)
         if DEFAULT_WEATHER_HISTORY_CSV_PATH.exists():
             stats["weather_history_upserted"] = load_weather_history(session)
+        stats.update(load_regional_data(session))
     logger.info("Loaded weekly data: %s", stats)
     return stats
 
@@ -178,6 +181,16 @@ def cmd_run_forecast(*, origin: str | None = None, horizon_weeks: int = 12) -> s
     return run_id
 
 
+def cmd_evaluate_regional() -> None:
+    """Back-test the regional forecasts and warnings and write evaluation.json."""
+    payload = evaluate()
+    logger.info(
+        "Regional evaluation up to %s, validation skill %s",
+        payload["last_week"],
+        payload["validation_mean_log_skill"],
+    )
+
+
 def cmd_bootstrap() -> None:
     """Run data build (if needed) -> migrate -> load-data -> calibration -> backtest -> forecast."""
     if not DEFAULT_WEEKLY_CSV_PATH.exists():
@@ -210,6 +223,7 @@ def main() -> None:
     p_fc.add_argument("--horizon", type=int, default=12)
 
     sub.add_parser("run-backtest")
+    sub.add_parser("evaluate-regional")
     sub.add_parser("bootstrap")
 
     args = parser.parse_args()
@@ -223,6 +237,8 @@ def main() -> None:
         cmd_run_forecast(origin=args.origin, horizon_weeks=args.horizon)
     elif args.command == "run-backtest":
         cmd_run_backtest()
+    elif args.command == "evaluate-regional":
+        cmd_evaluate_regional()
     elif args.command == "bootstrap":
         cmd_bootstrap()
 
