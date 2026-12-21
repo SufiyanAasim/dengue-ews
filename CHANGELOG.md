@@ -7,6 +7,43 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-21
+
+Codename **Tablet** (Live Deployment). The API runs on Render and the dashboard on Vercel.
+
+### Removed
+
+- **Breaking:** the Docker setup (`Dockerfile`, `docker-compose.yml`, `.dockerignore`, the
+  Docker build job and the Dependabot Docker entry). Deploy with the Render Blueprint and
+  Vercel, or run the API with a local Python virtual environment.
+
+### Added
+
+- `GET /` on the API redirects (307) to the interactive docs at `/docs` instead of returning
+  `{"detail": "Not Found"}`.
+- `HEAD /api/v1/health` for uptime checks; it is kept out of the OpenAPI schema.
+- `Deployments` GitHub workflow that records each push to `main` as a `production`
+  deployment (after checking the live API and dashboard answer) and each pull request as a
+  `preview` deployment.
+- The sidebar footer shows the release name: `Dengue-EWS v2.0.0 'Tablet'`.
+
+### Changed
+
+- FastAPI 0.168.4. Validation errors in the OpenAPI schema now include `input` and `ctx`;
+  the frontend types were regenerated.
+- SciPy is a runtime dependency, so the SciPy cross-checks on the method endpoints work on
+  Render.
+- GitHub workflows use `actions/checkout@v6`.
+- The canonical weekly parquet file is tracked; the authenticity audit skips raw files that
+  are not downloaded.
+- The cached back-test is regenerated for 2.0.0 (`backtest_2.0.0_35220cea7408.json`). All
+  results are identical to 1.0.0; only the version, hash and runtime differ.
+
+### Fixed
+
+- The end-to-end workflow waits for the API with an HTTP GET and a time limit.
+- Duplicate OpenAPI operation id for `/api/v1/health`.
+
 ## [1.0.0] - 2026-12-21
 
 ### Added
@@ -61,5 +98,6 @@ All notable changes to this project are documented here. The format follows
 - Unused `temp_delta_c` and `rain_scale` fields from `POST /api/v1/forecast` (they had no
   effect; use `POST /api/v1/scenario`).
 
-[Unreleased]: https://github.com/SufiyanAasim/dengue-ews/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/SufiyanAasim/dengue-ews/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/SufiyanAasim/dengue-ews/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/SufiyanAasim/dengue-ews/releases/tag/v1.0.0

@@ -13,7 +13,7 @@
 - **Calibration:** `window` mode, window `8` weeks, decay `0.4`, prior weight `0.03`, prior $R_0^2(28^\circ$C$)$ = `0.4`, search range $\pm$`1.2` in $\log\beta_0$.
 - **Climatology:** mean weekly weather of the `10` full years before the origin year from the NASA POWER 1981+ record (strictly causal).
 - **Origins Evaluated:** `82` origins across seasons `[2013, 2014, 2017]`.
-- **Runtime:** `3.805 s` using `23` worker(s) (code version `1.0.0`, config hash `c961d28f8f24`).
+- **Runtime:** `4.703 s` using `23` worker(s) (code version `2.0.0`, config hash `35220cea7408`).
 
 ## 3. Generated Plain-Language Verdict
 
