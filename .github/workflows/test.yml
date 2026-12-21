@@ -102,5 +102,5 @@ jobs:
         run: |
           uvicorn dengue_ews.api.app:app --host 127.0.0.1 --port 8000 &
           npm run dev -- --host 127.0.0.1 --port 5173 &
-          npx wait-on http://127.0.0.1:8000/api/v1/health http://127.0.0.1:5173
+          npx wait-on --timeout 120000 http-get://127.0.0.1:8000/api/v1/health http-get://127.0.0.1:5173
           npx playwright test --workers=1
