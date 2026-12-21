@@ -5,7 +5,7 @@ import { ErrorBoundary } from "./ErrorBoundary";
 import { NAV_ITEMS, crumbsForPath, isGroup, isTypingTarget, type NavItem, type NavLeaf } from "./nav";
 import { api, subscribeServerWaking } from "../api/client";
 import { useApiQuery } from "../hooks/useApi";
-import { useDataStatus } from "../hooks/useDataStatus";
+import { weekEnd } from "../lib/regional";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import { formatWeek } from "../lib/situation";
 
@@ -267,9 +267,11 @@ export function Layout({ dark, onToggleDark }: { dark: boolean; onToggleDark: ()
   const navigate = useNavigate();
   const waking = useServerWaking();
   const apiStatus = useApiStatus();
-  const { status } = useDataStatus();
-  const regions = useApiQuery(() => api.getRegions(), []);
-  const region = regions.data?.[0];
+  const outlook = useApiQuery(() => api.getOutlook(), []);
+  // The numerical-method, comparison and back-test pages all run on the 2013–2017 national study.
+  const national =
+    location.pathname.startsWith("/methodology/") &&
+    !["data-sources", "data-quality", "validation"].some((p) => location.pathname === `/methodology/${p}`);
 
   const isDesktop = useMediaQuery("(min-width: 768px)");
   const [railExpanded, setRailExpanded] = useState(() => readFlag(RAIL_KEY, true));
@@ -360,16 +362,15 @@ export function Layout({ dark, onToggleDark }: { dark: boolean; onToggleDark: ()
 
         <div className="ml-auto flex items-center gap-3">
           <div className="hidden text-right leading-tight lg:block" data-testid="data-scope">
-            <div className="text-[12px] font-medium text-ink">{region ? region.name : "Pakistan (National)"}</div>
+            <div className="text-[12px] font-medium text-ink">{national ? "National study, 2013–2017" : "Pakistan, by province"}</div>
             <div className="text-[11px] text-ink-muted">
-              {status ? (
-                <>
-                  Data to {formatWeek(status.latestWeek)}
-                  {status.historical && <span className="text-warning"> · historical</span>}
-                </>
-              ) : (
-                "Loading data status…"
-              )}
+              {national
+                ? "Historical data"
+                : outlook.data
+                  ? `Data to ${formatWeek(weekEnd(outlook.data.latest_week))}`
+                  : outlook.error
+                    ? "Data status not available"
+                    : "Loading data status…"}
             </div>
           </div>
           <Link to="/predictions" className="btn btn-primary hidden sm:inline-flex" title="Predictions (Ctrl/⌘ + Enter)">
@@ -430,8 +431,8 @@ export function Layout({ dark, onToggleDark }: { dark: boolean; onToggleDark: ()
           </ErrorBoundary>
         </main>
         <footer className="mx-auto max-w-[1280px] px-3 pb-6 pt-2 text-[11px] text-ink-muted md:px-6">
-          Decision-support research tool, not for clinical decisions. Data: OpenDengue V1.4, NASA POWER, NOAA
-          GHCN-Daily. MIT licence.
+          Decision-support research tool, not for clinical decisions. Data: NIH Pakistan, OpenDengue,
+          NASA POWER, NOAA, Open-Meteo. MIT licence.
         </footer>
       </div>
     </div>

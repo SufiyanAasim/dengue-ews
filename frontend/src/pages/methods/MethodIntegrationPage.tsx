@@ -43,7 +43,6 @@ export function MethodIntegrationPage({ dark }: { dark: boolean }) {
           value={origin}
           onChange={setOrigin}
           label="Start week (model fitted up to here)"
-          ariaLabel="Start week"
         />
         <label className="space-y-1 block max-w-xs">
           <span className="font-medium">

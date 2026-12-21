@@ -1,222 +1,225 @@
 import { Link } from "react-router-dom";
-import { api } from "../api/client";
-import { HistoricalNotice, Section } from "../components/Provenance";
+import { api, type Confusion, type RegionOutlook } from "../api/client";
+import { Section } from "../components/Provenance";
+import { BulletinNotice, FORECAST_REGIONS, LevelTag, WarningTag } from "../components/Regional";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateViews";
 import { useApiQuery } from "../hooks/useApi";
-import { useDataStatus } from "../hooks/useDataStatus";
 import {
-  RISK_MEANING,
-  asRiskLevel,
-  buildPreparedness,
-  formatCases,
-  formatWeek,
-  latestChange,
-  readForecast,
-  riskExplanation,
-  type RiskLevel,
-} from "../lib/situation";
-import { RISK_STYLE } from "./OverviewPage";
+  LEVELS,
+  WARNING_COLOR,
+  byUrgency,
+  forecastSentence,
+  headline,
+  preparedness,
+  timingSentence,
+  withChange,
+} from "../lib/regional";
+import { formatCases, formatWeek } from "../lib/situation";
 
-const LEVELS: RiskLevel[] = ["Low", "Moderate", "High", "Critical"];
+const pct = (v: number | null) => (v === null ? "—" : `${Math.round(v * 100)}%`);
+
+function reliabilityText(name: string, c: Confusion): string {
+  const made = c.hits + c.false_alarms;
+  return `In the back-test, ${c.hits} of ${made} weeks with a warning or watch for ${name} were followed by a High week within four weeks. ${
+    c.misses === 0 ? "No High week came without a signal" : `${c.misses} weeks before a High week had no signal`
+  }.`;
+}
+
+function WarningCard({ r, record }: { r: RegionOutlook; record: Confusion | undefined }) {
+  const rows: Array<[string, string]> = [
+    [
+      "What changed",
+      `${formatCases(r.current_cases)} suspected cases in the week of ${formatWeek(r.origin)}${withChange(r)}.`,
+    ],
+    ["What is expected", forecastSentence(r)],
+    ["When", timingSentence(r)],
+    [
+      "Why",
+      `Recent case growth and the usual course of the season. ${
+        r.same_season.mean !== null
+          ? `The average for this time of year is ${formatCases(r.same_season.mean)}.`
+          : ""
+      } Weather is not part of the rule, because it did not improve past forecasts.`,
+    ],
+  ];
+  if (record) rows.push(["How reliable", reliabilityText(r.name, record)]);
+  return (
+    <article
+      className="rounded-lg border border-hair border-l-4 p-5"
+      style={{ borderLeftColor: WARNING_COLOR[r.warning] }}
+      data-testid={`warning-${r.region}`}
+    >
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+        <h2 className="text-[16px] font-semibold text-ink">{r.name}</h2>
+        <WarningTag state={r.warning} />
+        <span className="text-[12.5px] text-ink-soft">
+          Level now: <LevelTag level={r.current_level} />
+        </span>
+      </div>
+      <dl className="mt-3 max-w-4xl text-[13.5px] leading-relaxed">
+        {rows.map(([k, v]) => (
+          <div key={k} className="grid gap-x-3 border-t border-hair py-2 sm:grid-cols-[9.5rem_1fr]">
+            <dt className="text-ink-muted">{k}</dt>
+            <dd className="text-ink">{v}</dd>
+          </div>
+        ))}
+        <div className="grid gap-x-3 border-t border-hair py-2 sm:grid-cols-[9.5rem_1fr]">
+          <dt className="text-ink-muted">To consider</dt>
+          <dd className="text-ink">
+            <ul className="list-disc space-y-1 pl-4">
+              {preparedness(r).map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      </dl>
+    </article>
+  );
+}
 
 export function WarningsPage() {
-  const risk = useApiQuery(() => api.getCurrentRisk(), []);
-  const latestFc = useApiQuery(() => api.getLatestForecast(), []);
-  const cases = useApiQuery(() => api.getCases(), []);
-  const backtest = useApiQuery(() => api.getBacktestSummary(), []);
-  const { status } = useDataStatus();
+  const outlook = useApiQuery(() => api.getOutlook(), []);
+  const evals = useApiQuery(() => Promise.all(FORECAST_REGIONS.map((r) => api.getEvaluation(r.code))), []);
 
-  if (risk.loading || latestFc.loading || cases.loading) return <LoadingState label="Loading the warning…" />;
-  for (const q of [risk, latestFc, cases]) if (q.error) return <ErrorState error={q.error} onRetry={q.reload} />;
-  if (!risk.data || !latestFc.data) return <EmptyState message="No stored forecast or warning yet." />;
-
-  const r = risk.data;
-  const wk = latestChange(cases.data ?? []);
-  const reading = readForecast(latestFc.data, wk?.cases ?? null);
-  const level = asRiskLevel(r.risk_level);
-  const style = level ? RISK_STYLE[level] : null;
-  const preparedness = buildPreparedness({ level, forecast: reading, capacity: r.capacity_per_week });
-  const skill = backtest.data?.warning_skill ?? null;
-  const timeline = backtest.data?.params.risk_timeline ?? null;
-  const cap = formatCases(r.capacity_per_week);
+  if (outlook.loading) return <LoadingState label="Loading warnings…" />;
+  if (outlook.error) return <ErrorState error={outlook.error} onRetry={outlook.reload} />;
+  if (!outlook.data) return <EmptyState message="No regional data loaded yet." />;
+  const data = outlook.data;
+  const evaluations = evals.data ?? [];
+  const record = (code: string) => evaluations.find((e) => e.region === code)?.warnings;
 
   return (
     <div className="space-y-8">
       <header>
         <h1 className="text-[1.5rem] font-semibold tracking-tight text-ink">Early Warnings</h1>
         <p className="mt-1 max-w-3xl text-[13px] leading-relaxed text-ink-soft">
-          A four-level warning computed from the forecast with fixed, published rules. It is a planning signal,
-          not a clinical or epidemiological assessment.
+          Whether weekly cases are expected to reach an unusually high level in the next{" "}
+          {data.warning_window_weeks} weeks, by province.
         </p>
       </header>
 
-      <HistoricalNotice status={status} />
+      <p className="text-[1.15rem] font-semibold leading-snug text-ink">{headline(data)}</p>
+      <BulletinNotice outlook={data} />
 
-      {level && style && (
-        <section
-          aria-label="Current warning"
-          className="rounded-lg border p-5"
-          style={{ background: style.bg, borderColor: style.border }}
-          data-testid="current-warning"
-        >
-          <div className="text-[12px] font-medium text-ink-soft">
-            Warning from the forecast made with data up to {r.forecast_origin ? formatWeek(r.forecast_origin) : "—"}
-          </div>
-          <div className="mt-1 flex flex-wrap items-baseline gap-3">
-            <span className="text-[2rem] font-bold leading-none" style={{ color: style.color }}>
-              {level}
-            </span>
-            <span className="text-[15px] font-semibold text-ink">{RISK_MEANING[level].action}</span>
-          </div>
-          <p className="mt-3 max-w-3xl text-[13.5px] leading-relaxed text-ink">{RISK_MEANING[level].summary}</p>
-          <ul className="mt-2 list-disc space-y-0.5 pl-5 text-[13.5px] text-ink">
-            {riskExplanation(r, wk?.cases ?? null).map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ul>
-          <details className="mt-3 text-[12px]">
-            <summary className="cursor-pointer text-ink-soft">Rule text</summary>
-            <ul className="mt-1 font-mono text-[11.5px] text-ink-soft">
-              {r.reasons.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-          </details>
-        </section>
-      )}
+      <div className="space-y-4">
+        {byUrgency(data).map((r) => (
+          <WarningCard key={r.region} r={r} record={record(r.region)?.warning_or_watch} />
+        ))}
+      </div>
 
       <Section
-        id="levels"
-        title="What each level means"
-        description={`“Planning capacity” is ${cap} reported cases a week across the country, a fixed planning figure, not a measured hospital capacity. “Temperature allows transmission” means Karachi's temperature is inside the band where the model's R₀ exceeds 1.`}
+        id="rules"
+        title="How the levels are set"
+        description="Each province is compared with its own weekly counts since May 2023, up to the week the forecast starts from."
       >
         <div className="overflow-x-auto rounded-lg border border-hair">
-          <table className="data-table">
+          <table className="data-table tabular-nums" data-testid="level-table">
             <thead>
               <tr>
                 <th>Level</th>
-                <th>When it is issued</th>
-                <th>Suggested stance</th>
+                <th>Meaning</th>
+                {data.regions.map((r) => (
+                  <th key={r.region} className="text-right">
+                    {r.name}
+                  </th>
+                ))}
               </tr>
             </thead>
             <tbody>
               {LEVELS.map((l) => (
-                <tr key={l} aria-current={l === level ? "true" : undefined} className={l === level ? "font-medium" : ""}>
+                <tr key={l}>
                   <td>
-                    <span className="font-semibold" style={{ color: RISK_STYLE[l].color }}>
-                      {l}
-                    </span>
-                    {l === level && <span className="ml-2 text-[11px] text-ink-muted">current</span>}
+                    <LevelTag level={l} />
                   </td>
-                  <td className="text-ink">{RISK_MEANING[l].summary}</td>
-                  <td className="text-ink">{RISK_MEANING[l].action}</td>
+                  <td>
+                    {l === "Normal"
+                      ? "Below the Elevated limit"
+                      : `Higher than ${data.level_percentiles[l]}% of all weeks so far`}
+                  </td>
+                  {data.regions.map((r) => (
+                    <td key={r.region} className="text-right">
+                      {l === "Normal" ? "—" : `from ${formatCases(r.limits[l])}`}
+                    </td>
+                  ))}
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-      </Section>
-
-      <Section
-        id="track-record"
-        title="How often were past warnings right?"
-        description={`Each past start week's warning was checked against what was reported afterwards. A warning (High or Critical) counts as right if at least one week within the window reached ${cap} cases.`}
-      >
-        {skill ? (
-          <div className="overflow-x-auto rounded-lg border border-hair">
-            <table className="data-table tabular-nums" data-testid="warning-track-record">
-              <thead>
-                <tr>
-                  <th>Look-ahead</th>
-                  <th>Warnings followed by a week at capacity</th>
-                  <th>Weeks at capacity that had a warning first</th>
-                  <th className="text-right">Not checkable</th>
-                </tr>
-              </thead>
-              <tbody>
-                {Object.values(skill)
-                  .sort((a, b) => a.window_weeks - b.window_weeks)
-                  .map((s) => (
-                    <tr key={s.window_weeks}>
-                      <td>{s.window_weeks} weeks</td>
-                      <td>
-                        {s.hits} of {s.hits + s.false_alarms}
-                        {s.precision !== null && <span className="text-ink-muted"> ({Math.round(s.precision * 100)}%)</span>}
-                      </td>
-                      <td>
-                        {s.hits} of {s.hits + s.misses}
-                        {s.recall !== null && <span className="text-ink-muted"> ({Math.round(s.recall * 100)}%)</span>}
-                      </td>
-                      <td className="text-right">{s.skipped_no_data}</td>
-                    </tr>
-                  ))}
-              </tbody>
-            </table>
-          </div>
-        ) : (
-          <p className="text-[13px] text-ink-soft">Back-test results are not available.</p>
-        )}
-        {skill?.["4"] && (
-          <p className="max-w-3xl text-[13px] leading-relaxed text-ink-soft">
-            In plain terms: most High or Critical warnings were followed by a very busy week within a month, but
-            about {Math.round((1 - (skill["4"].recall ?? 0)) * 100)}% of start weeks that led into such a week had
-            no warning. A missing warning is not evidence that cases will stay low.
-          </p>
-        )}
-      </Section>
-
-      {timeline && (
-        <Section
-          id="lead-time"
-          title="How early did warnings come in each season?"
-          description="For each back-tested season: the first week a High warning was issued, and how many weeks that was before the season's peak."
-        >
-          <div className="overflow-x-auto rounded-lg border border-hair">
-            <table className="data-table tabular-nums">
-              <thead>
-                <tr>
-                  <th>Season</th>
-                  <th>Peak week</th>
-                  <th className="text-right">Peak cases</th>
-                  <th>First High warning</th>
-                  <th className="text-right">Weeks before peak</th>
-                  <th className="text-right">False alarms</th>
-                </tr>
-              </thead>
-              <tbody>
-                {Object.entries(timeline)
-                  .sort(([a], [b]) => a.localeCompare(b))
-                  .map(([season, t]) => (
-                    <tr key={season}>
-                      <td>{season}</td>
-                      <td>{formatWeek(t.actual_peak_week)}</td>
-                      <td className="text-right">{formatCases(t.actual_peak_cases)}</td>
-                      <td>{t.first_fired.High ? formatWeek(t.first_fired.High) : "never"}</td>
-                      <td className="text-right">{t.lead_to_peak_weeks.High ?? "—"}</td>
-                      <td className="text-right">{t.false_alarms_high_or_critical}</td>
-                    </tr>
-                  ))}
-              </tbody>
-            </table>
-          </div>
-        </Section>
-      )}
-
-      <Section
-        id="preparedness"
-        title="Preparedness considerations"
-        description="Decision-support suggestions from the current forecast, not medical or public-health instructions."
-      >
-        <ul className="list-disc space-y-1.5 pl-5 text-[13.5px] leading-relaxed text-ink">
-          {preparedness.map((p) => (
-            <li key={p}>{p}</li>
-          ))}
+        <ul className="list-disc space-y-1 pl-5 text-[13.5px] leading-relaxed text-ink">
+          <li>
+            <strong>Warning</strong>: the expected number of cases reaches the High limit within{" "}
+            {data.warning_window_weeks} weeks.
+          </li>
+          <li>
+            <strong>Watch</strong>: only the upper end of the forecast range reaches it.
+          </li>
+          <li>
+            <strong>No warning</strong>: neither does.
+          </li>
         </ul>
-        <p className="text-[13px]">
-          <Link to="/predictions" className="text-telemetry underline-offset-2 hover:underline">
-            See the forecast behind this warning
-          </Link>
-        </p>
+      </Section>
+
+      <Section
+        id="record"
+        title="How often were past warnings right?"
+        description="Each past week was replayed with only the data available at the time, then checked against the four weeks that followed."
+      >
+        {evals.loading ? (
+          <LoadingState label="Loading the warning record…" />
+        ) : evals.error ? (
+          <ErrorState error={evals.error} onRetry={evals.reload} />
+        ) : (
+          <>
+            <div className="overflow-x-auto rounded-lg border border-hair">
+              <table className="data-table tabular-nums" data-testid="warning-track-record">
+                <thead>
+                  <tr>
+                    <th>Province</th>
+                    <th>Signal</th>
+                    <th className="text-right">Weeks given</th>
+                    <th className="text-right">Followed by a High week</th>
+                    <th className="text-right">Weeks before a High week that had the signal</th>
+                    <th className="text-right">False alarms among quiet weeks</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {evaluations.flatMap((e) => {
+                    const name = FORECAST_REGIONS.find((r) => r.code === e.region)?.name;
+                    return (
+                      [
+                        ["Warning", e.warnings.warning],
+                        ["Warning or watch", e.warnings.warning_or_watch],
+                      ] as Array<[string, Confusion]>
+                    ).map(([label, c]) => (
+                      <tr key={`${e.region}-${label}`}>
+                        <td>{name}</td>
+                        <td>{label}</td>
+                        <td className="text-right">{c.hits + c.false_alarms}</td>
+                        <td className="text-right">
+                          {c.hits} ({pct(c.precision)})
+                        </td>
+                        <td className="text-right">
+                          {c.hits} of {c.hits + c.misses} ({pct(c.sensitivity)})
+                        </td>
+                        <td className="text-right">{pct(c.false_alarm_rate)}</td>
+                      </tr>
+                    ));
+                  })}
+                </tbody>
+              </table>
+            </div>
+            <p className="max-w-3xl text-[13px] leading-relaxed text-ink-soft">
+              A watch misses little but is often a false alarm; a warning is usually right but often comes only once
+              cases are already high. The record covers {evaluations[0]?.warnings.weeks_checked ?? "—"} weeks and only
+              one or two outbreak starts per province, so these rates are rough.{" "}
+              <Link to="/methodology/validation" className="text-telemetry underline-offset-2 hover:underline">
+                Validation details
+              </Link>
+            </p>
+          </>
+        )}
       </Section>
     </div>
   );

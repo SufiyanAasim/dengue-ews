@@ -1,140 +1,202 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { api } from "../api/client";
-import { HistoricalNotice, Section } from "../components/Provenance";
-import { ErrorState, LoadingState } from "../components/StateViews";
+import { api, type RegionCode } from "../api/client";
+import { DistrictMap, ProvinceMap, type AreaFill } from "../components/PakistanMap";
+import { Section } from "../components/Provenance";
+import { BulletinNotice, LevelTag, RegionTabs, WarningTag } from "../components/Regional";
+import { EmptyState, ErrorState, LoadingState } from "../components/StateViews";
 import { useApiQuery } from "../hooks/useApi";
-import { useDataStatus } from "../hooks/useDataStatus";
-import { asRiskLevel, formatWeek, observedRows } from "../lib/situation";
-import { RISK_STYLE } from "./OverviewPage";
+import { LEVELS, LEVEL_COLOR, forecastSentence, nowSentence } from "../lib/regional";
+import { formatCases, formatWeek } from "../lib/situation";
 
-interface AreaRow {
-  area: string;
-  level: string;
-  data: string;
-  covered: boolean;
-}
-
-/** Areas inside the national total that the system does not model separately. */
-const NOT_MODELLED: AreaRow[] = [
-  {
-    area: "Sindh",
-    level: "Province",
-    data: "Public weekly series (2020–2022) spans fewer than 3 outbreak seasons: too short to fit or test a forecast.",
-    covered: false,
-  },
-  {
-    area: "Karachi",
-    level: "City",
-    data: "Public weekly series (2021–2022) spans fewer than 3 outbreak seasons. Karachi weather is used as the national weather input.",
-    covered: false,
-  },
-  { area: "Punjab", level: "Province", data: "No separate weekly series in this system.", covered: false },
-  { area: "Khyber Pakhtunkhwa", level: "Province", data: "No separate weekly series in this system.", covered: false },
-  { area: "Balochistan", level: "Province", data: "No separate weekly series in this system.", covered: false },
-  { area: "Islamabad Capital Territory", level: "Territory", data: "No separate weekly series in this system.", covered: false },
-  { area: "Gilgit-Baltistan", level: "Territory", data: "No separate weekly series in this system.", covered: false },
-  { area: "Azad Jammu and Kashmir", level: "Territory", data: "No separate weekly series in this system.", covered: false },
+const DISTRICT_REGIONS: Array<{ code: RegionCode; name: string }> = [
+  { code: "kp", name: "Khyber Pakhtunkhwa" },
+  { code: "sindh", name: "Sindh" },
 ];
 
+/** Shades of one colour for case counts; limits are rounded parts of the largest district. */
+function districtFills(rows: Array<{ shape: string; cases: number | null }>): { fills: Record<string, AreaFill>; steps: number[] } {
+  const total = new Map<string, number>();
+  for (const r of rows) if (r.cases !== null) total.set(r.shape, (total.get(r.shape) ?? 0) + r.cases);
+  const max = Math.max(1, ...total.values());
+  const steps = [...new Set([0.05, 0.2, 0.5].map((f) => Math.max(1, Math.round(max * f))))];
+  const fills: Record<string, AreaFill> = {};
+  for (const [shape, cases] of total) {
+    const k = cases === 0 ? 0 : 1 + steps.filter((s) => cases >= s).length;
+    fills[shape] = {
+      fill: cases === 0 ? "var(--positive-solid)" : "var(--critical-solid)",
+      opacity: [0.15, 0.15, 0.35, 0.6, 0.95][k],
+      label: `${formatCases(cases)} suspected cases`,
+    };
+  }
+  return { fills, steps };
+}
+
 export function RiskMapPage() {
-  const regions = useApiQuery(() => api.getRegions(), []);
-  const risk = useApiQuery(() => api.getCurrentRisk(), []);
-  const cases = useApiQuery(() => api.getCases(), []);
-  const { status } = useDataStatus();
+  const outlook = useApiQuery(() => api.getOutlook(), []);
+  const [selected, setSelected] = useState<string>("kp");
+  const [area, setArea] = useState<RegionCode>("kp");
+  const [week, setWeek] = useState<string | undefined>(undefined);
+  const districts = useApiQuery(() => api.getDistricts(area, week), [area, week]);
 
-  if (regions.loading || risk.loading || cases.loading) return <LoadingState label="Loading coverage…" />;
-  for (const q of [regions, risk, cases]) if (q.error) return <ErrorState error={q.error} onRetry={q.reload} />;
+  if (outlook.loading) return <LoadingState label="Loading the map…" />;
+  if (outlook.error) return <ErrorState error={outlook.error} onRetry={outlook.reload} />;
+  if (!outlook.data) return <EmptyState message="No regional data loaded yet." />;
+  const data = outlook.data;
 
-  const region = regions.data?.[0];
-  const obs = observedRows(cases.data ?? []);
-  const level = risk.data ? asRiskLevel(risk.data.risk_level) : null;
-  const style = level ? RISK_STYLE[level] : null;
+  const fills: Record<string, AreaFill> = Object.fromEntries([
+    ...data.regions.map((r) => [
+      r.region,
+      { fill: LEVEL_COLOR[r.current_level], label: `${r.current_level}, ${formatCases(r.current_cases)} suspected cases` },
+    ]),
+    ...data.not_forecast.map((r) => [
+      r.region,
+      { fill: "var(--text-muted)", opacity: 0.3, label: "no level; reports are too few or missing" },
+    ]),
+  ]);
+  const region = data.regions.find((r) => r.region === selected);
+  const other = data.not_forecast.find((r) => r.region === selected);
+  const d = districts.data;
+  const shaded = d ? districtFills(d.districts) : null;
 
   return (
     <div className="space-y-8">
       <header>
         <h1 className="text-[1.5rem] font-semibold tracking-tight text-ink">Risk Map</h1>
         <p className="mt-1 max-w-3xl text-[13px] leading-relaxed text-ink-soft">
-          Which areas the system can forecast and warn for, and which it cannot.
+          Level of each province in the latest reported week, and the districts behind it where NIH publishes them.
         </p>
       </header>
 
-      <HistoricalNotice status={status} />
+      <BulletinNotice outlook={data} />
 
-      <div className="callout text-[13.5px] leading-relaxed" data-testid="coverage-notice">
-        <strong>This system covers one area: {region?.name ?? "Pakistan (national)"}.</strong> Its forecast and
-        warning describe national weekly totals. No province, city or neighbourhood risk is shown, because the
-        public weekly data for those areas is too short to build or test a forecast. A map shaded by area would
-        suggest local detail the data does not have, so none is drawn.
-      </div>
-
-      <Section id="coverage" title="Coverage by area">
-        <div className="overflow-x-auto rounded-lg border border-hair">
-          <table className="data-table" data-testid="coverage-table">
-            <thead>
-              <tr>
-                <th>Area</th>
-                <th>Level</th>
-                <th>Weekly case data</th>
-                <th>Forecast and warning</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td className="font-semibold text-ink">{region?.name ?? "Pakistan (National)"}</td>
-                <td>Country</td>
-                <td>
-                  {obs.length > 0
-                    ? `${obs.length} reported weeks, ${formatWeek(obs[0].week)} – ${formatWeek(obs[obs.length - 1].week)} (OpenDengue V1.4)`
-                    : "—"}
-                </td>
-                <td>
-                  {level && style ? (
-                    <span className="rounded px-2 py-0.5 text-[12px] font-semibold" style={{ color: style.color, background: style.bg }}>
-                      {level}
-                    </span>
-                  ) : (
-                    "—"
-                  )}{" "}
-                  <Link to="/warnings" className="ml-1 text-telemetry hover:underline">
-                    details
-                  </Link>
-                </td>
-              </tr>
-              {NOT_MODELLED.map((r) => (
-                <tr key={r.area}>
-                  <td className="text-ink">{r.area}</td>
-                  <td>{r.level}</td>
-                  <td className="text-ink-soft">{r.data}</td>
-                  <td className="text-ink-muted">Not available</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      <section aria-label="Provinces" className="grid items-start gap-6 lg:grid-cols-[1.3fr_1fr]">
+        <div className="rounded-lg border border-hair p-3" data-testid="province-map">
+          <ProvinceMap fills={fills} selected={selected} onSelect={setSelected} />
+          <ul className="flex flex-wrap gap-x-4 gap-y-1 px-1 pt-2 text-[12px] text-ink-soft">
+            {LEVELS.map((l) => (
+              <li key={l}>
+                <LevelTag level={l} />
+              </li>
+            ))}
+            <li>Grey: no level available</li>
+          </ul>
         </div>
-        <p className="text-[12.5px] text-ink-soft">
-          Cases from every province are part of the national total, so a national rise can come from any of them.
-        </p>
+        <div className="space-y-3" data-testid="map-detail" aria-live="polite">
+          {region && (
+            <>
+              <h2 className="text-[17px] font-semibold text-ink">{region.name}</h2>
+              <div className="flex flex-wrap gap-4 text-[13px]">
+                <span>
+                  Now: <LevelTag level={region.current_level} />
+                </span>
+                <span>
+                  Next 4 weeks: <WarningTag state={region.warning} />
+                </span>
+              </div>
+              <p className="text-[13.5px] leading-relaxed text-ink">{nowSentence(region)}</p>
+              <p className="text-[13.5px] leading-relaxed text-ink">{forecastSentence(region)}</p>
+              <Link to={`/predictions?region=${region.region}`} className="text-[13px] text-telemetry underline-offset-2 hover:underline">
+                Forecast for {region.name}
+              </Link>
+            </>
+          )}
+          {other && (
+            <>
+              <h2 className="text-[17px] font-semibold text-ink">{other.name}</h2>
+              <p className="text-[13.5px] leading-relaxed text-ink">
+                {other.reason}: {other.weeks_reported} of {other.weeks_in_run} weeks since May 2023 have a figure
+                {other.last_reported_week && `, the last one for the week of ${formatWeek(other.last_reported_week)}`}. No
+                level or forecast is given.
+              </p>
+            </>
+          )}
+          <p className="text-[12.5px] text-ink-soft">
+            Levels compare a province with its own past, so a small province can be High with fewer cases than a large
+            one that is Normal.
+          </p>
+        </div>
+      </section>
+
+      <Section
+        id="districts"
+        title="Reported cases by district"
+        description="Observed counts, not forecasts. NIH lists dengue by district only in weeks when it is among a province's most reported diseases."
+        actions={
+          <RegionTabs
+            value={area}
+            onChange={(c) => {
+              setWeek(undefined);
+              setArea(c);
+            }}
+            options={DISTRICT_REGIONS}
+          />
+        }
+      >
+        {districts.error ? (
+          <ErrorState error={districts.error} onRetry={districts.reload} />
+        ) : !d || !shaded || districts.loading ? (
+          <LoadingState label="Loading districts…" />
+        ) : (
+          <>
+            <label className="block w-56 space-y-1 text-xs">
+              <span className="font-medium text-ink-soft">Week ({d.weeks.length} available)</span>
+              <select
+                aria-label="District week"
+                value={d.week ?? ""}
+                onChange={(e) => setWeek(e.target.value)}
+                className="field w-full text-xs focus-visible:outline-none"
+              >
+                {[...d.weeks].reverse().map((w) => (
+                  <option key={w} value={w}>
+                    {formatWeek(w)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div className="grid items-start gap-6 lg:grid-cols-[1.3fr_1fr]">
+              <div className="rounded-lg border border-hair p-3">
+                <DistrictMap region={area} fills={shaded.fills} />
+                <p className="pt-2 text-[12px] text-ink-soft">
+                  Darker red: more cases (steps at {shaded.steps.map(formatCases).join(", ")}). Pale green: none reported.
+                  Grey: not listed.
+                </p>
+              </div>
+              <div className="max-h-[460px] overflow-auto rounded-lg border border-hair">
+                <table className="data-table tabular-nums" data-testid="district-table">
+                  <thead>
+                    <tr>
+                      <th>District</th>
+                      <th className="text-right">Suspected cases</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {d.districts.map((x) => (
+                      <tr key={x.name}>
+                        <td>{x.name}</td>
+                        <td className="text-right">{x.cases === null ? "not reported" : formatCases(x.cases)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            {area === "sindh" && (
+              <p className="callout max-w-4xl text-[13px] leading-relaxed" data-testid="karachi-note">
+                <strong>Karachi:</strong>{" "}
+                {d.karachi && `${formatCases(d.karachi.cases)} suspected cases in the listed districts this week. `}
+                Only {d.weeks.length} weeks have district figures for Sindh, far too few to fit or test a Karachi
+                forecast, so none is shown and nothing is estimated from the provincial total.
+              </p>
+            )}
+          </>
+        )}
       </Section>
 
-      <Section id="weather-input" title="Weather input">
-        <p className="max-w-3xl text-[13.5px] leading-relaxed text-ink">
-          {region?.weather_proxy ??
-            "Karachi daily weather (NASA POWER, 24.86 N 67.01 E) is used for the whole country."}
-        </p>
-      </Section>
-
-      <Section id="what-needed" title="What a real risk map would need">
-        <ul className="list-disc space-y-1.5 pl-5 text-[13.5px] leading-relaxed text-ink">
-          <li>Weekly confirmed cases for each area, covering at least three outbreak seasons.</li>
-          <li>Local weather for each area instead of one city's weather.</li>
-          <li>A forecast fitted and back-tested per area, the same way the national one is.</li>
-        </ul>
-        <details className="rounded-lg border border-hair px-4 py-3 text-[12.5px]">
-          <summary className="cursor-pointer font-semibold text-ink">Full data-limitation statement (D1)</summary>
-          <p className="mt-2 leading-relaxed text-ink-soft">{region?.limitation_statement}</p>
-        </details>
-      </Section>
+      <p className="text-[12px] text-ink-muted">
+        Boundaries: OCHA HDX (cod-ab-pak, CC BY-IGO), simplified for display. They do not express a position on any
+        border.
+      </p>
     </div>
   );
 }

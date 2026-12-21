@@ -1,10 +1,14 @@
 import { api } from "../api/client";
+import { Section } from "../components/Provenance";
+import { ALL_REGIONS } from "../components/Regional";
+import { formatCases, formatWeek } from "../lib/situation";
 import { PlotlyChart } from "../components/PlotlyChart";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateViews";
 import { useApiQuery } from "../hooks/useApi";
 
 export function QualityPage({ dark }: { dark: boolean }) {
   const quality = useApiQuery(() => api.getQuality(), []);
+  const regional = useApiQuery(() => api.getRegionalQuality(), []);
 
   if (quality.loading) return <LoadingState label="Loading data quality report..." />;
   if (quality.error) return <ErrorState error={quality.error} onRetry={quality.reload} />;
@@ -15,7 +19,66 @@ export function QualityPage({ dark }: { dark: boolean }) {
   return (
     <div className="space-y-5">
       <header className="pb-1">
-        <h1 className="page-title">Data Quality &amp; Provenance Report</h1>
+        <h1 className="page-title">Data Quality</h1>
+      </header>
+
+      {regional.data && (
+        <Section
+          id="bulletins"
+          title="Provincial data from NIH bulletins"
+          description={`Every count is read from the published PDF tables and the row is added up against its printed total. ${regional.data.bulletins_with_dengue_row} of ${regional.data.bulletins_read} bulletins list dengue in the province table.`}
+        >
+          <div className="overflow-x-auto rounded-lg border border-hair">
+            <table className="data-table tabular-nums" data-testid="regional-quality">
+              <thead>
+                <tr>
+                  <th>Province</th>
+                  <th className="text-right">Weeks reported</th>
+                  <th className="text-right">Not reported</th>
+                  <th className="text-right">Suspected cases</th>
+                </tr>
+              </thead>
+              <tbody>
+                {ALL_REGIONS.map(({ code, name }) => {
+                  const x = regional.data!.regions[code];
+                  return (
+                    <tr key={code}>
+                      <td>{name}</td>
+                      <td className="text-right">
+                        {x.weeks_reported} of {x.weeks_in_run}
+                      </td>
+                      <td className="text-right">{x.weeks_missing}</td>
+                      <td className="text-right">{formatCases(x.total_cases)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <ul className="max-w-4xl list-disc space-y-1.5 pl-5 text-[13.5px] leading-relaxed text-ink">
+            {regional.data.opendengue_check && (
+              <li>
+                Cross-check: over {regional.data.opendengue_check.months} months the bulletins add up to{" "}
+                {formatCases(regional.data.opendengue_check.nih_total)} cases and OpenDengue has{" "}
+                {formatCases(regional.data.opendengue_check.opendengue_total)} (correlation of the monthly totals{" "}
+                {regional.data.opendengue_check.monthly_correlation.toFixed(2)}).
+              </li>
+            )}
+            <li>
+              {regional.data.checksum_mismatches.length} bulletins print a total that does not match their own row
+              (weeks of {regional.data.checksum_mismatches.map((m) => formatWeek(m.week_start)).join(", ")}). The
+              provincial figures are kept as printed.
+            </li>
+            <li>
+              Punjab shows a zero in {regional.data.punjab_zero_weeks_treated_as_missing.length} weeks that stand
+              next to unreported weeks. These are treated as not reported.
+            </li>
+          </ul>
+        </Section>
+      )}
+
+      <header className="border-t border-hair pt-5">
+        <h2 className="text-[15px] font-semibold text-ink">National study data, 2013–2017</h2>
         <p className="page-sub mt-1">
           Region: <span className="font-medium">{q.region}</span> | Resolution:{" "}
           <span className="font-mono">{q.temporal_resolution}</span> | Case Definition:{" "}
@@ -59,7 +122,7 @@ export function QualityPage({ dark }: { dark: boolean }) {
       />
 
       <div className="glass max-h-[520px] overflow-auto">
-        <table className="data-table tabular-nums">
+        <table className="data-table tabular-nums" data-testid="national-quality">
           <thead>
             <tr>
               <th className="p-2.5">Year</th>

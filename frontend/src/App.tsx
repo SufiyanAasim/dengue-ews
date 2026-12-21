@@ -10,7 +10,11 @@ import { OverviewPage } from "./pages/OverviewPage";
 import { PredictionsPage } from "./pages/PredictionsPage";
 import { QualityPage } from "./pages/QualityPage";
 import { RiskMapPage } from "./pages/RiskMapPage";
-import { ScenarioPage } from "./pages/ScenarioPage";
+import { EnvironmentPage } from "./pages/EnvironmentPage";
+import { NationalForecastPage } from "./pages/national/NationalForecastPage";
+import { NationalTrendsPage } from "./pages/national/NationalTrendsPage";
+import { ScenarioPage } from "./pages/national/ScenarioPage";
+import { ValidationPage } from "./pages/methodology/ValidationPage";
 import { ThresholdsPage } from "./pages/ThresholdsPage";
 import { TrendsPage } from "./pages/TrendsPage";
 import { WarningsPage } from "./pages/WarningsPage";
@@ -60,14 +64,18 @@ export function App() {
           <Route path="/" element={<OverviewPage dark={dark} />} />
           <Route path="/trends" element={<TrendsPage dark={dark} />} />
           <Route path="/predictions" element={<PredictionsPage dark={dark} />} />
-          <Route path="/predictions/scenario" element={<ScenarioPage dark={dark} />} />
           <Route path="/risk-map" element={<RiskMapPage />} />
           <Route path="/warnings" element={<WarningsPage />} />
+          <Route path="/environment" element={<EnvironmentPage dark={dark} />} />
 
           {/* Technical workspace */}
           <Route path="/methodology" element={<MethodologyPage />} />
           <Route path="/methodology/data-sources" element={<DataPage />} />
           <Route path="/methodology/data-quality" element={<QualityPage dark={dark} />} />
+          <Route path="/methodology/validation" element={<ValidationPage />} />
+          <Route path="/methodology/national/trends" element={<NationalTrendsPage dark={dark} />} />
+          <Route path="/methodology/national/forecast" element={<NationalForecastPage dark={dark} />} />
+          <Route path="/methodology/national/scenarios" element={<ScenarioPage dark={dark} />} />
           <Route path="/methodology/models" element={<ModelsPage />} />
           <Route path="/methodology/critical-temperature" element={<ThresholdsPage dark={dark} />} />
           <Route path="/methodology/model-comparison" element={<ComparePage dark={dark} />} />

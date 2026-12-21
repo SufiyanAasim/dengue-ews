@@ -1,6 +1,7 @@
 import {
   AlertTriangle,
   BookOpen,
+  CloudSun,
   LayoutDashboard,
   LineChart,
   Map as MapIcon,
@@ -59,6 +60,21 @@ export const METHOD_PAGES: NavLeaf[] = [
   { to: "/methodology/methods/map", label: "Method Map", hint: "Where each method lives in the code and tests" },
 ];
 
+/** The host–vector study on older national data that the numerical methods are shown on. */
+export const NATIONAL_PAGES: NavLeaf[] = [
+  { to: "/methodology/national/trends", label: "National cases", hint: "Confirmed cases by week, 2013–2017" },
+  {
+    to: "/methodology/national/forecast",
+    label: "Host–vector forecast",
+    hint: "The mechanistic model on past national outbreaks",
+  },
+  {
+    to: "/methodology/national/scenarios",
+    label: "Weather scenarios",
+    hint: "What if it is warmer or wetter than usual",
+  },
+];
+
 export const NAV_ITEMS: NavItem[] = [
   { to: "/", label: "Overview", icon: LayoutDashboard, hint: "Current dengue situation and what to expect" },
   { to: "/trends", label: "Dengue Trends", icon: LineChart, hint: "Reported cases by week, season and year" },
@@ -66,22 +82,20 @@ export const NAV_ITEMS: NavItem[] = [
     to: "/predictions",
     label: "Predictions",
     icon: TrendingUp,
-    hint: "Expected cases for the next 4–12 weeks",
-    children: [
-      { to: "/predictions", label: "Case forecast", hint: "Expected cases for the next 4–12 weeks" },
-      {
-        to: "/predictions/scenario",
-        label: "Weather scenarios",
-        hint: "What if it is warmer or wetter than usual",
-      },
-    ],
+    hint: "Expected cases by province for the next 1–12 weeks",
   },
-  { to: "/risk-map", label: "Risk Map", icon: MapIcon, hint: "Which areas the system covers and their risk" },
+  { to: "/risk-map", label: "Risk Map", icon: MapIcon, hint: "Level by province and reported cases by district" },
   {
     to: "/warnings",
     label: "Early Warnings",
     icon: AlertTriangle,
-    hint: "Warning level, its track record and preparedness",
+    hint: "Outbreak warnings by province and their record",
+  },
+  {
+    to: "/environment",
+    label: "Weather",
+    icon: CloudSun,
+    hint: "Observed and forecast weather, and what it means for dengue",
   },
   {
     to: "/methodology",
@@ -91,7 +105,12 @@ export const NAV_ITEMS: NavItem[] = [
     children: [
       { to: "/methodology", label: "Overview", hint: "How the system works, for technical readers" },
       { to: "/methodology/data-sources", label: "Data Sources", hint: "Where every number comes from" },
-      { to: "/methodology/data-quality", label: "Data Quality", hint: "Gaps, filled weeks and cross-checks" },
+      { to: "/methodology/data-quality", label: "Data Quality", hint: "Missing weeks, checks and cross-checks" },
+      {
+        to: "/methodology/validation",
+        label: "Forecast Validation",
+        hint: "Provincial forecasts and warnings against what happened",
+      },
       {
         to: "/methodology/models",
         label: "Mathematical Models",
@@ -103,6 +122,7 @@ export const NAV_ITEMS: NavItem[] = [
         hint: "Temperature band where R₀ > 1",
       },
       { label: "Numerical Methods", items: METHOD_PAGES },
+      { label: "National study 2013–2017", items: NATIONAL_PAGES },
       {
         to: "/methodology/model-comparison",
         label: "Model Comparison",
@@ -128,7 +148,8 @@ export const LEGACY_REDIRECTS: Record<string, string> = {
   "/data": "/methodology/data-sources",
   "/quality": "/methodology/data-quality",
   "/forecast": "/predictions",
-  "/scenario": "/predictions/scenario",
+  "/scenario": "/methodology/national/scenarios",
+  "/predictions/scenario": "/methodology/national/scenarios",
   "/compare": "/methodology/model-comparison",
   "/thresholds": "/methodology/critical-temperature",
   "/backtest": "/methodology/backtesting",

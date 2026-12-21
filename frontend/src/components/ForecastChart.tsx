@@ -26,6 +26,7 @@ export function ForecastChart({
   origin,
   dark,
   capacity,
+  capacityLabel = "Planning capacity",
   actualAfter = true,
   defaultRange = "26",
   showRange = true,
@@ -37,6 +38,7 @@ export function ForecastChart({
   origin: string;
   dark: boolean;
   capacity?: number;
+  capacityLabel?: string;
   /** Also plot reported weeks after the start week (only exists for past start weeks). */
   actualAfter?: boolean;
   defaultRange?: RangeKey;
@@ -72,6 +74,7 @@ export function ForecastChart({
       x: [...predicted.map((p) => p.week), ...[...predicted].reverse().map((p) => p.week)],
       y: [...predicted.map((p) => p.upper ?? p.cases), ...[...predicted].reverse().map((p) => p.lower ?? p.cases)],
       type: "scatter",
+      mode: "lines",
       fill: "toself",
       fillcolor: c.telemetryFill,
       line: { width: 0 },
@@ -189,7 +192,7 @@ export function ForecastChart({
                 y: capacity,
                 xanchor: "left" as const,
                 yanchor: "bottom" as const,
-                text: `Planning capacity: ${capacity.toLocaleString("en-US")} cases/week`,
+                text: `${capacityLabel}: ${Math.round(capacity).toLocaleString("en-US")} cases/week`,
                 showarrow: false,
                 font: { size: 10.5, color: c.critical },
               },

@@ -48,6 +48,8 @@
 
   --warning-solid: #d97706;
   --warning-bright: #b45309;
+  --level-elevated: #a16207;
+  --level-high: #c2410c;
   --warning-soft-bg: rgba(217, 119, 6, 0.12);
   --warning-border: rgba(217, 119, 6, 0.34);
   --warning-glow: none;
@@ -119,6 +121,8 @@
 
   --warning-solid: #f59e0b;
   --warning-bright: #fbbf24;
+  --level-elevated: #facc15;
+  --level-high: #f97316;
   --warning-soft-bg: rgba(245, 158, 11, 0.15);
   --warning-border: rgba(251, 191, 36, 0.38);
   --warning-glow: none;

@@ -7,6 +7,7 @@ import { useApiQuery } from "../hooks/useApi";
 import { formatWeek } from "../lib/situation";
 
 const CITATION =
+  "National Institute of Health, Islamabad: IDSR Weekly Public Health Bulletin, 2021–2026; " +
   "Clarke J. et al. OpenDengue: data from the OpenDengue database, Version 1.4 (CC BY 4.0); " +
   "NASA Langley Research Center POWER Project, daily weather for 24.86 N, 67.01 E; " +
   "Mordecai E. A. et al. (2017), PLOS Neglected Tropical Diseases, doi:10.1371/journal.pntd.0005568.";
@@ -33,6 +34,7 @@ export function DataPage() {
   const cases = useApiQuery(() => api.getCases(), []);
   const weather = useApiQuery(() => api.getWeather(), []);
   const regions = useApiQuery(() => api.getRegions(), []);
+  const quality = useApiQuery(() => api.getRegionalQuality(), []);
   const [copied, setCopied] = useState(false);
 
   if (cases.loading || weather.loading) return <LoadingState label="Loading historical cases and weather…" />;
@@ -73,10 +75,8 @@ export function DataPage() {
       <header>
         <h1 className="text-[1.5rem] font-semibold tracking-tight text-ink">Data Sources</h1>
         <p className="mt-1 max-w-3xl text-[13px] leading-relaxed text-ink-soft">
-          Historical surveillance and weather data behind every figure: {caseRows.length} calendar weeks from{" "}
-          {formatWeek(caseRows[0].week_start)} to {formatWeek(caseRows[caseRows.length - 1].week_start)},{" "}
-          {reported} with a reported count and {filled} filled by interpolation. All data is historical; nothing
-          is fetched live.
+          Where every number in the application comes from. Case data is loaded from published bulletins; only the
+          16-day weather forecast is fetched live.
         </p>
       </header>
 
@@ -93,16 +93,46 @@ export function DataPage() {
             </thead>
             <tbody>
               <tr>
+                <td className="font-medium text-ink">NIH Pakistan, IDSR weekly bulletins</td>
+                <td>Weekly suspected dengue cases by province; by district in some weeks</td>
+                <td>Overview, trends, predictions, map and warnings</td>
+                <td>Reported surveillance</td>
+              </tr>
+              <tr>
+                <td className="font-medium text-ink">NASA POWER, six cities</td>
+                <td>Daily temperature, rainfall, humidity since 2010</td>
+                <td>Weather page, normals, and the test of weather in the forecast</td>
+                <td>Observed weather (satellite and model based)</td>
+              </tr>
+              <tr>
+                <td className="font-medium text-ink">Open-Meteo forecast (CC BY 4.0)</td>
+                <td>Daily weather for the next 16 days</td>
+                <td>Weather page only; not an input of the case forecast</td>
+                <td>Forecast, fetched live</td>
+              </tr>
+              <tr>
+                <td className="font-medium text-ink">Census 2023, Pakistan Bureau of Statistics</td>
+                <td>Population of each province</td>
+                <td>Cases per 100,000 people</td>
+                <td>Official count</td>
+              </tr>
+              <tr>
+                <td className="font-medium text-ink">OCHA HDX boundaries (CC BY-IGO)</td>
+                <td>Province and district outlines</td>
+                <td>Risk map</td>
+                <td>Reference data</td>
+              </tr>
+              <tr>
                 <td className="font-medium text-ink">OpenDengue V1.4 (CC BY 4.0)</td>
-                <td>Weekly confirmed dengue cases, Pakistan national totals</td>
-                <td>Trends, model fitting, back-testing</td>
+                <td>Confirmed national cases by week, 2013–2017, and by month since 2023</td>
+                <td>National study; cross-check of the bulletins</td>
                 <td>Historical surveillance</td>
               </tr>
               <tr>
                 <td className="font-medium text-ink">NASA POWER daily weather</td>
                 <td>Temperature, rainfall, humidity at 24.86 N, 67.01 E (Karachi)</td>
-                <td>Mosquito trait curves in the model; future weeks use a 10-year average</td>
-                <td>Historical observations (no weather forecasts)</td>
+                <td>National study: mosquito trait curves; future weeks use a 10-year average</td>
+                <td>Historical observations</td>
               </tr>
               <tr>
                 <td className="font-medium text-ink">NOAA GHCN-Daily, Karachi station</td>
@@ -125,13 +155,40 @@ export function DataPage() {
             {copied ? "Copied" : "Copy citation"}
           </button>
           <button type="button" className="btn" onClick={download}>
-            <Download aria-hidden="true" className="h-3.5 w-3.5" /> Download weekly data (CSV)
+            <Download aria-hidden="true" className="h-3.5 w-3.5" /> Download national data (CSV)
           </button>
         </div>
       </Section>
 
+      <Section
+        id="regional"
+        title="Provincial data"
+        description={
+          quality.data
+            ? `${quality.data.bulletins_read} bulletins read; an unbroken weekly run from ${formatWeek(quality.data.unbroken_run_start)} to the week of ${formatWeek(quality.data.last_week)}.`
+            : undefined
+        }
+      >
+        <ul className="max-w-4xl list-disc space-y-1.5 pl-5 text-[13.5px] leading-relaxed text-ink">
+          <li>
+            Counts are <strong>suspected</strong> cases sent in by health facilities. Many are never tested, and
+            facilities that do not report are missing from the count.
+          </li>
+          <li>A province marked “not reported” stays empty. It is never counted as zero, and no gap is filled.</li>
+          <li>
+            Karachi has district figures in {quality.data?.karachi_weeks.length ?? "a few"} weeks only, so there is no
+            Karachi forecast.
+          </li>
+          <li>Bulletins come out with a delay of some weeks and are loaded by running the project's refresh command.</li>
+        </ul>
+      </Section>
+
       {region && (
-        <Section id="limits" title="Scope and limitations">
+        <Section
+          id="limits"
+          title="National study data, 2013–2017"
+          description={`${caseRows.length} calendar weeks from ${formatWeek(caseRows[0].week_start)} to ${formatWeek(caseRows[caseRows.length - 1].week_start)}, ${reported} with a reported count and ${filled} filled by interpolation.`}
+        >
           <div className="space-y-2 text-[13px] leading-relaxed text-ink">
             <p className="callout callout-warning">{region.limitation_statement}</p>
             <p className="callout">{region.weather_proxy}</p>
@@ -143,7 +200,7 @@ export function DataPage() {
         </Section>
       )}
 
-      <Section id="table" title="Weekly records" description="Every week in the database, newest first.">
+      <Section id="table" title="National weekly records" description="Every week of the national study, newest first.">
         <div className="max-h-[520px] overflow-auto rounded-lg border border-hair">
           <table className="data-table tabular-nums">
             <thead>

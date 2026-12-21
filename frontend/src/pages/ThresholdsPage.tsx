@@ -78,7 +78,6 @@ export function ThresholdsPage({ dark }: { dark: boolean }) {
           value={origin}
           onChange={setOrigin}
           label="Calibrate transmission at week"
-          ariaLabel="Calibration week"
         />
         <div className="md:col-span-2 text-xs text-ink-soft space-y-2">
           <p>

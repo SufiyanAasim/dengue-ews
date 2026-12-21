@@ -372,7 +372,212 @@ export interface HealthResponse {
   code_version: string;
 }
 
+export type Level = "Normal" | "Elevated" | "High" | "Critical";
+export type WarningState = "none" | "watch" | "warning";
+export type RegionCode = "sindh" | "kp" | "balochistan" | "punjab" | "islamabad";
+
+export interface RegionalForecastPoint {
+  week_start: string;
+  weeks_ahead: number;
+  cases: number;
+  lower: number | null;
+  upper: number | null;
+  reported: number | null;
+}
+
+export interface RegionOutlook {
+  region: RegionCode;
+  name: string;
+  population: number;
+  origin: string;
+  current_cases: number;
+  previous_cases: number | null;
+  four_week_mean: number | null;
+  previous_four_week_mean: number | null;
+  cases_per_100k: number;
+  same_season: { years: number; mean: number | null; last_year: number | null };
+  highest_on_record: number;
+  highest_week: string;
+  limits: Record<Exclude<Level, "Normal">, number>;
+  current_level: Level;
+  expected_level: Level;
+  possible_level: Level;
+  trend: "increasing" | "decreasing" | "stable";
+  warning: WarningState;
+  first_week_high: string | null;
+  peak_week: string | null;
+  forecast: RegionalForecastPoint[];
+}
+
+export interface OutlookResponse {
+  latest_week: string;
+  days_since_week_end: number;
+  interval: number;
+  warning_window_weeks: number;
+  level_percentiles: Record<Exclude<Level, "Normal">, number>;
+  model: string;
+  regions: RegionOutlook[];
+  not_forecast: Array<{
+    region: RegionCode;
+    name: string;
+    last_reported_week: string | null;
+    last_reported_cases: number | null;
+    weeks_reported: number;
+    weeks_in_run: number;
+    reason: string;
+  }>;
+}
+
+export interface RegionalForecastResponse extends RegionOutlook {
+  recent: Array<{ week_start: string; cases: number | null }>;
+  training_weeks: number;
+}
+
+export interface RegionalSeries {
+  region: RegionCode;
+  name: string;
+  population: number;
+  weeks: string[];
+  cases: Array<number | null>;
+  temperature: Array<number | null>;
+  rainfall: Array<number | null>;
+  humidity: Array<number | null>;
+}
+
+export type HorizonGroup = "1-4" | "5-8" | "9-12";
+export interface ModelScore {
+  n: number;
+  mae: number;
+  rmse: number;
+  smape: number;
+  bias: number;
+  log_mae: number;
+  mae_skill: number;
+  log_skill: number;
+}
+export interface Confusion {
+  hits: number;
+  false_alarms: number;
+  misses: number;
+  correct_quiet: number;
+  sensitivity: number | null;
+  precision: number | null;
+  false_alarm_rate: number | null;
+}
+export type ScoreTable = Record<HorizonGroup, Record<string, ModelScore>>;
+
+export interface RegionalEvaluation {
+  region: RegionCode;
+  last_week: string;
+  first_origin: string;
+  test_start: string;
+  interval: number;
+  models: Record<string, string>;
+  selected: string;
+  validation_mean_log_skill: Record<string, number>;
+  validation: ScoreTable;
+  test: ScoreTable;
+  all: ScoreTable;
+  outbreak_weeks: Record<string, Omit<ModelScore, "mae_skill" | "log_skill">>;
+  coverage: Record<HorizonGroup, { n: number; coverage: number | null }>;
+  warnings: {
+    weeks_checked: number;
+    warning: Confusion;
+    warning_or_watch: Confusion;
+    current_level_only: Confusion;
+    from_quiet_weeks: { warning: Confusion; warning_or_watch: Confusion };
+    outbreak_starts: Array<{ week_start: string; lead_weeks: number }>;
+  };
+  warning_history: Array<{
+    week_start: string;
+    warning: WarningState;
+    current_level: Level;
+    expected_level: Level;
+    high_limit: number;
+    peak_next_4: number | null;
+    high_reached: boolean | null;
+  }>;
+  host_vector: { failed_fits: number; all: ScoreTable } | null;
+}
+
+export interface DistrictsResponse {
+  region: RegionCode;
+  weeks: string[];
+  week: string | null;
+  districts: Array<{ name: string; shape: string; cases: number | null }>;
+  karachi: { cases: number; population: number } | null;
+}
+
+export interface EnvironmentDay {
+  date: string;
+  temperature: number | null;
+  temperature_min: number | null;
+  temperature_max: number | null;
+  rainfall: number | null;
+  humidity: number | null;
+  suitability: number | null;
+}
+
+export interface EnvironmentResponse {
+  region: RegionCode;
+  name: string;
+  places: string[];
+  normal_years: [number, number];
+  observed: Array<{
+    week_start: string;
+    temperature: number | null;
+    rainfall: number | null;
+    humidity: number | null;
+    temperature_normal: number;
+    rainfall_normal: number;
+    humidity_normal: number;
+    suitability: number | null;
+  }>;
+  normals: Array<{ week: number; temperature: number; rainfall: number; humidity: number }>;
+  forecast: { available: boolean; retrieved_at: string | null; places: string[]; days: EnvironmentDay[] };
+  best_temperature: number;
+  weather_test: Record<HorizonGroup, { seasonal_growth: number; with_weather: number }> | null;
+}
+
+export interface RegionalQuality {
+  bulletins_read: number;
+  bulletins_with_dengue_row: number;
+  first_week: string;
+  unbroken_run_start: string;
+  last_week: string;
+  weeks_without_dengue_row: string[];
+  checksum_mismatches: Array<{ week_start: string; file: string; detail: string[] }>;
+  punjab_zero_weeks_treated_as_missing: string[];
+  opendengue_check: {
+    months: number;
+    nih_total: number;
+    opendengue_total: number;
+    monthly_correlation: number;
+  } | null;
+  district_weeks: Record<string, number>;
+  karachi_weeks: string[];
+  lab_weeks: number;
+  regions: Record<
+    RegionCode,
+    { weeks_in_run: number; weeks_reported: number; weeks_missing: number; total_cases: number; max_cases: number | null }
+  >;
+}
+
 export const api = {
+  getOutlook: () => cachedGet<OutlookResponse>("/api/v1/regional/outlook"),
+  getSeries: (region: RegionCode) => cachedGet<RegionalSeries>(`/api/v1/regional/series?region=${region}`),
+  getEvaluation: (region: RegionCode) =>
+    cachedGet<RegionalEvaluation>(`/api/v1/regional/evaluation?region=${region}`),
+  getDistricts: (region: RegionCode, week?: string) =>
+    cachedGet<DistrictsResponse>(`/api/v1/regional/districts?region=${region}${week ? `&week=${week}` : ""}`),
+  getEnvironment: (region: RegionCode) =>
+    requestJson<EnvironmentResponse>(`/api/v1/regional/environment?region=${region}`),
+  getRegionalQuality: () => cachedGet<RegionalQuality>("/api/v1/regional/quality"),
+  runRegionalForecast: (body: { region: RegionCode; origin?: string; horizon_weeks: number }) =>
+    requestJson<RegionalForecastResponse>("/api/v1/regional/forecast", {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
   getHealth: () => requestJson<HealthResponse>("/api/v1/health"),
   getRegions: () => cachedGet<RegionInfo[]>("/api/v1/regions"),
   getCases: () => cachedGet<CaseRow[]>("/api/v1/data/cases"),

@@ -54,7 +54,6 @@ export function MethodNewtonPage({ dark }: { dark: boolean }) {
             value={origin}
             onChange={setOrigin}
             label="Fit transmission β₀ at week"
-            ariaLabel="Calibration week"
           />
         </div>
         <label className="space-y-1">
