@@ -1,0 +1,22 @@
+# Heuristic Early-Warning Risk Rules (Decision D12)
+# Documented as heuristic rules calibrated on training seasons only (not clinical triage).
+# Capacity is defined in reported cases per week (Decision D10).
+
+capacity_cases_per_week: 500.0
+baseline_floor_cases: 10.0
+
+critical:
+  min_peak_capacity_ratio: 1.0
+  min_growth_ratio: 1.25
+  require_temp_in_critical_band: false
+
+high:
+  min_peak_capacity_ratio: 0.50
+  require_temp_in_critical_band_for_capacity: true
+  alt_min_growth_ratio: 1.50
+  alt_min_peak_cases: 100.0
+
+moderate:
+  min_growth_ratio: 1.15
+  require_temp_in_critical_band_for_growth: true
+  alt_min_peak_capacity_ratio: 0.20
