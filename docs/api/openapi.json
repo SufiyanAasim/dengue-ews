@@ -58,6 +58,16 @@
         "operationId": "get_cases_api_v1_data_cases_get",
         "parameters": [
           {
+            "name": "region",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "pakistan_national",
+              "title": "Region"
+            }
+          },
+          {
             "name": "start_date",
             "in": "query",
             "required": false,
@@ -125,6 +135,16 @@
         "description": "Return stored weekly meteorological observations.",
         "operationId": "get_weather_api_v1_data_weather_get",
         "parameters": [
+          {
+            "name": "region",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "pakistan_national",
+              "title": "Region"
+            }
+          },
           {
             "name": "start_date",
             "in": "query",
@@ -1314,6 +1334,295 @@
           }
         }
       }
+    },
+    "/api/v1/regional/outlook": {
+      "get": {
+        "tags": [
+          "regional"
+        ],
+        "summary": "Outlook",
+        "description": "Current situation, forecast, risk level and warning for every region.",
+        "operationId": "outlook_api_v1_regional_outlook_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Outlook Api V1 Regional Outlook Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/regional/series": {
+      "get": {
+        "tags": [
+          "regional"
+        ],
+        "summary": "Series",
+        "description": "Weekly reported cases and observed weather of one region.",
+        "operationId": "series_api_v1_regional_series_get",
+        "parameters": [
+          {
+            "name": "region",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Region"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Series Api V1 Regional Series Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/regional/forecast": {
+      "post": {
+        "tags": [
+          "regional"
+        ],
+        "summary": "Run Forecast",
+        "description": "Fit the model on data up to the origin week and forecast the weeks after it.",
+        "operationId": "run_forecast_api_v1_regional_forecast_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegionalForecastRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Run Forecast Api V1 Regional Forecast Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/regional/evaluation": {
+      "get": {
+        "tags": [
+          "regional"
+        ],
+        "summary": "Evaluation",
+        "description": "Back-test scores, range coverage and warning record of one region.",
+        "operationId": "evaluation_api_v1_regional_evaluation_get",
+        "parameters": [
+          {
+            "name": "region",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Region"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Evaluation Api V1 Regional Evaluation Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/regional/districts": {
+      "get": {
+        "tags": [
+          "regional"
+        ],
+        "summary": "Districts",
+        "description": "District counts for one of the weeks in which the bulletin lists them.",
+        "operationId": "districts_api_v1_regional_districts_get",
+        "parameters": [
+          {
+            "name": "region",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Region"
+            }
+          },
+          {
+            "name": "week",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Week"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Districts Api V1 Regional Districts Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/regional/environment": {
+      "get": {
+        "tags": [
+          "regional"
+        ],
+        "summary": "Environment",
+        "description": "Observed weather, long-run normals, the 16-day forecast and temperature suitability.",
+        "operationId": "environment_api_v1_regional_environment_get",
+        "parameters": [
+          {
+            "name": "region",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Region"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Environment Api V1 Regional Environment Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/regional/quality": {
+      "get": {
+        "tags": [
+          "regional"
+        ],
+        "summary": "Quality",
+        "description": "Coverage and checks of the regional data set.",
+        "operationId": "quality_api_v1_regional_quality_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Quality Api V1 Regional Quality Get"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1791,6 +2100,39 @@
         },
         "type": "object",
         "title": "PeakRequest"
+      },
+      "RegionalForecastRequest": {
+        "properties": {
+          "region": {
+            "type": "string",
+            "title": "Region"
+          },
+          "origin": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin"
+          },
+          "horizon_weeks": {
+            "type": "integer",
+            "maximum": 12.0,
+            "minimum": 1.0,
+            "title": "Horizon Weeks",
+            "default": 12
+          }
+        },
+        "type": "object",
+        "required": [
+          "region"
+        ],
+        "title": "RegionalForecastRequest",
+        "description": "Region, origin week (default: the latest reported week) and number of weeks ahead."
       },
       "ScenarioRequest": {
         "properties": {
