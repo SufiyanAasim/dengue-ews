@@ -1,0 +1,111 @@
+# Host-Vector (SIR human / SI mosquito) Dengue Model Parameters
+# Time unit of ODE solver: weeks (D13). Per-day rates are converted via units.per_day_to_per_week().
+
+study:
+  region: "Pakistan (National)"
+  population_nh:
+    value: 241499431
+    units: "persons"
+    fixed: true
+    verified: true
+    source: "Pakistan Bureau of Statistics, 7th Population and Housing Census 2023 (https://www.pbs.gov.pk/)"
+  seed_i0:
+    value: 1.0e-6
+    units: "dimensionless"
+    fixed: true
+    verified: false
+    status: "proxy"
+    reason: "Initial infected human fraction; standard small epidemic seed to be tested in sensitivity analysis"
+
+human:
+  infectious_period_days:
+    value: 5.0
+    units: "days"
+    fixed: true
+    verified: true
+    source: "WHO Dengue Guidelines / Gubler (1998) / Nishiura & Halstead (2007) viremia duration (4-7 days)"
+  gamma_per_day:
+    value: 0.2
+    units: "1/day"
+    fixed: true
+    verified: true
+    source: "Reciprocal of infectious_period_days (1 / 5.0)"
+
+thermal_traits:
+  # Source: Mordecai et al. (2017), PLOS Neglected Tropical Diseases, S2 Text Table B
+  # DOI: 10.1371/journal.pntd.0005568
+  biting_rate_a:
+    form: "briere"
+    c: 2.02e-4
+    T0: 13.35
+    Tm: 40.08
+    units: "1/day"
+    fixed: true
+    verified: true
+    source: "DOI:10.1371/journal.pntd.0005568 (S2 Text Table B, Ae. aegypti a)"
+  transmission_prob_b:
+    form: "briere"
+    c: 8.49e-4
+    T0: 17.05
+    Tm: 35.83
+    units: "dimensionless"
+    fixed: true
+    verified: true
+    source: "DOI:10.1371/journal.pntd.0005568 (S2 Text Table B, Ae. aegypti DENV b)"
+  infection_prob_c:
+    form: "briere"
+    c: 4.91e-4
+    T0: 12.22
+    Tm: 37.46
+    units: "dimensionless"
+    fixed: true
+    verified: true
+    source: "DOI:10.1371/journal.pntd.0005568 (S2 Text Table B, Ae. aegypti DENV c)"
+  pdr:
+    form: "briere"
+    c: 6.65e-5
+    T0: 10.68
+    Tm: 45.90
+    units: "1/day"
+    fixed: true
+    verified: true
+    source: "DOI:10.1371/journal.pntd.0005568 (S2 Text Table B, Ae. aegypti DENV PDR = 1/tau)"
+  lifespan_lf:
+    form: "quadratic"
+    c: -1.48e-1
+    T0: 9.16
+    Tm: 37.73
+    units: "days"
+    fixed: true
+    verified: true
+    source: "DOI:10.1371/journal.pntd.0005568 (S2 Text Table B, Ae. aegypti lf = 1/mu)"
+
+rainfall_forcing:
+  kappa_r:
+    value: 0.0
+    units: "dimensionless"
+    fixed: true
+    verified: true
+    source: "Decision D6: rainfall multiplier OFF by default until ablation confirms improvement"
+  r_half_mm_week:
+    value: 25.0
+    units: "mm/week"
+    fixed: true
+    verified: false
+    status: "proxy"
+    reason: "Half-saturation weekly rainfall scale for ablation/sensitivity in D6"
+  lag_weeks:
+    value: 2
+    units: "weeks"
+    fixed: true
+    verified: false
+    status: "proxy"
+    reason: "Vector breeding-to-adult lag (approx. 2 weeks); evaluated in D6 ablation"
+
+calibration:
+  beta0:
+    value: 1.0
+    units: "dimensionless"
+    fixed: false
+    verified: false
+    source: "Fitted by Golden Section Search on log(beta0) against reported cases (D3)"
