@@ -1,0 +1,6 @@
+year,region,reported_cases,case_definition,source_name,source_url,notes
+2019,Pakistan (National),52485,Confirmed,WHO / NIH Pakistan summary,https://www.who.int/emergencies/disease-outbreak-news,Annual reference total for sanity check only; never merge into modelling series
+2021,Pakistan (National),48906,Reported,WHO Disease Outbreak News,https://www.who.int/emergencies/disease-outbreak-news,Jan-Nov 2021 national reference total; never merge into modelling series
+2022,Pakistan (National),25932,Confirmed,WHO Disease Outbreak News,https://www.who.int/emergencies/disease-outbreak-news,Jan-Sep 2022 national reference total; never merge into modelling series
+2023,Pakistan (National),21016,Confirmed,NHSRC / NIH Advisory,https://www.nhsrc.gov.pk/,Annual national reference total; never merge into modelling series
+2024,Pakistan (National),28427,Confirmed,NHSRC / NIH Advisory,https://www.nhsrc.gov.pk/,Annual national reference total; never merge into modelling series

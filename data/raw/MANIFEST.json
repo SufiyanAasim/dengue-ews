@@ -1,0 +1,354 @@
+{
+  "files": [
+    {
+      "source": "denguedatasets_py",
+      "local_path": "data/raw/denguedatasets_py/dengue_pakistan.csv",
+      "url": "https://raw.githubusercontent.com/fdzul/denguedatasets-py/main/denguedatasets/data/dengue_pakistan.csv",
+      "retrieved_at": "2026-12-10T21:26:43.687717+00:00",
+      "http_status": 200,
+      "licence": "CC0 / Kaggle mirror via fdzul/denguedatasets-py (provenance unverified)",
+      "sha256": "328efbac1d3405a7d70be028def2a80886fca5fde7991856110ae52cf8599c9a",
+      "size_bytes": 10002
+    },
+    {
+      "source": "nasa_power",
+      "local_path": "data/raw/nasa_power/karachi_daily_1981_2026.csv",
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M,PRECTOTCORR,RH2M&community=AG&longitude=67.01&latitude=24.86&start=19810101&end=20261209&format=CSV",
+      "retrieved_at": "2026-12-20T19:38:27.403754+00:00",
+      "http_status": 200,
+      "licence": "Public Domain / NASA Earth Science Data (CC0 / Open Data)",
+      "sha256": "4c8edbb952cd36c8eac27e845856bd3193522dd34e52f062c483f6b3dd94b03a",
+      "size_bytes": 432749
+    },
+    {
+      "source": "nih_idsr",
+      "local_path": "data/raw/nih_idsr/IDSR-Weekly-Report-11-2022.pdf",
+      "url": "https://www.nih.org.pk/wp-content/uploads/2022/04/IDSR-Weekly-Report-11-2022.pdf",
+      "retrieved_at": "2026-12-10T21:18:15.607626+00:00",
+      "http_status": 200,
+      "licence": "Public Health Surveillance Report (National Institute of Health, Pakistan)",
+      "sha256": "585cbd6f5939854ad574ad549e94a1d99956d8cffc827b23b67a37b24dc1bd1e",
+      "size_bytes": 1610966
+    },
+    {
+      "source": "nih_idsr",
+      "local_path": "data/raw/nih_idsr/IDSR-Weekly-Report-13-2022-1.pdf",
+      "url": "https://www.nih.org.pk/wp-content/uploads/2022/04/IDSR-Weekly-Report-13-2022-1.pdf",
+      "retrieved_at": "2026-12-10T21:18:16.013433+00:00",
+      "http_status": 200,
+      "licence": "Public Health Surveillance Report (National Institute of Health, Pakistan)",
+      "sha256": "e05f174f64dacaddbb31a00ea02857a8c2449c8faad93fa15b1eb22823a4a85c",
+      "size_bytes": 1221309
+    },
+    {
+      "source": "nih_idsr",
+      "local_path": "data/raw/nih_idsr/IDSR-Weekly-Report-14-2022.pdf",
+      "url": "https://www.nih.org.pk/wp-content/uploads/2022/04/IDSR-Weekly-Report-14-2022.pdf",
+      "retrieved_at": "2026-12-10T21:18:16.441354+00:00",
+      "http_status": 200,
+      "licence": "Public Health Surveillance Report (National Institute of Health, Pakistan)",
+      "sha256": "433ecdf4595fd4cde8231211b31dff5c3630c3733da3d9219a5285d7b79891fb",
+      "size_bytes": 1396272
+    },
+    {
+      "source": "nih_idsr",
+      "local_path": "data/raw/nih_idsr/IDSR-Weekly-Report-15-2022.pdf",
+      "url": "https://www.nih.org.pk/wp-content/uploads/2022/04/IDSR-Weekly-Report-15-2022.pdf",
+      "retrieved_at": "2026-12-10T21:18:16.858355+00:00",
+      "http_status": 200,
+      "licence": "Public Health Surveillance Report (National Institute of Health, Pakistan)",
+      "sha256": "332dd624b9ffab627cf8c966a3c3bf4116d8cd539fdc26ef78fedf2b4dbc8ed6",
+      "size_bytes": 1344801
+    },
+    {
+      "source": "nih_idsr",
+      "local_path": "data/raw/nih_idsr/IDSR-Weekly-Report-16-2022.pdf",
+      "url": "https://www.nih.org.pk/wp-content/uploads/2022/05/IDSR-Weekly-Report-16-2022.pdf",
+      "retrieved_at": "2026-12-10T21:18:17.283167+00:00",
+      "http_status": 200,
+      "licence": "Public Health Surveillance Report (National Institute of Health, Pakistan)",
+      "sha256": "732a5e24f9ce61455a4f30c59e2293ce7c32b44b6126260bbc4df82c50645ad4",
+      "size_bytes": 1393631
+    },
+    {
+      "source": "nih_idsr",
+      "local_path": "data/raw/nih_idsr/IDSR-Weekly-Report-2-2022.pdf",
+      "url": "https://www.nih.org.pk/wp-content/uploads/2022/02/IDSR-Weekly-Report-2-2022.pdf",
+      "retrieved_at": "2026-12-10T21:18:13.873700+00:00",
+      "http_status": 200,
+      "licence": "Public Health Surveillance Report (National Institute of Health, Pakistan)",
+      "sha256": "7f5427a79b442c7a37be30286d9524aba9af01eee400878053f81ea5a15699bc",
+      "size_bytes": 1614581
+    },
+    {
+      "source": "nih_idsr",
+      "local_path": "data/raw/nih_idsr/IDSR-Weekly-Report-21-June-2021.pdf",
+      "url": "https://www.nih.org.pk/wp-content/uploads/2021/07/IDSR-Weekly-Report-21-June-2021.pdf",
+      "retrieved_at": "2026-12-10T21:18:06.778414+00:00",
+      "http_status": 200,
+      "licence": "Public Health Surveillance Report (National Institute of Health, Pakistan)",
+      "sha256": "c2cdd6b940b1cde1e94072269af87b0d5fab2059e115aff3a2cac211c0609edf",
+      "size_bytes": 1144309
+    },
+    {
+      "source": "nih_idsr",
+      "local_path": "data/raw/nih_idsr/IDSR-Weekly-Report-23_3.pdf",
+      "url": "https://www.nih.org.pk/wp-content/uploads/2021/07/IDSR-Weekly-Report-23_3.pdf",
+      "retrieved_at": "2026-12-10T21:18:07.186475+00:00",
+      "http_status": 200,
+      "licence": "Public Health Surveillance Report (National Institute of Health, Pakistan)",
+      "sha256": "bb9752f421e6392f650a8cadf135da94ebd1b5fcc1bcc8247fea377f3acf8721",
+      "size_bytes": 1171072
+    },
+    {
+      "source": "nih_idsr",
+      "local_path": "data/raw/nih_idsr/IDSR-Weekly-Report-25-2021.pdf",
+      "url": "https://www.nih.org.pk/wp-content/uploads/2021/07/IDSR-Weekly-Report-25-2021.pdf",
+      "retrieved_at": "2026-12-10T21:18:07.570057+00:00",
+      "http_status": 200,
+      "licence": "Public Health Surveillance Report (National Institute of Health, Pakistan)",
+      "sha256": "bc1619d9b234981247e341799cf80f50fc0bb53b807e819fabbe5b4d08c1e298",
+      "size_bytes": 1319789
+    },
+    {
+      "source": "nih_idsr",
+      "local_path": "data/raw/nih_idsr/IDSR-Weekly-Report-27-2021.pdf",
+      "url": "https://www.nih.org.pk/wp-content/uploads/2021/12/IDSR-Weekly-Report-27-2021.pdf",
+      "retrieved_at": "2026-12-10T21:18:07.941816+00:00",
+      "http_status": 200,
+      "licence": "Public Health Surveillance Report (National Institute of Health, Pakistan)",
+      "sha256": "4763efc0b8c21222f27f395d1ea4c818a5113cdc2f506b7103dc9ae776ef714b",
+      "size_bytes": 1428331
+    },
+    {
+      "source": "nih_idsr",
+      "local_path": "data/raw/nih_idsr/IDSR-Weekly-Report-29-2021-Final.pdf",
+      "url": "https://www.nih.org.pk/wp-content/uploads/2021/12/IDSR-Weekly-Report-29-2021-Final.pdf",
+      "retrieved_at": "2026-12-10T21:18:08.305987+00:00",
+      "http_status": 200,
+      "licence": "Public Health Surveillance Report (National Institute of Health, Pakistan)",
+      "sha256": "0ae35888d97659c51a13a1f4a48bd0292f8af996756a1c6486f1f8918f6c1372",
+      "size_bytes": 1229817
+    },
+    {
+      "source": "nih_idsr",
+      "local_path": "data/raw/nih_idsr/IDSR-Weekly-Report-30-2021.pdf",
+      "url": "https://www.nih.org.pk/wp-content/uploads/2021/12/IDSR-Weekly-Report-30-2021.pdf",
+      "retrieved_at": "2026-12-10T21:18:08.717067+00:00",
+      "http_status": 200,
+      "licence": "Public Health Surveillance Report (National Institute of Health, Pakistan)",
+      "sha256": "a9bf19b8c3c5e2c7695a59cb09016f74b53f51fdf6d5805e419acf19b2c9ef9d",
+      "size_bytes": 1328502
+    },
+    {
+      "source": "nih_idsr",
+      "local_path": "data/raw/nih_idsr/IDSR-Weekly-Report-32-2021.pdf",
+      "url": "https://www.nih.org.pk/wp-content/uploads/2021/12/IDSR-Weekly-Report-32-2021.pdf",
+      "retrieved_at": "2026-12-10T21:18:09.134446+00:00",
+      "http_status": 200,
+      "licence": "Public Health Surveillance Report (National Institute of Health, Pakistan)",
+      "sha256": "fc07d1268020ce44ecf3fbd3934b4963da73855bf96c165faf76b3c01369b98a",
+      "size_bytes": 1268158
+    },
+    {
+      "source": "nih_idsr",
+      "local_path": "data/raw/nih_idsr/IDSR-Weekly-Report-34-2021-1.pdf",
+      "url": "https://www.nih.org.pk/wp-content/uploads/2021/12/IDSR-Weekly-Report-34-2021-1.pdf",
+      "retrieved_at": "2026-12-10T21:18:09.563468+00:00",
+      "http_status": 200,
+      "licence": "Public Health Surveillance Report (National Institute of Health, Pakistan)",
+      "sha256": "efaa65a89a8323accefd9536f6ba394f0fc6fba34af8e338dd5f26eb13a83fa8",
+      "size_bytes": 1335723
+    },
+    {
+      "source": "nih_idsr",
+      "local_path": "data/raw/nih_idsr/IDSR-Weekly-Report-36-2021.pdf",
+      "url": "https://www.nih.org.pk/wp-content/uploads/2021/12/IDSR-Weekly-Report-36-2021.pdf",
+      "retrieved_at": "2026-12-10T21:18:09.952957+00:00",
+      "http_status": 200,
+      "licence": "Public Health Surveillance Report (National Institute of Health, Pakistan)",
+      "sha256": "4c5b2e27564a0aa894bc8002c8351268d09ab861756260b1dba393bd92f84b1c",
+      "size_bytes": 1310750
+    },
+    {
+      "source": "nih_idsr",
+      "local_path": "data/raw/nih_idsr/IDSR-Weekly-Report-38-2021.pdf",
+      "url": "https://www.nih.org.pk/wp-content/uploads/2021/12/IDSR-Weekly-Report-38-2021.pdf",
+      "retrieved_at": "2026-12-10T21:18:10.347865+00:00",
+      "http_status": 200,
+      "licence": "Public Health Surveillance Report (National Institute of Health, Pakistan)",
+      "sha256": "d5d847f8f63ab4ade724c85f9ebf1892e76ccebb666afa18703beb8e3cb716a1",
+      "size_bytes": 1291477
+    },
+    {
+      "source": "nih_idsr",
+      "local_path": "data/raw/nih_idsr/IDSR-Weekly-Report-4-2022.pdf",
+      "url": "https://www.nih.org.pk/wp-content/uploads/2022/02/IDSR-Weekly-Report-4-2022.pdf",
+      "retrieved_at": "2026-12-10T21:18:14.225485+00:00",
+      "http_status": 200,
+      "licence": "Public Health Surveillance Report (National Institute of Health, Pakistan)",
+      "sha256": "5795cf6d073d4801569ce9ef976929f70399a5590de8ddf6d68bc198558275e1",
+      "size_bytes": 985165
+    },
+    {
+      "source": "nih_idsr",
+      "local_path": "data/raw/nih_idsr/IDSR-Weekly-Report-40-Final.pdf",
+      "url": "https://www.nih.org.pk/wp-content/uploads/2021/12/IDSR-Weekly-Report-40-Final.pdf",
+      "retrieved_at": "2026-12-10T21:18:10.759136+00:00",
+      "http_status": 200,
+      "licence": "Public Health Surveillance Report (National Institute of Health, Pakistan)",
+      "sha256": "f2c6cd2c96280864e1b0a7f5584f25f252e79cef822ed6923cfef39beb25e0a3",
+      "size_bytes": 1222718
+    },
+    {
+      "source": "nih_idsr",
+      "local_path": "data/raw/nih_idsr/IDSR-Weekly-Report-42-2021.pdf",
+      "url": "https://www.nih.org.pk/wp-content/uploads/2021/12/IDSR-Weekly-Report-42-2021.pdf",
+      "retrieved_at": "2026-12-10T21:18:11.236943+00:00",
+      "http_status": 200,
+      "licence": "Public Health Surveillance Report (National Institute of Health, Pakistan)",
+      "sha256": "01cdd4185ffa7663efc5b3bbfa0377f1abe177ac2434463c8b40666898bdc210",
+      "size_bytes": 1274217
+    },
+    {
+      "source": "nih_idsr",
+      "local_path": "data/raw/nih_idsr/IDSR-Weekly-Report-44-2021.pdf",
+      "url": "https://www.nih.org.pk/wp-content/uploads/2021/12/IDSR-Weekly-Report-44-2021.pdf",
+      "retrieved_at": "2026-12-10T21:18:11.671679+00:00",
+      "http_status": 200,
+      "licence": "Public Health Surveillance Report (National Institute of Health, Pakistan)",
+      "sha256": "43f59014067806006d4b6ea7bbd43bc2e3cfffbf52c65b0a1a639467af8cef53",
+      "size_bytes": 1293644
+    },
+    {
+      "source": "nih_idsr",
+      "local_path": "data/raw/nih_idsr/IDSR-Weekly-Report-46-2021.pdf",
+      "url": "https://www.nih.org.pk/wp-content/uploads/2021/12/IDSR-Weekly-Report-46-2021.pdf",
+      "retrieved_at": "2026-12-10T21:18:12.057015+00:00",
+      "http_status": 200,
+      "licence": "Public Health Surveillance Report (National Institute of Health, Pakistan)",
+      "sha256": "7e20297838ecd13be7b750fc6ef8c0bc15a067db525181a4be80c916f5739ca7",
+      "size_bytes": 1325287
+    },
+    {
+      "source": "nih_idsr",
+      "local_path": "data/raw/nih_idsr/IDSR-Weekly-Report-48-Final.pdf",
+      "url": "https://www.nih.org.pk/wp-content/uploads/2021/12/IDSR-Weekly-Report-48-Final.pdf",
+      "retrieved_at": "2026-12-10T21:18:12.494910+00:00",
+      "http_status": 200,
+      "licence": "Public Health Surveillance Report (National Institute of Health, Pakistan)",
+      "sha256": "6e14676f6ca23ec3b70e443aaeee6b1207320b0907953d3121fbce3758a98f6e",
+      "size_bytes": 1574272
+    },
+    {
+      "source": "nih_idsr",
+      "local_path": "data/raw/nih_idsr/IDSR-Weekly-Report-50.pdf",
+      "url": "https://www.nih.org.pk/wp-content/uploads/2022/01/IDSR-Weekly-Report-50.pdf",
+      "retrieved_at": "2026-12-10T21:18:12.888570+00:00",
+      "http_status": 200,
+      "licence": "Public Health Surveillance Report (National Institute of Health, Pakistan)",
+      "sha256": "1f40603650d54a1304328f4754da5f121968da931479c273fb6657a0cefe3e23",
+      "size_bytes": 724607
+    },
+    {
+      "source": "nih_idsr",
+      "local_path": "data/raw/nih_idsr/IDSR-Weekly-Report-52-2021.pdf",
+      "url": "https://www.nih.org.pk/wp-content/uploads/2022/01/IDSR-Weekly-Report-52-2021.pdf",
+      "retrieved_at": "2026-12-10T21:18:13.396072+00:00",
+      "http_status": 200,
+      "licence": "Public Health Surveillance Report (National Institute of Health, Pakistan)",
+      "sha256": "c5b0645603147f0c44d3690544bf302953ac0df6323d13b179876c38ea894120",
+      "size_bytes": 1269471
+    },
+    {
+      "source": "nih_idsr",
+      "local_path": "data/raw/nih_idsr/IDSR-Weekly-Report-7-1.pdf",
+      "url": "https://www.nih.org.pk/wp-content/uploads/2022/03/IDSR-Weekly-Report-7-1.pdf",
+      "retrieved_at": "2026-12-10T21:18:14.673334+00:00",
+      "http_status": 200,
+      "licence": "Public Health Surveillance Report (National Institute of Health, Pakistan)",
+      "sha256": "1b9d2979fb3cac12b3f51676e7545f567375fe5a56d8db6dbfb19cf4c9024a1d",
+      "size_bytes": 1705928
+    },
+    {
+      "source": "nih_idsr",
+      "local_path": "data/raw/nih_idsr/IDSR-Weekly-Report-9-2022.pdf",
+      "url": "https://www.nih.org.pk/wp-content/uploads/2022/03/IDSR-Weekly-Report-9-2022.pdf",
+      "retrieved_at": "2026-12-10T21:18:15.110424+00:00",
+      "http_status": 200,
+      "licence": "Public Health Surveillance Report (National Institute of Health, Pakistan)",
+      "sha256": "68b0209525e909aa3e2d5716295cc4ce3d0d6a2f79123a6315ffb5db553c1e47",
+      "size_bytes": 1614595
+    },
+    {
+      "source": "noaa_ghcnd",
+      "local_path": "data/raw/noaa_ghcnd/PKM00041780.csv",
+      "url": "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/PKM00041780.csv",
+      "retrieved_at": "2026-12-10T21:18:04.771379+00:00",
+      "http_status": 200,
+      "licence": "Public Domain (U.S. Government Work / NOAA NCEI)",
+      "sha256": "bfe14f0597745e7a9720ce7e712be6d6ba6a3ac46d2aad6ec1bdaeb9b2ce3061",
+      "size_bytes": 2462429
+    },
+    {
+      "source": "opendengue_figshare",
+      "local_path": "data/raw/opendengue/National_extract_V1_4.zip",
+      "url": "https://44c1cec316ec56bca76dfd65d2882b20.r2.cloudflarestorage.com/figshare-com-storage/72443866/National_extract_V1_4.zip",
+      "retrieved_at": "2026-12-10T21:21:33.679083+00:00",
+      "http_status": 200,
+      "licence": "CC-BY-4.0 (OpenDengue / Figshare DOI: 10.6084/m9.figshare.24259573)",
+      "sha256": "adf714230b682c41e20b68bf431072cf27c6db0cbf0480ff522759c80d672ff8",
+      "size_bytes": 406150
+    },
+    {
+      "source": "opendengue_figshare",
+      "local_path": "data/raw/opendengue/Spatial_extract_V1_4.zip",
+      "url": "https://44c1cec316ec56bca76dfd65d2882b20.r2.cloudflarestorage.com/figshare-com-storage/72443872/Spatial_extract_V1_4.zip",
+      "retrieved_at": "2026-12-10T21:21:50.394728+00:00",
+      "http_status": 200,
+      "licence": "CC-BY-4.0 (OpenDengue / Figshare DOI: 10.6084/m9.figshare.24259573)",
+      "sha256": "f6cfd286529680efe17bdef4beb67dc0cce0ca698368f96c35656c1d4083dbb3",
+      "size_bytes": 53586108
+    },
+    {
+      "source": "opendengue_figshare",
+      "local_path": "data/raw/opendengue/Temporal_extract_V1_4.zip",
+      "url": "https://44c1cec316ec56bca76dfd65d2882b20.r2.cloudflarestorage.com/figshare-com-storage/72443875/Temporal_extract_V1_4.zip",
+      "retrieved_at": "2026-12-10T21:22:06.480084+00:00",
+      "http_status": 200,
+      "licence": "CC-BY-4.0 (OpenDengue / Figshare DOI: 10.6084/m9.figshare.24259573)",
+      "sha256": "4849a7e7256a5d021dc38e89b60cc2a2e4af02786bbf8f0e7045dd831feca32f",
+      "size_bytes": 53765765
+    },
+    {
+      "source": "opendengue_figshare",
+      "local_path": "data/raw/opendengue/metadata_main.json",
+      "url": "https://44c1cec316ec56bca76dfd65d2882b20.r2.cloudflarestorage.com/figshare-com-storage/72446185/metadata_main.json",
+      "retrieved_at": "2026-12-10T21:22:07.200253+00:00",
+      "http_status": 200,
+      "licence": "CC-BY-4.0 (OpenDengue / Figshare DOI: 10.6084/m9.figshare.24259573)",
+      "sha256": "28eeb01fd526296dfdb2ebfc759396143326406e21ed1965db1de0e1e1a75255",
+      "size_bytes": 4627
+    },
+    {
+      "source": "opendengue_figshare",
+      "local_path": "data/raw/opendengue/metadata_source.json",
+      "url": "https://44c1cec316ec56bca76dfd65d2882b20.r2.cloudflarestorage.com/figshare-com-storage/72446188/metadata_source.json",
+      "retrieved_at": "2026-12-10T21:22:08.058282+00:00",
+      "http_status": 200,
+      "licence": "CC-BY-4.0 (OpenDengue / Figshare DOI: 10.6084/m9.figshare.24259573)",
+      "sha256": "bbb56e41415604ef47bd06d2819792e13f1aa10c81b26a741e8aadb4c8863c1b",
+      "size_bytes": 3245
+    },
+    {
+      "source": "who_dengue",
+      "local_path": "data/raw/who_dengue/report_date.csv",
+      "url": "https://raw.githubusercontent.com/DengueGlobalObservatory/WHOGlobal-crawler/main/data/report_date.csv",
+      "retrieved_at": "2026-12-10T21:18:05.698350+00:00",
+      "http_status": 200,
+      "licence": "Public WHO Surveillance Metadata (mirrored via DengueGlobalObservatory)",
+      "sha256": "3e1dc381d477f618ca4b7560573e32b22f322332f97e7479f7beeff2f2763a7d",
+      "size_bytes": 24157
+    }
+  ]
+}
