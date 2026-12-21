@@ -1,0 +1,78 @@
+{
+  "data": {
+    "region": "Pakistan (National)",
+    "temporal_resolution": "Week",
+    "total_calendar_weeks": 256,
+    "observed_case_weeks": 106,
+    "observed_weather_weeks": 256,
+    "noaa_temp_pearson_r": 0.987,
+    "noaa_rain_pearson_r": 0.8085
+  },
+  "calibration": {
+    "calibration_train_end": "2017-11-20",
+    "beta0": 0.047355,
+    "kappa_hat": 1.903831e+16,
+    "rmse_train": 570.39,
+    "iterations": 21,
+    "n_evals": 48,
+    "identifiability_5pct_log_ratio": 0.64,
+    "legacy_s_end_2013": 0.0605,
+    "legacy_rho_2017": 2.476
+  },
+  "solver_study": {
+    "reference_step_h": 0.00390625,
+    "super_euler_order": 0.8931,
+    "super_rk4_order": 3.2555,
+    "sub_euler_order": 1.2288,
+    "sub_rk4_order": 4.3062
+  },
+  "thresholds": {
+    "t_opt_c": 30.5459,
+    "max_r0_squared": 1.7095,
+    "t_low_c": 26.7643,
+    "t_high_c": 33.5521,
+    "lower_newton_iters": 5,
+    "lower_bisection_iters": 24,
+    "upper_newton_iters": 4,
+    "upper_bisection_iters": 23
+  },
+  "peak": {
+    "showcase_origin": "2013-08-26",
+    "showcase_beta0": 0.318184,
+    "primary_peak_week": 8.0,
+    "primary_peak_cases": 977.19,
+    "prevalence_peak_week": 8.157
+  },
+  "burden": {
+    "capacity_per_week": 500.0,
+    "total_cases_trapezoid": 8569.59,
+    "total_cases_simpson": 8541.33,
+    "total_cases_ode_cumulative": 8579.86,
+    "discrete_weeks_above_capacity": 9,
+    "refined_weeks_above_capacity": 9.462
+  },
+  "backtest": {
+    "n_origins": 82,
+    "seasons": [
+      2013,
+      2014,
+      2017
+    ],
+    "verdict_label": "moderate skill (not yet accurate)",
+    "mean_skill_vs_persistence": 0.116,
+    "mean_skill_vs_seasonal_naive": 0.4,
+    "pooled_mae_model": 352.3,
+    "pooled_mae_persistence": 442.1,
+    "pooled_mae_seasonal_naive": 473.6,
+    "pooled_mae_model_h1_4": 203.1,
+    "pooled_mae_persistence_h1_4": 224.2,
+    "n_origins_beta0_at_upper_bound": 15,
+    "warning_precision_4w": 0.824,
+    "warning_recall_4w": 0.636,
+    "loso_mean_skill_vs_persistence": -0.064,
+    "loso_mean_skill_vs_seasonal_naive": 0.337,
+    "ablation_baseline_mae": 574.86,
+    "ablation_rainfall_mae": 589.09,
+    "ablation_humidity_mae": 646.18
+  }
+}
