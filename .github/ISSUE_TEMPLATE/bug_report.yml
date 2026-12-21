@@ -1,0 +1,40 @@
+name: Bug report
+description: Something in the API, the model or the dashboard does not work as documented.
+title: "fix: "
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open /forecast
+        2. Set horizon to 12 weeks
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Frontend, API, Model or numerics, Data pipeline, Deployment, Other]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: v1.0.0
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or request id
+      description: Paste the error message or the request_id shown in the error banner.
+      render: shell

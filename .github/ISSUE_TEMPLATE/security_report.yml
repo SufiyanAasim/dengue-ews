@@ -1,0 +1,16 @@
+name: Security hardening (non-sensitive)
+description: Suggest a hardening change that does not disclose an exploitable vulnerability.
+title: "security: "
+labels: [security]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Do not post exploitable details here. Report vulnerabilities privately
+        as described in SECURITY.md.
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested hardening
+    validations:
+      required: true
