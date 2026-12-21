@@ -91,6 +91,8 @@ from dengue_ews.verification.scipy_checks import (
 
 router = APIRouter(prefix="/api/v1")
 
+NATIONAL = "pakistan_national"  # region of the 2013-2022 host-vector study
+
 QUALITY_REPORT_PATH = REPO_ROOT / "data" / "processed" / "quality_report.json"
 SOLVER_STUDY_PATH = REPO_ROOT / "data" / "processed" / "solver_study.json"
 
@@ -113,7 +115,9 @@ DbDep = Annotated[Session, Depends(get_db)]
 
 
 def _require_weekly_df(session: Session) -> tuple[Region, pd.DataFrame]:
-    region = session.execute(select(Region).limit(1)).scalar_one_or_none()
+    region = session.execute(
+        select(Region).where(Region.code == NATIONAL)
+    ).scalar_one_or_none()
     if region is None:
         raise ProblemDetailError(
             status_code=status.HTTP_409_CONFLICT,
@@ -303,11 +307,14 @@ def list_regions(db: DbDep) -> list[dict[str, Any]]:
 @router.get("/data/cases")
 def get_cases(
     db: DbDep,
+    region: str = Query(default=NATIONAL),
     start_date: str | None = Query(default=None),
     end_date: str | None = Query(default=None),
 ) -> list[dict[str, Any]]:
     """Return stored weekly dengue cases with provenance source_id."""
-    stmt = select(DengueCase).order_by(DengueCase.week_start)
+    stmt = (
+        select(DengueCase).join(Region).where(Region.code == region).order_by(DengueCase.week_start)
+    )
     if start_date is not None:
         stmt = stmt.where(DengueCase.week_start >= pd.to_datetime(start_date).date())
     if end_date is not None:
@@ -328,11 +335,17 @@ def get_cases(
 @router.get("/data/weather")
 def get_weather(
     db: DbDep,
+    region: str = Query(default=NATIONAL),
     start_date: str | None = Query(default=None),
     end_date: str | None = Query(default=None),
 ) -> list[dict[str, Any]]:
     """Return stored weekly meteorological observations."""
-    stmt = select(WeatherData).order_by(WeatherData.week_start)
+    stmt = (
+        select(WeatherData)
+        .join(Region)
+        .where(Region.code == region)
+        .order_by(WeatherData.week_start)
+    )
     if start_date is not None:
         stmt = stmt.where(WeatherData.week_start >= pd.to_datetime(start_date).date())
     if end_date is not None:

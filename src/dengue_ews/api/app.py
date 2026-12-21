@@ -18,6 +18,7 @@ from fastapi.responses import RedirectResponse
 
 from dengue_ews import __version__ as CODE_VERSION
 from dengue_ews.api.errors import _problem_response, register_exception_handlers
+from dengue_ews.api.regional_routes import router as regional_router
 from dengue_ews.api.routes import router
 from dengue_ews.config import get_settings
 from dengue_ews.db.session import get_engine
@@ -106,6 +107,7 @@ def create_app(*, rate_limit_per_minute: int | None = None) -> FastAPI:
 
     register_exception_handlers(app)
     app.include_router(router)
+    app.include_router(regional_router)
 
     @app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
     async def root() -> RedirectResponse:
