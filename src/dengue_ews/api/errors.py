@@ -70,7 +70,7 @@ def register_exception_handlers(app: FastAPI) -> None:
         req_id = getattr(request.state, "request_id", "unknown")
         msgs = [f"{'.'.join(str(p) for p in e['loc'])}: {e['msg']}" for e in exc.errors()]
         return _problem_response(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             title="Validation Error",
             detail="; ".join(msgs),
             request_id=req_id,
@@ -80,7 +80,7 @@ def register_exception_handlers(app: FastAPI) -> None:
     async def handle_value_error(request: Request, exc: ValueError) -> JSONResponse:
         req_id = getattr(request.state, "request_id", "unknown")
         return _problem_response(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             title="Invalid Input",
             detail=str(exc),
             request_id=req_id,
