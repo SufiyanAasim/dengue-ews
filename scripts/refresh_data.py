@@ -1,8 +1,8 @@
 """Bring the regional data, back-test and warnings up to date with one command.
 
 1. new NIH weekly bulletins, 2. NASA POWER weather, 3. extraction, cleaning and checks,
-4. back-test of forecasts and warnings. Stops at the first step that fails, so the tracked
-files are never replaced by a partial result of a later step.
+4. back-test of forecasts and warnings, 5. the two reports. Stops at the first step that fails,
+so the tracked files are never replaced by a partial result of a later step.
 
 Needs the data extra (pip install -e ".[data]"). Load the result into the database with
 ``python -m dengue_ews.cli load-data``.
@@ -22,6 +22,7 @@ STEPS = (
     ("Weather", ["scripts/download_regional_weather.py"]),
     ("Extraction and checks", ["-m", "dengue_ews.data.regional"]),
     ("Back-test", ["-m", "dengue_ews.cli", "evaluate-regional"]),
+    ("Reports", ["scripts/write_regional_reports.py"]),
 )
 
 

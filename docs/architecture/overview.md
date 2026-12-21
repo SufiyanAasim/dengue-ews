@@ -7,13 +7,16 @@ The system follows a strict separation between **from-scratch numerical kernels*
 ```mermaid
 flowchart TB
     subgraph External["External Data Sources"]
-        OD["OpenDengue / WHO<br/>(Weekly Cases)"]
+        NIH["NIH weekly bulletins<br/>(Suspected cases by province)"]
+        OD["OpenDengue<br/>(National cases 2013–2017)"]
         NP["NASA POWER API<br/>(Temp, Rain, Humidity)"]
+        OM["Open-Meteo<br/>(16-day weather forecast)"]
     end
 
     subgraph Offline["Offline CLI & Pipelines"]
         DATA["data/<br/>Ingestion, Provenance & Causal Gap Fill"]
         CAL["model/ & numerics/<br/>Calibration (Golden Section) & ODE (Euler/RK4)"]
+        REG["forecast/regional<br/>Provincial forecast, warnings, back-test"]
         BT["forecast/<br/>Back-testing, Metrics, Error Bands, Risk"]
     end
 
@@ -32,12 +35,16 @@ flowchart TB
         TEST["tests/<br/>AST Guard, Unit Tests, SciPy Cross-Check"]
     end
 
+    NIH --> DATA
     OD --> DATA
     NP --> DATA
     DATA --> RAW
     DATA --> PROC
     PROC --> DB
     PROC --> CAL
+    PROC --> REG
+    REG --> API
+    OM --> API
     CAL --> BT
     CAL --> DB
     BT --> DB
@@ -64,6 +71,10 @@ flowchart TB
 3. **API & Dashboard (`M9`–`M10`):**
    - FastAPI serves persisted runs, traces, forecasts, and error metrics from PostgreSQL, and runs lightweight live computations (scenario slider perturbations, threshold queries, burden integration) on demand (`D15`).
    - React + Plotly.js renders interactive forecast charts with `back-test error range` bands, peak markers, risk badges, and step-by-step animations of Golden Section, Bisection, and Newton–Raphson iterations.
+4. **Provincial data and forecasts (`dengue_ews.data.regional`, `dengue_ews.forecast.regional`):**
+   - `scripts/refresh_data.py` downloads new NIH bulletins and weather, extracts and checks the tables, and repeats the back-test. Missing reports stay missing.
+   - The API reads the series from PostgreSQL and fits the forecast on request; the back-test results and error ranges come from `data/processed/regional/evaluation.json`.
+   - Method and rules: [regional-forecast.md](../guides/regional-forecast.md).
 
 ---
 
@@ -71,7 +82,7 @@ flowchart TB
 
 | Package | Allowed Dependencies | Forbidden Dependencies | Responsibility |
 | :--- | :--- | :--- | :--- |
-| `dengue_ews.numerics` | Python stdlib, `numpy` (arrays & elementwise math only) | `scipy`, `sklearn`, `statsmodels`, `numpy.interp/polyfit/trapz/gradient/linalg.solve` | Pure numerical algorithms from scratch: `ode`, `roots`, `optimize`, `interpolation`, `integrate`, `errors`. |
+| `dengue_ews.numerics` | Python stdlib, `numpy` (arrays & elementwise math only) | `scipy`, `sklearn`, `statsmodels`, `numpy.interp/polyfit/trapz/gradient/linalg.solve` | Pure numerical algorithms from scratch: `ode`, `roots`, `optimize`, `interpolation`, `integration`, `linear`, `errors`. |
 | `dengue_ews.model` | `dengue_ews.numerics`, `numpy` (elementwise/arrays), stdlib | Same as `numerics` | Thermal traits, unit conversion (`per_day -> per_week`), `SIR`/`SI` RHS, `R0^2(T)`, calibration objective, threshold & sensitivity. |
 | `dengue_ews.forecast` | `dengue_ews.numerics`, `dengue_ews.model`, `numpy`, `pandas`, stdlib | Same as `numerics` | Peak detection, burden integration, rolling-origin back-testing, metrics, baselines, empirical error bands, risk rules, solver convergence study. |
 | `dengue_ews.data` | `dengue_ews.numerics` (interpolation), `pandas`, `numpy`, `httpx`/`requests`, stdlib | `scipy`, `sklearn`, `statsmodels` | Data fetching, SHA-256 manifest management, weekly alignment, causal gap handling, climatology builder. |

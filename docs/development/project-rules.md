@@ -7,7 +7,7 @@ All numerical algorithms are written from scratch. Inside `dengue_ews/numerics/`
 - Import `scipy`, `sklearn` (`scikit-learn`), or `statsmodels` (or any submodule thereof).
 - Call `numpy.interp`, `numpy.polyfit`, `numpy.polyval`, `numpy.trapz`, `numpy.trapezoid`, `numpy.gradient`, `numpy.linalg.solve`, `numpy.linalg.lstsq`, `numpy.roots`, or any ready-made ODE solver, optimizer, or root finder.
 
-NumPy arrays (`np.ndarray`, `np.array`, `np.zeros`, `np.linspace`, etc.) and elementwise math (`np.exp`, `np.log`, `np.sqrt`, `np.sum`, etc.) are allowed. This rule is enforced automatically by `tests/test_rules_imports.py` via Python AST inspection.
+Linear systems are solved with `gaussian_elimination` from `numerics/linear.py`. NumPy arrays (`np.ndarray`, `np.array`, `np.zeros`, `np.linspace`, etc.) and elementwise math (`np.exp`, `np.log`, `np.sqrt`, `np.sum`, etc.) are allowed. This rule is enforced automatically by `tests/test_rules_imports.py` via Python AST inspection.
 
 ## (b) SciPy Scope
 `scipy` is a development/test dependency only. It may appear **only** in `tests/` and in an explicit independent verification module (e.g. `dengue_ews/verification/`), never in `numerics/`, `model/`, `forecast/`, `data/`, or `api/`.
