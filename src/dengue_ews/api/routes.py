@@ -271,7 +271,7 @@ def _latest_calibrated_beta0(session: Session) -> float | None:
     return None if run is None or run.beta0 is None else float(run.beta0)
 
 
-@router.get("/health")
+@router.api_route("/health", methods=["GET", "HEAD"])
 def health(db: DbDep) -> dict[str, Any]:
     """Check database connectivity and return service status."""
     db.execute(text("SELECT 1"))
