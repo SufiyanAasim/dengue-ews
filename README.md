@@ -1,81 +1,97 @@
-# Dengue Outbreak Prediction and Early Warning System
+<div align="center">
 
-![Version](https://img.shields.io/badge/version-1.0.0-0f766e)
-![License](https://img.shields.io/badge/license-MIT-blue)
-![Python](https://img.shields.io/badge/python-3.12%20%7C%203.13-3776ab)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688)
-![React](https://img.shields.io/badge/React-18-61dafb)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791)
+# 🦟 Dengue Outbreak Prediction and Early Warning System
 
-A dengue forecasting and early-warning system for Pakistan in which every numerical method
-(interpolation, ODE solvers, root finding, optimisation, integration, error analysis) is
-written from scratch and shown step by step in an interactive dashboard. Built for the
-Numerical Analysis course (GSC 321 / GSL-321) at Bahria University, Karachi Campus.
+### A from-scratch numerical forecasting, calibration, and early-warning dashboard for Pakistan
 
-> **Honest summary.** Pakistan's weekly confirmed cases for 2013, 2014 and 2017 (106 observed
-> weeks, OpenDengue) are modelled with Karachi weather as a stated proxy. Across 82
-> rolling-origin back-test forecasts the model beats persistence (mean MAE skill **+0.116**)
-> and seasonal naive (**+0.400**): *moderate skill, not yet accurate*. When the calibration
-> settings are chosen without the evaluated season, the skill against persistence drops to
-> **−0.064**. Risk levels are heuristic rules. Not for clinical use.
+[![Version](https://img.shields.io/badge/version-1.0.0-0f766e?style=flat)](docs/releases/v1.0.0.md)
+[![Release](https://img.shields.io/badge/release-Syrup%20%E2%80%94%20Foundation-8A2BE2?style=flat)](docs/releases/v1.0.0.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.12%20%7C%203.13-3776ab?style=flat&logo=python&logoColor=white)](docs/development/development.md)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?style=flat&logo=fastapi&logoColor=white)](docs/api/api.md)
+[![React](https://img.shields.io/badge/React-18-61dafb?style=flat&logo=react&logoColor=black)](frontend/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791?style=flat&logo=postgresql&logoColor=white)](render.yaml)
+[![Tests](https://img.shields.io/badge/tests-76%20passing%20%7C%2095%25%20cov-16a34a?style=flat)](tests/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-0ea5e9?style=flat)](CONTRIBUTING.md)
 
-## Contents
+Model Pakistan's weekly dengue dynamics using Karachi temperature and humidity,
+forecast 4–12 weeks ahead with measured back-test error, and inspect every
+numerical method (Euler, RK4, Bisection, Newton–Raphson, Golden Section,
+Trapezoid, Simpson, Newton interpolation) step by step.
 
-- [Overview](#overview)
-- [Features](#features)
-- [Screenshots](#screenshots)
-- [Architecture](#architecture)
-- [Technology stack](#technology-stack)
-- [Requirements](#requirements)
-- [Installation](#installation)
-- [Quick start](#quick-start)
-- [Configuration](#configuration)
-- [Running locally](#running-locally)
-- [Cloud deployment](#cloud-deployment)
-- [API documentation](#api-documentation)
-- [Project structure](#project-structure)
-- [Testing](#testing)
-- [Performance](#performance)
-- [Security](#security)
-- [Team](#team)
-- [Contributing](#contributing)
-- [Roadmap](#roadmap)
-- [FAQ](#faq)
-- [Troubleshooting](#troubleshooting)
-- [License](#license)
-- [Acknowledgements](#acknowledgements)
-- [Support](#support)
+[**Release Notes (Syrup)**](docs/releases/v1.0.0.md) · [**Changelog**](CHANGELOG.md) · [**Roadmap**](ROADMAP.md) · [**Report a Bug**](.github/ISSUE_TEMPLATE/bug_report.yml)
 
-## Overview
+</div>
 
-Dengue transmission depends on temperature through the mosquito's biting rate, survival and
-incubation. The system couples a host–vector SIR/SI model with temperature-dependent traits
-(Mordecai et al., 2017) and real weekly data, then answers four planning questions:
+---
 
-1. How many cases are expected over the next 4–12 weeks, and how wrong were similar forecasts?
-2. Between which temperatures can an outbreak grow ($R_0 > 1$)?
-3. When will cases peak?
-4. How many cases in total, and for how long above hospital capacity?
+**Authors:** [M Sufiyan Aasim](https://github.com/SufiyanAasim) (`sufiyanaasim@outlook.com`) · Muhammad Umer Qureshi (`umerqureshi.dev@gmail.com`) · Muhammad Umer (`muhammadumer99998@gmail.com`)<br>
+**Latest release:** v1.0.0 — **Syrup** _(Foundation)_
 
-Every answer is computed with a method from the course and can be inspected on its own page.
+**Docs:** [Architecture](docs/architecture/system-and-data.md) · [Model & Methods](docs/architecture/model-and-methods.md) · [API](docs/api/api.md) · [Development](docs/development/development.md) · [User Guide](docs/guides/user-guide.md) · [Deployment](docs/deployment/deployment.md) · [Troubleshooting](docs/troubleshooting/troubleshooting.md) · [Release Notes](docs/releases/)<br>
+**Community:** [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Support](SUPPORT.md) · [Roadmap](ROADMAP.md) · [Release Process](RELEASE.md) · [Code of Conduct](CODE_OF_CONDUCT.md)
 
-## Features
+Dengue Outbreak Prediction and Early Warning System (Dengue EWS) couples a
+host–vector SIR/SI ODE model with Mordecai et al. (2017) thermal traits and
+real weekly surveillance data — built for the Numerical Analysis course
+(GSC 321 / GSL-321) at Bahria University, Karachi Campus. Every core numerical
+routine is written from scratch with **no SciPy** in production modules.
 
-- **Forecasts with measured error**: re-calibrated at each week on the last 8 weeks, with
-  back-test error ranges and three weather assumptions (10-year climatology, persistence, or
-  observed weather as a labelled hindcast).
-- **Honest evaluation**: 82 strictly causal back-test origins, persistence and seasonal-naive
-  baselines, ablations and a leave-one-season-out check.
-- **Early warning**: Low / Moderate / High / Critical levels from documented rules; 82% of
-  High/Critical warnings were followed by a week above capacity within 4 weeks.
-- **Critical temperatures**: Newton–Raphson vs Bisection on $R_0^2(T) - 1 = 0$.
-- **Peak and burden**: Bisection for the exact peak week; trapezoid and Simpson integration
-  cross-checked against the ODE's cumulative incidence.
-- **What-if scenarios**: warmer or wetter weather against the baseline.
-- **8 interactive method pages** with animated iterations and errors.
-- **Reproducible data**: download scripts, SHA-256 manifest, gap flags, NOAA cross-check.
+> [!IMPORTANT]
+> **Honest summary.** Pakistan's weekly confirmed cases for 2013, 2014 and 2017
+> (106 observed weeks, OpenDengue) are modelled with Karachi weather as a stated
+> proxy. Across 82 rolling-origin back-test forecasts the model beats persistence
+> (mean MAE skill **+0.116**) and seasonal naive (**+0.400**): *moderate skill,
+> not yet accurate*. When calibration settings are chosen without the evaluated
+> season, skill against persistence drops to **−0.064**. Risk levels are
+> heuristic rules. **Not for clinical use.**
 
-## Screenshots
+## ✨ Features
+
+### 📈 Forecasts with Measured Error
+- Re-calibrated at every forecast origin on the trailing 8-week window using the growth eigenvector
+- Empirical back-test error ranges alongside 4–12 week projections
+- Three weather modes: **10-year climatology**, **persistence**, and **observed hindcast** (labelled)
+- `peak_status` explicitly flags rising curves at the horizon edge rather than reporting a false peak
+
+### 🔍 Honest Back-Test & Evaluation
+- 82 strictly causal rolling-origin back-test forecasts (zero look-ahead leakage, verified by tests)
+- Persistence and seasonal-naive baselines, ablations, and leave-one-season-out evaluation
+- Verified provenance: download scripts, SHA-256 manifest, gap flags, and NOAA cross-check
+
+### 🚨 Early Warning & Risk Levels
+- **Low / Moderate / High / Critical** levels from documented rules in `src/dengue_ews/forecast/risk_rules.yaml`
+- 82% of High/Critical warnings were followed by a week above hospital capacity within 4 weeks
+- Unverifiable false alarms (no verification-window data) tracked separately
+
+### 🧮 From-Scratch Numerical Engine
+- **Critical temperatures**: Newton–Raphson vs Bisection on $R_0^2(T) - 1 = 0$
+- **Peak & burden**: Bisection for exact peak week; trapezoid and composite Simpson 1/3 + 3/8 cross-checked against ODE cumulative incidence
+- **ODE solvers**: Euler and RK4 with observed convergence-order verification
+- **Interpolation & optimisation**: linear, Newton divided-difference, and Golden Section Search
+- Zero SciPy/scikit-learn/statsmodels imports in `numerics/`, `model/`, or `forecast/` (enforced by static audit and pytest)
+
+### 🖥️ Interactive Dashboard & What-If Scenarios
+- **8 planner pages** (Overview, Forecast, Scenarios, Thresholds, Back-test, and more)
+- **8 interactive method pages** with step-by-step iterations and errors
+- Glass light & dark themes, collapsible sidebar, command bar, keyboard shortcuts, and reduced-motion-aware animated background
+
+### 🔌 REST API Surface
+
+| Endpoint | Purpose |
+| :--- | :--- |
+| `GET /api/v1/health` | Service, database, and `1.0.0` version health check |
+| `POST /api/v1/forecast` | 4–12 week forecast with `peak_status` and empirical bands |
+| `POST /api/v1/scenario` | Warmer/wetter what-if projection against baseline |
+| `POST /api/v1/thresholds` | Critical temperatures ($T_{\text{low}}, T_{\text{high}}$) using calibrated $\beta_0$ |
+| `GET /api/v1/backtest/summary` | Rolling back-test metrics and `warning_skill` |
+| `GET /api/v1/risk/current` | Latest early-warning level and evidence |
+
+Full reference: [docs/api/api.md](docs/api/api.md) · OpenAPI schema: [docs/api/openapi.json](docs/api/openapi.json) · Interactive: `/docs` and `/redoc`.
+
+---
+
+## 📸 Screenshots
 
 | Overview | Forecast |
 | :---: | :---: |
@@ -83,7 +99,9 @@ Every answer is computed with a method from the course and can be inspected on i
 | **Back-test** | **Golden Section method** |
 | ![Back-test page](docs/images/08_backtest.png) | ![Golden Section page](docs/images/11_method_golden.png) |
 
-## Architecture
+---
+
+## 🏗️ Architecture
 
 ```mermaid
 flowchart LR
@@ -112,34 +130,35 @@ flowchart LR
     API --> UI
 ```
 
-Heavy jobs (calibration, back-test, solver study) run offline through the CLI and are stored;
-the API serves stored results plus light live computations. Details:
-[system and data](docs/architecture/system-and-data.md),
-[model and methods](docs/architecture/model-and-methods.md),
-[design decisions](docs/architecture/decisions.md).
+Heavy jobs (calibration, back-test, solver study) run offline via the CLI and are stored in PostgreSQL; the API serves stored results plus light live computations. See [system and data](docs/architecture/system-and-data.md), [model and methods](docs/architecture/model-and-methods.md), and [design decisions](docs/architecture/decisions.md).
 
-## Technology stack
+---
+
+## 🛠️ Technology Stack
 
 | Layer | Technology |
 | :--- | :--- |
-| Numerics and model | Python 3.12, NumPy, pandas (no SciPy in core modules) |
+| Numerics & model | Python 3.12 / 3.13, NumPy, pandas (no SciPy in core modules) |
 | API | FastAPI, Pydantic v2, Uvicorn |
 | Database | PostgreSQL 16, SQLAlchemy 2.0, Alembic, psycopg 3 |
 | Frontend | React 18, TypeScript, Vite, Tailwind CSS, Plotly.js, KaTeX |
-| Testing | pytest, SciPy (reference only), Vitest, Playwright |
-| Quality | ruff, mypy (strict), ESLint, custom static and math audits |
+| Testing | pytest (76 passing, 95.4% numerics cov), SciPy (reference only), Vitest, Playwright |
+| Quality | ruff, mypy (strict), ESLint, custom static, math, and authenticity audits |
 | Deployment | Render (API + PostgreSQL), Vercel (frontend) |
 
-## Requirements
+---
 
+## 🚀 Getting Started
+
+### Requirements
 - Python 3.12 or 3.13
 - Node.js 22 or newer
-- PostgreSQL 16 (local)
+- PostgreSQL 16 (local install)
 
-## Installation
+### Clone and install
 
 ```bash
-git clone <repository-url> dengue-ews
+git clone https://github.com/SufiyanAasim/dengue-ews.git
 cd dengue-ews
 
 python -m venv .venv
@@ -149,7 +168,7 @@ pip install -e ".[dev]"
 cd frontend && npm ci && cd ..
 ```
 
-## Quick start
+### Quick start
 
 ```bash
 cp .env.example .env
@@ -159,13 +178,17 @@ uvicorn dengue_ews.api.app:app --reload       # http://localhost:8000/docs
 cd frontend && npm run dev                    # http://localhost:5173
 ```
 
-## Configuration
+The Vite dev server proxies `/api` to port 8000. The [Makefile](Makefile) wraps common commands (`make bootstrap`, `make run-api`, `make run-frontend`, `make test`, `make lint`, `make audit`).
 
-Settings come from environment variables or a `.env` file (see [.env.example](.env.example)).
+---
+
+## ⚙️ Configuration
+
+Settings come from environment variables or `.env` (see [.env.example](.env.example)).
 
 | Variable | Required | Default | Description |
 | :--- | :---: | :--- | :--- |
-| `DATABASE_URL` | Yes | `postgresql+psycopg://postgres:postgres@localhost:5432/dengue_ews` | PostgreSQL connection; `postgres://` URLs also work |
+| `DATABASE_URL` | Yes | `postgresql+psycopg://postgres:postgres@localhost:5432/dengue_ews` | PostgreSQL connection (`postgres://` URLs also work) |
 | `FRONTEND_ORIGIN` | Production | `http://localhost:5173` | Comma-separated origins allowed by CORS |
 | `FRONTEND_ORIGIN_REGEX` | No | – | Extra allowed origins as a regex (e.g. Vercel previews) |
 | `LOG_LEVEL` | No | `INFO` | Log level |
@@ -175,148 +198,166 @@ Settings come from environment variables or a `.env` file (see [.env.example](.e
 | `TEST_DATABASE_URL` | Tests | – | Separate database for `pytest` |
 | `VITE_API_BASE_URL` | Production | – | API base URL used by the frontend build |
 
-Model parameters are in `src/dengue_ews/model/params.yaml`; risk rules in
-`src/dengue_ews/forecast/risk_rules.yaml`.
+Model parameters live in `src/dengue_ews/model/params.yaml`; risk rules in `src/dengue_ews/forecast/risk_rules.yaml`.
 
-## Running locally
+---
 
-```bash
-python -m dengue_ews.cli bootstrap                                   # once, or after data changes
-uvicorn dengue_ews.api.app:app --host 127.0.0.1 --port 8000 --reload
-cd frontend && npm run dev -- --host 127.0.0.1 --port 5173
-```
+## ☁️ Cloud Deployment
 
-The Vite dev server proxies `/api` to port 8000. The [Makefile](Makefile) wraps these
-commands (`make bootstrap`, `make run-api`, `make run-frontend`, `make test`, `make lint`).
-
-## Cloud deployment
-
-- **Backend**: Render Blueprint from [render.yaml](render.yaml) (web service + PostgreSQL).
-- **Frontend**: Vercel project with root directory `frontend` and `VITE_API_BASE_URL` set to
-  the Render URL.
+| Part | Host | Configuration |
+| :--- | :--- | :--- |
+| **Backend + DB** | Render (native Python runtime + PostgreSQL) | [render.yaml](render.yaml) |
+| **Frontend** | Vercel (root directory `frontend`) | [frontend/vercel.json](frontend/vercel.json) |
 
 Step-by-step instructions: [docs/deployment/deployment.md](docs/deployment/deployment.md).
 
-## API documentation
+---
 
-- Reference: [docs/api/api.md](docs/api/api.md)
-- OpenAPI schema: [docs/api/openapi.json](docs/api/openapi.json)
-- Interactive: `/docs` and `/redoc` on a running server
-
-```bash
-curl -X POST http://localhost:8000/api/v1/forecast \
-  -H "Content-Type: application/json" \
-  -d '{"origin": "2017-09-04", "horizon_weeks": 4}'
-```
-
-## Project structure
+## 🗂️ Project Structure
 
 ```text
-.
-├── .github/             Workflows, issue and PR templates, Dependabot
+dengue-ews/
+├── .github/             # Workflows (lint, test, build, security), templates, Dependabot
 ├── data/
-│   ├── raw/             Downloaded sources (not in git) + MANIFEST.json
-│   ├── interim/         Extraction logs
-│   ├── processed/       Weekly CSVs, study outputs, default back-test cache
-│   └── reference/       Published totals for sanity checks
+│   ├── raw/             # Downloaded sources (gitignored) + MANIFEST.json
+│   ├── interim/         # Extraction logs
+│   ├── processed/       # Weekly CSVs, study outputs, default back-test cache
+│   └── reference/       # Published totals for sanity checks
 ├── docs/
-│   ├── api/             API reference and OpenAPI schema
-│   ├── architecture/    Requirements, data, model, decisions
-│   ├── deployment/      Render and Vercel
-│   ├── development/     Development guide, rules, verification, performance
-│   ├── guides/          User guide, methods, calibration, results
-│   ├── images/          Screenshots and figures
-│   ├── releases/        Release notes
+│   ├── api/             # API reference and OpenAPI schema
+│   ├── architecture/    # Requirements, data, model, decisions
+│   ├── deployment/      # Render and Vercel deployment guide
+│   ├── development/     # Development guide, rules, verification, performance
+│   ├── guides/          # User guide, methods, calibration, results
+│   ├── images/          # Screenshots and figures
+│   ├── releases/        # Per-version release notes (v1.0.0 — Syrup)
 │   └── troubleshooting/
-├── frontend/            React dashboard
-├── notebooks/           Exploratory notebook
-├── scripts/             Downloads, studies, report generators, audits
-├── src/dengue_ews/      Python package (numerics, model, forecast, data, db, api)
-├── tests/               pytest suite
-├── render.yaml
+├── frontend/            # React + TypeScript + Vite dashboard
+├── notebooks/           # Exploratory notebook
+├── scripts/             # Downloads, studies, report generators, audits
+├── src/dengue_ews/      # Python package (numerics, model, forecast, data, db, api)
+├── tests/               # pytest suite (76 passing, 3 skipped)
+├── render.yaml          # Render Blueprint
 └── pyproject.toml, alembic.ini, Makefile
 ```
 
-## Testing
+---
+
+## 🧠 Numerical & Modelling Concepts Applied
+
+| Concept | Implementation |
+| :--- | :--- |
+| Interpolation | Linear weather forcing & Newton divided-difference interpolation (`numerics/interpolation.py`) |
+| ODE integration | From-scratch Euler & RK4 solvers for host–vector SIR/SI dynamics (`numerics/ode.py`) |
+| Root finding | Bisection & Newton–Raphson for critical temperatures $R_0^2(T) - 1 = 0$ (`numerics/roots.py`) |
+| Optimisation | Golden Section Search for window calibration & optimal temperature (`numerics/optimize.py`) |
+| Numerical quadrature | Composite trapezoid & Simpson 1/3 + 3/8 for cumulative burden (`numerics/integration.py`) |
+| Error & convergence | MAE, RMSE, relative error, and observed convergence order (`numerics/errors.py`) |
+| Causal validation | Rolling-origin back-test with strict leakage tests and leave-one-season-out check |
+
+---
+
+## 📦 Releases
+
+Each release has a one-word codename. Full notes live in [docs/releases](docs/releases/) and the chronological record is in [CHANGELOG.md](CHANGELOG.md).
+
+| Version | Codename | Milestone | Highlights |
+| :--- | :--- | :--- | :--- |
+| [v1.0.0](docs/releases/v1.0.0.md) | **Syrup** | Foundation | Host–vector model, from-scratch numerics, 82-origin back-test, FastAPI (34 endpoints), React dashboard (16 pages), Render & Vercel deploy |
+
+---
+
+## 🧪 Testing
 
 ```bash
 ruff check src tests scripts && mypy src
-TEST_DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5432/dengue_ews_test pytest
-python scripts/audit_math.py      # every method checked against SciPy
-cd frontend && npm run lint && npm run typecheck && npm test && npx playwright test
+TEST_DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5432/dengue_ews_test pytest --cov=dengue_ews.numerics --cov-fail-under=90
+python scripts/audit_authenticity.py
+python scripts/audit_math.py
+python scripts/audit_static.py
+cd frontend && npm run lint && npm run typecheck && npm test && npm run build
 ```
 
-The suite covers the numerical methods (with at least 90% coverage of `numerics/`),
-look-ahead leakage, the API's validation and error handling, migrations and the documented
-numbers. See the [verification matrix](docs/development/verification-matrix.md).
+The suite covers the numerical methods (95.4% coverage of `numerics/`, requirement ≥ 90%), look-ahead leakage, API validation & error handling, migrations, and documented numbers. See the [verification matrix](docs/development/verification-matrix.md).
 
-## Performance
+---
 
-Typical single-request times on a desktop CPU are under one second for simulation, peak and
-burden endpoints; the full back-test (82 origins × 3 weather modes) takes a few seconds with
-multiprocessing and is cached. Measurements: [docs/development/performance.md](docs/development/performance.md).
+## 🛡️ Security
 
-## Security
+No user accounts or personal data; inputs validated with Pydantic; RFC 7807 errors without stack traces; per-IP rate limits and request timeouts; CORS restricted to configured origins. Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
-No accounts or personal data; inputs validated with Pydantic; RFC 7807 errors without stack
-traces; per-IP rate limits and request time limits; CORS limited to configured origins.
-Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
+---
 
-## Team
+## 🤝 Contributors
 
-| Member | Role | Areas |
-|---|---|---|
-| M Sufiyan Aasim (main author) | MLOps Engineer | Host–vector model, calibration, forecast and back-test (`model`, `forecast`), data pipeline, audits, CI, Render and Vercel deployment |
-| Muhammad Umer Qureshi | Developer | Numerical methods (`src/dengue_ews/numerics`), REST API and database layer (`api`, `db`) |
-| Muhammad Umer | Developer | React dashboard (`frontend/`) and user-facing documentation |
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/SufiyanAasim">
+        <sub><b>M Sufiyan Aasim</b></sub>
+      </a><br/>
+      <sub>Main Author · MLOps Engineer</sub><br/>
+      <sub><code>sufiyanaasim@outlook.com</code></sub>
+    </td>
+    <td align="center">
+      <sub><b>Muhammad Umer Qureshi</b></sub><br/>
+      <sub>Developer · Numerics, API &amp; DB</sub><br/>
+      <sub><code>umerqureshi.dev@gmail.com</code></sub>
+    </td>
+    <td align="center">
+      <sub><b>Muhammad Umer</b></sub><br/>
+      <sub>Developer · Frontend &amp; Docs</sub><br/>
+      <sub><code>muhammadumer99998@gmail.com</code></sub>
+    </td>
+  </tr>
+</table>
 
-## Contributing
+### Who owns what
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Commits
-follow Conventional Commits; changes are recorded in [CHANGELOG.md](CHANGELOG.md).
+| Domain | Modules | Owner & Contact |
+| --- | --- | --- |
+| **Model, calibration & forecasting** | `model/` · `forecast/` · `data/` | M Sufiyan Aasim — [@SufiyanAasim](https://github.com/SufiyanAasim) (`sufiyanaasim@outlook.com`) |
+| **MLOps, audits, CI & deployment** | `.github/workflows/` · `scripts/audit_*.py` · `render.yaml` · `frontend/vercel.json` | M Sufiyan Aasim — [@SufiyanAasim](https://github.com/SufiyanAasim) (`sufiyanaasim@outlook.com`) |
+| **Numerical methods engine** | `src/dengue_ews/numerics/` | Muhammad Umer Qureshi (`umerqureshi.dev@gmail.com`) |
+| **REST API & database layer** | `src/dengue_ews/api/` · `src/dengue_ews/db/` | Muhammad Umer Qureshi (`umerqureshi.dev@gmail.com`) |
+| **React dashboard & documentation** | `frontend/` · `docs/` | Muhammad Umer (`muhammadumer99998@gmail.com`) |
 
-## Roadmap
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md) to get involved.
 
-See [ROADMAP.md](ROADMAP.md): district-level data, better out-of-sample calibration,
-probabilistic forecasts and an Urdu interface.
+---
 
-## FAQ
+## ❓ FAQ
 
-**Why national data with Karachi weather?** Public weekly data for Karachi or Sindh covers
-fewer than three outbreak seasons; national data covers three (decision D1).
+**Why national data with Karachi weather?** Public weekly data for Karachi or Sindh covers fewer than three outbreak seasons; national data covers three (decision D1).
 
-**Why no SciPy?** The project demonstrates the course methods; SciPy is used only in tests to
-check them.
+**Why no SciPy?** The project demonstrates the course methods; SciPy is used only in tests and audits to verify them.
 
-**Why does the threshold page sometimes say "no sustained transmission"?** The critical
-temperatures depend on the calibrated transmission scale, which is small late in a season.
+**Why does the threshold page sometimes say "no sustained transmission"?** The critical temperatures depend on the calibrated transmission scale, which is small late in a season.
 
-**Can I trust the risk level?** Treat it as a prompt to look at local surveillance, not as a
-decision. See [results and limits](docs/guides/results-and-limits.md).
+**Can I trust the risk level?** Treat it as a prompt to inspect local surveillance, not as a clinical decision. See [results and limits](docs/guides/results-and-limits.md).
 
-## Troubleshooting
+---
 
-Common problems with CORS, cold starts, environment variables and tests are covered in
-[docs/troubleshooting/troubleshooting.md](docs/troubleshooting/troubleshooting.md).
+## 📄 License
 
-## License
+[MIT License](LICENSE) © 2026 M Sufiyan Aasim, Muhammad Umer Qureshi, Muhammad Umer.
 
-[MIT](LICENSE) © 2026 M Sufiyan Aasim, Muhammad Umer Qureshi, Muhammad Umer.
+Data keeps its own licence: OpenDengue (CC BY 4.0), NASA POWER (public domain), NOAA GHCN-Daily (public domain).
 
-Data keeps its own licence: OpenDengue (CC BY 4.0), NASA POWER (public domain), NOAA GHCN-Daily
-(public domain).
-
-## Acknowledgements
+## 🙏 Acknowledgements
 
 - **Cases**: OpenDengue V1.4, Clarke et al., global dengue surveillance database (CC BY 4.0).
-- **Weather**: NASA Langley Research Center POWER Project, funded through the NASA Earth
-  Science Applied Sciences Program (24.86 N, 67.01 E).
+- **Weather**: NASA Langley Research Center POWER Project, funded through the NASA Earth Science Applied Sciences Program (24.86 N, 67.01 E).
 - **Cross-check**: NOAA GHCN-Daily station PKM00041780 (Jinnah International Airport, Karachi).
-- **Thermal traits**: Mordecai et al. (2017), *PLOS Neglected Tropical Diseases*,
-  doi:10.1371/journal.pntd.0005568.
+- **Thermal traits**: Mordecai et al. (2017), *PLOS Neglected Tropical Diseases*, doi:10.1371/journal.pntd.0005568.
 - **Methods**: Bahria University Numerical Analysis Lab Manual (GSL-321).
 
-## Support
+---
 
-See [SUPPORT.md](SUPPORT.md). Authors: M Sufiyan Aasim (main author, MLOps Engineer), Muhammad
-Umer Qureshi (Developer) and Muhammad Umer (Developer); see [Team](#team).
+<div align="center">
+
+⭐ **Star this repo if you like seeing every numerical method run step by step on real data.**
+
+[Report Bug](.github/ISSUE_TEMPLATE/bug_report.yml) · [Request Feature](.github/ISSUE_TEMPLATE/feature_request.yml) · [Changelog](CHANGELOG.md) · [Support](SUPPORT.md)
+
+</div>

@@ -61,5 +61,5 @@ All notable changes to this project are documented here. The format follows
 - Unused `temp_delta_c` and `rain_scale` fields from `POST /api/v1/forecast` (they had no
   effect; use `POST /api/v1/scenario`).
 
-[Unreleased]: https://github.com/OWNER/REPOSITORY/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/OWNER/REPOSITORY/releases/tag/v1.0.0
+[Unreleased]: https://github.com/SufiyanAasim/dengue-ews/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/SufiyanAasim/dengue-ews/releases/tag/v1.0.0
