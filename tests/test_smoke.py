@@ -23,3 +23,15 @@ def test_package_version_and_subpackages() -> None:
         dengue_ews.api,
     ):
         assert mod.__name__.startswith("dengue_ews.")
+
+
+def test_root_redirects_to_api_docs() -> None:
+    """GET / has no page of its own and redirects to the interactive docs."""
+    from fastapi.testclient import TestClient
+
+    from dengue_ews.api.app import create_app
+
+    with TestClient(create_app(), follow_redirects=False) as client:
+        r = client.get("/")
+    assert r.status_code == 307
+    assert r.headers["location"] == "/docs"

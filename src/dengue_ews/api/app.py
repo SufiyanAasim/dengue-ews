@@ -14,6 +14,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, Request, Response, status
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import RedirectResponse
 
 from dengue_ews import __version__ as CODE_VERSION
 from dengue_ews.api.errors import _problem_response, register_exception_handlers
@@ -105,6 +106,12 @@ def create_app(*, rate_limit_per_minute: int | None = None) -> FastAPI:
 
     register_exception_handlers(app)
     app.include_router(router)
+
+    @app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
+    async def root() -> RedirectResponse:
+        """The API has no page of its own at /; send visitors to the interactive docs."""
+        return RedirectResponse(url="/docs", status_code=status.HTTP_307_TEMPORARY_REDIRECT)
+
     return app
 
 

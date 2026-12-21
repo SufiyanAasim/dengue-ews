@@ -271,11 +271,16 @@ def _latest_calibrated_beta0(session: Session) -> float | None:
     return None if run is None or run.beta0 is None else float(run.beta0)
 
 
-@router.api_route("/health", methods=["GET", "HEAD"])
+@router.get("/health")
 def health(db: DbDep) -> dict[str, Any]:
     """Check database connectivity and return service status."""
     db.execute(text("SELECT 1"))
     return {"status": "ok", "database": "connected", "code_version": CODE_VERSION}
+
+
+# HEAD lets uptime checks and wait-on probe the API without a body. It is kept out of
+# the OpenAPI schema so the GET route's operation id stays unique.
+router.add_api_route("/health", health, methods=["HEAD"], include_in_schema=False)
 
 
 @router.get("/regions")
