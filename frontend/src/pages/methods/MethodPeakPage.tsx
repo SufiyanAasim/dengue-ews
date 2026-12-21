@@ -6,6 +6,7 @@ import { PlotlyChart } from "../../components/PlotlyChart";
 import { StatCard, fmtInt } from "../../components/StatCard";
 import { EmptyState, ErrorState, LoadingState } from "../../components/StateViews";
 import { useApiQuery } from "../../hooks/useApi";
+import { MethodIntro } from "../../components/MethodIntro";
 
 export function MethodPeakPage({ dark }: { dark: boolean }) {
   const { weeks, origin, setOrigin } = useHindcastOrigin(20);
@@ -23,6 +24,8 @@ export function MethodPeakPage({ dark }: { dark: boolean }) {
           Locating the fractional peak week as the root of d(incidence)/dt = 0 by Bisection.
         </p>
       </header>
+
+      <MethodIntro method="bisection" />
 
       <KatexBlock
         tex={String.raw`m_k = \frac{a_k + b_k}{2}, \quad \left|m_k - t^*\right| \le \frac{b_0 - a_0}{2^{k+1}}`}

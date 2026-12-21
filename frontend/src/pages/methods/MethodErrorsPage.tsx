@@ -4,6 +4,7 @@ import { KatexBlock } from "../../components/KatexBlock";
 import { PlotlyChart } from "../../components/PlotlyChart";
 import { EmptyState, ErrorState, LoadingState } from "../../components/StateViews";
 import { useApiQuery } from "../../hooks/useApi";
+import { MethodIntro } from "../../components/MethodIntro";
 
 export function MethodErrorsPage({ dark }: { dark: boolean }) {
   const origins = useApiQuery(() => api.getBacktestOrigins(), []);
@@ -31,6 +32,8 @@ export function MethodErrorsPage({ dark }: { dark: boolean }) {
           MAE, RMSE, and Relative Error (where actual &ge; 5 cases per D11) for a chosen origin.
         </p>
       </header>
+
+      <MethodIntro method="errors" />
 
       <KatexBlock
         tex={String.raw`\mathrm{MAE} = \frac{1}{n}\sum |y_i - \hat{y}_i|, \quad \mathrm{RMSE} = \sqrt{\frac{1}{n}\sum (y_i - \hat{y}_i)^2}`}

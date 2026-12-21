@@ -96,6 +96,6 @@ Render's connection string starts with `postgres://`. The app converts it to the
 - [ ] `GET /api/v1/health` returns `"database": "connected"`.
 - [ ] `GET /api/v1/risk/current` returns a `run_id` (bootstrap finished).
 - [ ] The Vercel site loads every page without a CORS error in the browser console.
-- [ ] Refreshing a deep link such as `/methods/newton` works (SPA rewrite).
+- [ ] Refreshing a deep link such as `/methodology/methods/newton` works (SPA rewrite).
 
 See [troubleshooting](../troubleshooting/troubleshooting.md) if a step fails.

@@ -306,6 +306,7 @@ export interface BacktestSummaryResponse {
         actual_capacity_crossing_week: string | null;
         first_fired: Record<string, string | null>;
         lead_to_peak_weeks: Record<string, number | null>;
+        lead_to_capacity_weeks?: Record<string, number | null>;
         false_alarms_high_or_critical: number;
         n_origins: number;
       }

@@ -6,6 +6,7 @@ import { PlayControls } from "../../components/PlayControls";
 import { PlotlyChart } from "../../components/PlotlyChart";
 import { EmptyState, ErrorState, LoadingState } from "../../components/StateViews";
 import { useApiQuery } from "../../hooks/useApi";
+import { MethodIntro } from "../../components/MethodIntro";
 
 export function MethodGoldenPage({ dark }: { dark: boolean }) {
   const { weeks, origin, setOrigin } = useHindcastOrigin(0);
@@ -34,6 +35,8 @@ export function MethodGoldenPage({ dark }: { dark: boolean }) {
           Coarse unimodality scan followed by Golden Section Search on log(beta0) minimizing SSE.
         </p>
       </header>
+
+      <MethodIntro method="golden" />
 
       <KatexBlock
         tex={String.raw`\phi = \frac{\sqrt{5}-1}{2} \approx 0.618034, \quad c = b - \phi(b-a), \quad d = a + \phi(b-a)`}

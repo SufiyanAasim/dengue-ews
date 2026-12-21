@@ -5,6 +5,7 @@ import { KatexBlock } from "../../components/KatexBlock";
 import { PlotlyChart } from "../../components/PlotlyChart";
 import { EmptyState, ErrorState, LoadingState } from "../../components/StateViews";
 import { useApiQuery } from "../../hooks/useApi";
+import { MethodIntro } from "../../components/MethodIntro";
 
 export function MethodIntegrationPage({ dark }: { dark: boolean }) {
   const { weeks, origin, setOrigin } = useHindcastOrigin(20);
@@ -29,6 +30,8 @@ export function MethodIntegrationPage({ dark }: { dark: boolean }) {
           Outbreak burden quadrature compared with ODE cumulative incidence and SciPy integrate.
         </p>
       </header>
+
+      <MethodIntro method="integration" />
 
       <KatexBlock
         tex={String.raw`\int_a^b f(t)\,dt \approx \frac{h}{3}\left[f_0 + 4\sum_{\text{odd}} f_i + 2\sum_{\text{even}} f_i + f_n\right] \quad (+ \tfrac{3h}{8}\text{ on last 3 intervals if } n \text{ odd})`}

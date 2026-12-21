@@ -2,14 +2,6 @@ import type { ReactNode } from "react";
 
 type Tone = "default" | "good" | "warn" | "bad" | "solver";
 
-const TONE_GLOW: Record<Tone, string> = {
-  default: "",
-  good: "bg-[radial-gradient(circle_at_0%_0%,var(--positive-soft-bg),transparent_55%)]",
-  warn: "bg-[radial-gradient(circle_at_0%_0%,var(--warning-soft-bg),transparent_55%)]",
-  bad: "bg-[radial-gradient(circle_at_0%_0%,var(--critical-soft-bg),transparent_55%)]",
-  solver: "bg-[radial-gradient(circle_at_0%_0%,var(--solver-soft-bg),transparent_55%)]",
-};
-
 const TONE_DOT: Record<Tone, string> = {
   default: "bg-[var(--text-muted)]",
   good: "bg-[var(--positive-solid)]",
@@ -18,7 +10,7 @@ const TONE_DOT: Record<Tone, string> = {
   solver: "bg-[var(--solver-solid)]",
 };
 
-/** Glass KPI card: eyebrow label, large mono figure, context line and optional micro chart. */
+/** KPI card: eyebrow label, large mono figure, context line and optional micro chart. */
 export function StatCard({
   label,
   value,
@@ -35,16 +27,12 @@ export function StatCard({
   children?: ReactNode;
 }) {
   return (
-    <div className="glass glass-interactive flex min-w-0 flex-col p-4" data-testid={testId}>
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 rounded-[inherit] ${TONE_GLOW[tone]}`}
-      />
+    <div className="glass flex min-w-0 flex-col p-4" data-testid={testId}>
       <div className="relative flex items-center gap-2">
         <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${TONE_DOT[tone]}`} />
         <span className="eyebrow">{label}</span>
       </div>
-      <div className="relative mt-2 font-mono text-[1.75rem] font-bold leading-[1.1] tracking-[-0.03em] text-ink">
+      <div className="relative mt-2 text-[1.6rem] font-semibold leading-[1.15] tracking-[-0.02em] text-ink tabular-nums">
         {value}
       </div>
       {hint && <div className="relative mt-1.5 text-[11.5px] font-medium text-ink-soft">{hint}</div>}
