@@ -128,8 +128,8 @@ Tests that need the raw NIH PDFs are skipped when those files are absent.
 
 ## Git workflow
 
-- Branches: `main` (stable), `develop`, `feature/<name>`, `bugfix/<name>`, `docs/<name>`,
-  `release/vX.Y.Z`, `hotfix/<name>`.
+- `main` is the only long-lived branch. Work on `feature/<name>`, `bugfix/<name>`,
+  `docs/<name>` or `hotfix/<name>` and merge through a pull request.
 - Commits follow Conventional Commits: `feat(forecast): ...`, `fix(api): ...`, `docs: ...`.
-- Versions follow Semantic Versioning; tags are `vX.Y.Z`. Update `CHANGELOG.md`,
-  `pyproject.toml`, `src/dengue_ews/__init__.py` and `frontend/package.json` together.
+- Versions follow Semantic Versioning; tags are `vX.Y.Z`. The full list of
+  files to update is in [RELEASE.md](../../RELEASE.md).

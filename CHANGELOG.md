@@ -40,6 +40,9 @@ API, model, numerical methods and back-test results are unchanged.
 - The end-to-end workflow drops the runner's Microsoft apt source before installing browsers.
 - Back-test cache regenerated for 3.0.0 (`backtest_3.0.0_42fe111cddbc.json`); results match
   2.0.0.
+- README, release notes, release process and roadmap rewritten. Corrected statements that
+  humidity drives the model (only temperature does), old test counts, supported versions and
+  references to a `develop` branch that does not exist.
 
 ### Removed
 
