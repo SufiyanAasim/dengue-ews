@@ -1,10 +1,8 @@
-name: Deployments
+name: Deploy Production
 
-# Records each deploy on GitHub under two clear environment names:
-#   production - every push to main (Render redeploys the API, Vercel the dashboard)
-#   preview    - every pull request (Vercel builds a preview of the dashboard)
-# Render and Vercel do the actual deploys; this workflow only checks that the live
-# services answer and shows the result on the repository's Deployments page.
+# Records every push to main as a "production" deployment on GitHub.
+# Render redeploys the API and Vercel the dashboard; this workflow only checks
+# that both live services answer and shows the result on the Deployments page.
 #
 # Optional repository variables (Settings > Secrets and variables > Actions > Variables):
 #   PRODUCTION_URL  dashboard address (default https://dengue-ews.vercel.app)
@@ -13,20 +11,18 @@ name: Deployments
 on:
   push:
     branches: [main]
-  pull_request:
 
 permissions:
   contents: read
   deployments: write
 
 concurrency:
-  group: deployments-${{ github.event_name }}-${{ github.ref }}
+  group: deploy-production
   cancel-in-progress: true
 
 jobs:
   production:
     name: Production
-    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     environment:
       name: production
@@ -53,15 +49,3 @@ jobs:
             echo "Dashboard returned $code (attempt $i of 15)"; sleep 20
           done
           echo "::error::Dashboard did not return 200 at $APP_URL"; exit 1
-
-  preview:
-    name: Preview
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    environment:
-      name: preview
-    steps:
-      - name: Note the preview
-        run: |
-          echo "Vercel builds a preview of the dashboard for pull request #${{ github.event.number }}."
-          echo "Its address is posted on the pull request by the Vercel bot."

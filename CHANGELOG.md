@@ -7,6 +7,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The `Deployments` workflow is split into `Deploy Production` (pushes to `main`) and
+  `Deploy Preview` (pull requests), so each run shows only its own job instead of a
+  skipped one.
+
 ## [2.0.0] - 2026-12-21
 
 Codename **Tablet** (Live Deployment). The API runs on Render and the dashboard on Vercel.

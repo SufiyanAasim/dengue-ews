@@ -1,0 +1,27 @@
+name: Deploy Preview
+
+# Records every pull request as a "preview" deployment on GitHub.
+# Vercel builds the preview of the dashboard and posts its address on the pull request.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  deployments: write
+
+concurrency:
+  group: deploy-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    name: Preview
+    runs-on: ubuntu-latest
+    environment:
+      name: preview
+    steps:
+      - name: Note the preview
+        run: |
+          echo "Vercel builds a preview of the dashboard for pull request #${{ github.event.number }}."
+          echo "Its address is posted on the pull request by the Vercel bot."
