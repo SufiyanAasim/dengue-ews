@@ -61,13 +61,11 @@ export function OriginSelect({
   value,
   onChange,
   label = "Start week",
-  ariaLabel = "Forecast origin",
 }: {
   weeks: string[];
   value: string;
   onChange: (week: string) => void;
   label?: string;
-  ariaLabel?: string;
 }) {
   const byYear = new Map<string, string[]>();
   for (const w of weeks) {
@@ -78,7 +76,6 @@ export function OriginSelect({
     <label className="text-xs space-y-1 block">
       <span className="font-medium text-ink-soft">{label}</span>
       <select
-        aria-label={ariaLabel}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="w-full field font-mono text-xs focus-visible:outline-none"

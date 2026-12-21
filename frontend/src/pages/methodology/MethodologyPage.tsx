@@ -19,7 +19,7 @@ const GROUPS: Array<{ title: string; text: string; paths: string[] }> = [
   {
     title: "Validation",
     text: "How well past forecasts matched what was later reported, against two simple baselines.",
-    paths: ["/methodology/model-comparison", "/methodology/backtesting", "/methodology/error-analysis"],
+    paths: ["/methodology/validation", "/methodology/model-comparison", "/methodology/backtesting", "/methodology/error-analysis"],
   },
 ];
 
@@ -38,6 +38,7 @@ export function MethodologyPage() {
   const pages = leaves();
   const methods = NAV_ITEMS.find((i) => i.to === "/methodology")
     ?.children?.filter(isGroup)
+    .filter((g) => g.label === "Numerical Methods")
     .flatMap((g) => g.items) ?? [];
 
   return (
@@ -46,7 +47,8 @@ export function MethodologyPage() {
         <h1 className="text-[1.5rem] font-semibold tracking-tight text-ink">Data &amp; Methodology</h1>
         <p className="mt-1 max-w-3xl text-[13px] leading-relaxed text-ink-soft">
           The technical workspace: data, mathematical models, the from-scratch numerical methods, and how the
-          forecasts were validated. Each method page shows its formula, inputs, numerical output and a cross-check
+          forecasts were validated. The current provincial forecasts are checked under Forecast Validation; the
+          host–vector pages use the older national study of 2013–2017. Each method page shows its formula, inputs, numerical output and a cross-check
           against SciPy.
         </p>
       </header>
@@ -64,11 +66,11 @@ export function MethodologyPage() {
             },
             {
               name: "Forecast with measured error",
-              text: "The model refitted to the last 8 reported weeks and run forward 4–12 weeks. Its error range comes from past forecasts, not from probability theory.",
+              text: "Provincial cases for the next 1–12 weeks from a regression on recent growth and season, tested week by week on past data. Its range comes from past forecast errors.",
             },
             {
-              name: "Heuristic warning",
-              text: "Low / Moderate / High / Critical from fixed rules applied to a forecast. A planning signal, tested against past seasons, not a clinical assessment.",
+              name: "Rule-based warning",
+              text: "Issued when the forecast, or the top of its range, reaches a high level for that province. A planning signal with a published record, not a clinical assessment.",
             },
           ].map((k) => (
             <div key={k.name} className="border-l-2 border-[var(--telemetry-border)] pl-3">

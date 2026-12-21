@@ -49,7 +49,6 @@ export function MethodGoldenPage({ dark }: { dark: boolean }) {
             value={origin}
             onChange={setOrigin}
             label="Fit the 8 weeks up to"
-            ariaLabel="Start week"
           />
         </div>
         <label className="space-y-1">

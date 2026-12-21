@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { api } from "../api/client";
-import { OriginSelect, useHindcastOrigin } from "../components/OriginSelect";
-import { PlotlyChart } from "../components/PlotlyChart";
-import { EmptyState, ErrorState, LoadingState } from "../components/StateViews";
-import { useApiQuery, useDebouncedValue } from "../hooks/useApi";
+import { api } from "../../api/client";
+import { OriginSelect, useHindcastOrigin } from "../../components/OriginSelect";
+import { PlotlyChart } from "../../components/PlotlyChart";
+import { EmptyState, ErrorState, LoadingState } from "../../components/StateViews";
+import { useApiQuery, useDebouncedValue } from "../../hooks/useApi";
 
 export function ScenarioPage({ dark }: { dark: boolean }) {
   const { weeks, origin, setOrigin } = useHindcastOrigin(12);
@@ -42,7 +42,6 @@ export function ScenarioPage({ dark }: { dark: boolean }) {
           value={origin}
           onChange={setOrigin}
           label="Start week (model fitted up to here)"
-          ariaLabel="Start week"
         />
         <label className="space-y-1 block">
           <span className="font-medium">
