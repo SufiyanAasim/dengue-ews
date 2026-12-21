@@ -5,6 +5,7 @@ import { KatexBlock } from "../../components/KatexBlock";
 import { PlotlyChart } from "../../components/PlotlyChart";
 import { EmptyState, ErrorState, LoadingState } from "../../components/StateViews";
 import { useApiQuery } from "../../hooks/useApi";
+import { MethodIntro } from "../../components/MethodIntro";
 
 export function MethodNewtonPage({ dark }: { dark: boolean }) {
   const [side, setSide] = useState<"lower" | "upper">("lower");
@@ -41,6 +42,8 @@ export function MethodNewtonPage({ dark }: { dark: boolean }) {
           Quadratic convergence of Newton-Raphson compared against Bisection and SciPy brentq.
         </p>
       </header>
+
+      <MethodIntro method="newton" />
 
       <KatexBlock tex={String.raw`T_{k+1} = T_k - \frac{R_0^2(T_k) - 1}{\frac{d}{dT} R_0^2(T_k)}`} />
 

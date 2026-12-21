@@ -1,113 +1,168 @@
 import {
-  Activity,
-  Crosshair,
-  Database,
-  GitCompareArrows,
-  History,
+  AlertTriangle,
+  BookOpen,
   LayoutDashboard,
+  LineChart,
   Map as MapIcon,
-  Ruler,
-  ShieldCheck,
-  Sigma,
-  SlidersHorizontal,
-  Spline,
-  Split,
-  Target,
-  Thermometer,
   TrendingUp,
   type LucideIcon,
 } from "lucide-react";
 
-export interface NavItem {
+export interface NavLeaf {
   to: string;
   label: string;
-  icon: LucideIcon;
-  /** One line shown in the collapsed rail's flyout. */
+  /** One line shown in the collapsed rail's flyout and on the methodology hub. */
   hint: string;
-  /** Short mono tag shown in the expanded rail. */
-  tag?: string;
 }
 
-export const NAV_ITEMS: NavItem[] = [
-  { to: "/", label: "Overview", icon: LayoutDashboard, hint: "Current warning, latest forecast and skill" },
-  { to: "/data", label: "Data", icon: Database, hint: "Weekly cases with Karachi weather" },
-  {
-    to: "/quality",
-    label: "Data Quality",
-    icon: ShieldCheck,
-    hint: "Gaps, filled weeks, station cross-check",
-  },
-  { to: "/forecast", label: "Forecast", icon: TrendingUp, hint: "4–12 week forecast, peak and burden" },
-  {
-    to: "/compare",
-    label: "Forecast vs Actual",
-    icon: GitCompareArrows,
-    hint: "Past forecasts against what happened",
-  },
-  { to: "/thresholds", label: "Critical Temp", icon: Thermometer, hint: "Temperature band where R₀ > 1" },
-  { to: "/scenario", label: "Scenario", icon: SlidersHorizontal, hint: "Warmer or wetter what-if runs" },
-  { to: "/backtest", label: "Back-Test", icon: History, hint: "Skill per season and horizon" },
-];
+export interface NavGroup {
+  label: string;
+  items: NavLeaf[];
+}
 
-export const METHOD_NAV_ITEMS: NavItem[] = [
+export interface NavItem extends NavLeaf {
+  icon: LucideIcon;
+  /** Sub-pages listed under the item when it is open. */
+  children?: Array<NavLeaf | NavGroup>;
+}
+
+export const isGroup = (c: NavLeaf | NavGroup): c is NavGroup => "items" in c;
+
+/** The seven numerical-method pages, in the order the course presents them. */
+export const METHOD_PAGES: NavLeaf[] = [
   {
-    to: "/methods/interpolation",
+    to: "/methodology/methods/interpolation",
     label: "Interpolation",
-    icon: Spline,
-    hint: "Newton divided differences",
-    tag: "NDD",
+    hint: "Linear and Newton divided differences on real data gaps",
   },
+  { to: "/methodology/methods/ode", label: "Euler vs RK4", hint: "ODE solver accuracy against step size" },
   {
-    to: "/methods/ode",
-    label: "Euler vs RK4",
-    icon: Activity,
-    hint: "Step-size convergence, O(h) vs O(h⁴)",
-    tag: "RK4",
-  },
-  {
-    to: "/methods/golden-section",
+    to: "/methodology/methods/golden-section",
     label: "Golden Section",
-    icon: Target,
-    hint: "β₀ calibration, φ ≈ 0.618",
-    tag: "GSS",
+    hint: "Fits the transmission scale β₀ to recent cases",
   },
   {
-    to: "/methods/newton",
+    to: "/methodology/methods/newton",
     label: "Newton-Raphson",
-    icon: Crosshair,
-    hint: "Critical temperatures, R₀²(T) = 1",
-    tag: "NR",
+    hint: "Critical temperatures where R₀² = 1",
   },
   {
-    to: "/methods/bisection-peak",
+    to: "/methodology/methods/bisection-peak",
     label: "Bisection Peak",
-    icon: Split,
-    hint: "Peak week where the slope is 0",
-    tag: "BIS",
+    hint: "The week where predicted cases peak",
   },
   {
-    to: "/methods/integration",
+    to: "/methodology/methods/integration",
     label: "Integration",
-    icon: Sigma,
-    hint: "Burden by Trapezoid and Simpson",
-    tag: "∫",
+    hint: "Total cases over the forecast (Trapezoid, Simpson)",
   },
-  {
-    to: "/methods/errors",
-    label: "Error Analysis",
-    icon: Ruler,
-    hint: "MAE, RMSE and relative error",
-    tag: "MAE",
-  },
-  { to: "/methods/map", label: "Method Map", icon: MapIcon, hint: "Where each method is used" },
+  { to: "/methodology/methods/map", label: "Method Map", hint: "Where each method lives in the code and tests" },
 ];
 
-export function labelForPath(pathname: string): string {
-  const all = [...NAV_ITEMS, ...METHOD_NAV_ITEMS];
-  const exact = all.find((i) => i.to === pathname);
-  if (exact) return exact.label;
-  const prefix = all.filter((i) => i.to !== "/" && pathname.startsWith(i.to));
-  return prefix[0]?.label ?? "Not found";
+export const NAV_ITEMS: NavItem[] = [
+  { to: "/", label: "Overview", icon: LayoutDashboard, hint: "Current dengue situation and what to expect" },
+  { to: "/trends", label: "Dengue Trends", icon: LineChart, hint: "Reported cases by week, season and year" },
+  {
+    to: "/predictions",
+    label: "Predictions",
+    icon: TrendingUp,
+    hint: "Expected cases for the next 4–12 weeks",
+    children: [
+      { to: "/predictions", label: "Case forecast", hint: "Expected cases for the next 4–12 weeks" },
+      {
+        to: "/predictions/scenario",
+        label: "Weather scenarios",
+        hint: "What if it is warmer or wetter than usual",
+      },
+    ],
+  },
+  { to: "/risk-map", label: "Risk Map", icon: MapIcon, hint: "Which areas the system covers and their risk" },
+  {
+    to: "/warnings",
+    label: "Early Warnings",
+    icon: AlertTriangle,
+    hint: "Warning level, its track record and preparedness",
+  },
+  {
+    to: "/methodology",
+    label: "Data & Methodology",
+    icon: BookOpen,
+    hint: "Data, models, numerical methods and validation",
+    children: [
+      { to: "/methodology", label: "Overview", hint: "How the system works, for technical readers" },
+      { to: "/methodology/data-sources", label: "Data Sources", hint: "Where every number comes from" },
+      { to: "/methodology/data-quality", label: "Data Quality", hint: "Gaps, filled weeks and cross-checks" },
+      {
+        to: "/methodology/models",
+        label: "Mathematical Models",
+        hint: "Host–vector equations and what each output is",
+      },
+      {
+        to: "/methodology/critical-temperature",
+        label: "Critical Temperature",
+        hint: "Temperature band where R₀ > 1",
+      },
+      { label: "Numerical Methods", items: METHOD_PAGES },
+      {
+        to: "/methodology/model-comparison",
+        label: "Model Comparison",
+        hint: "Past forecasts against what happened and two baselines",
+      },
+      { to: "/methodology/backtesting", label: "Back-testing", hint: "Skill per season and horizon" },
+      {
+        to: "/methodology/error-analysis",
+        label: "Error Analysis",
+        hint: "MAE, RMSE and relative error worked by hand",
+      },
+      {
+        to: "/methodology/parameters",
+        label: "Technical Parameters",
+        hint: "Run settings behind every figure",
+      },
+    ],
+  },
+];
+
+/** Old addresses, kept working after the restructure. */
+export const LEGACY_REDIRECTS: Record<string, string> = {
+  "/data": "/methodology/data-sources",
+  "/quality": "/methodology/data-quality",
+  "/forecast": "/predictions",
+  "/scenario": "/predictions/scenario",
+  "/compare": "/methodology/model-comparison",
+  "/thresholds": "/methodology/critical-temperature",
+  "/backtest": "/methodology/backtesting",
+  "/methods/interpolation": "/methodology/methods/interpolation",
+  "/methods/ode": "/methodology/methods/ode",
+  "/methods/golden-section": "/methodology/methods/golden-section",
+  "/methods/newton": "/methodology/methods/newton",
+  "/methods/bisection-peak": "/methodology/methods/bisection-peak",
+  "/methods/integration": "/methodology/methods/integration",
+  "/methods/errors": "/methodology/error-analysis",
+  "/methods/map": "/methodology/methods/map",
+};
+
+function allLeaves(): NavLeaf[] {
+  const out: NavLeaf[] = [];
+  for (const item of NAV_ITEMS) {
+    out.push(item);
+    for (const c of item.children ?? []) {
+      if (isGroup(c)) out.push(...c.items);
+      else out.push(c);
+    }
+  }
+  return out;
+}
+
+/** Breadcrumb for the header: the section and, inside it, the page. */
+export function crumbsForPath(pathname: string): string[] {
+  const section =
+    NAV_ITEMS.find((i) => i.to !== "/" && (pathname === i.to || pathname.startsWith(`${i.to}/`))) ??
+    (pathname === "/" ? NAV_ITEMS[0] : undefined);
+  if (!section) return ["Not found"];
+  const leaf = allLeaves().find((l) => l.to === pathname);
+  if (!leaf || leaf.to === section.to) return [section.label];
+  return [section.label, leaf.label];
 }
 
 /** True when a key press should be left to a form control. */

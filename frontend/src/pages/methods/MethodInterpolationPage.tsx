@@ -4,6 +4,7 @@ import { KatexBlock } from "../../components/KatexBlock";
 import { PlotlyChart } from "../../components/PlotlyChart";
 import { EmptyState, ErrorState, LoadingState } from "../../components/StateViews";
 import { useApiQuery } from "../../hooks/useApi";
+import { MethodIntro } from "../../components/MethodIntro";
 
 export function MethodInterpolationPage({ dark }: { dark: boolean }) {
   const [rungeDeg, setRungeDeg] = useState(10);
@@ -18,6 +19,8 @@ export function MethodInterpolationPage({ dark }: { dark: boolean }) {
           high-degree Runge oscillation.
         </p>
       </header>
+
+      <MethodIntro method="interpolation" />
 
       <KatexBlock
         tex={String.raw`P_n(x) = f[x_0] + \sum_{k=1}^{n} f[x_0,\dots,x_k] \prod_{j=0}^{k-1}(x - x_j)`}

@@ -71,10 +71,13 @@ routine is written from scratch with **no SciPy** in production modules.
 - **Interpolation & optimisation**: linear, Newton divided-difference, and Golden Section Search
 - Zero SciPy/scikit-learn/statsmodels imports in `numerics/`, `model/`, or `forecast/` (enforced by static audit and pytest)
 
-### 🖥️ Interactive Dashboard & What-If Scenarios
-- **8 planner pages** (Overview, Forecast, Scenarios, Thresholds, Back-test, and more)
-- **8 interactive method pages** with step-by-step iterations and errors
-- Glass light & dark themes, collapsible sidebar, command bar, keyboard shortcuts, and reduced-motion-aware animated background
+### 🖥️ Dashboard
+- **Six sections**: Overview, Dengue Trends, Predictions, Risk Map, Early Warnings, and Data & Methodology
+- **Overview** opens with a generated summary of the latest week, the warning level and what it means, reported and predicted cases on one chart, and preparedness considerations
+- **Historical demonstration mode** is shown on every page, because the latest data is from November 2017
+- **Risk Map** lists which areas have a forecast; provinces and cities are marked "Not available" instead of being given an invented level
+- **Data & Methodology** holds the data sources, models, back-testing, technical parameters and the **8 interactive method pages** (what, why, formula, implementation, iterations, SciPy cross-check, limitations)
+- Light and dark themes, collapsible sidebar, keyboard shortcuts; old v2 addresses redirect to the new pages
 
 ### 🔌 REST API Surface
 
@@ -93,11 +96,11 @@ Full reference: [docs/api/api.md](docs/api/api.md) · OpenAPI schema: [docs/api/
 
 ## 📸 Screenshots
 
-| Overview | Forecast |
+| Overview | Predictions |
 | :---: | :---: |
-| ![Overview page](docs/images/01_overview.png) | ![Forecast page](docs/images/04_forecast.png) |
-| **Back-test** | **Golden Section method** |
-| ![Back-test page](docs/images/08_backtest.png) | ![Golden Section page](docs/images/11_method_golden.png) |
+| ![Overview page](docs/images/01_overview.png) | ![Predictions page](docs/images/04_forecast.png) |
+| **Early Warnings** | **Golden Section method** |
+| ![Early Warnings page](docs/images/18_warnings.png) | ![Golden Section page](docs/images/11_method_golden.png) |
 
 ---
 

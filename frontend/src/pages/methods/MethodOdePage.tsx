@@ -5,6 +5,7 @@ import { KatexBlock } from "../../components/KatexBlock";
 import { PlotlyChart } from "../../components/PlotlyChart";
 import { EmptyState, ErrorState, LoadingState } from "../../components/StateViews";
 import { useApiQuery } from "../../hooks/useApi";
+import { MethodIntro } from "../../components/MethodIntro";
 
 export function MethodOdePage({ dark }: { dark: boolean }) {
   const { weeks, origin, setOrigin } = useHindcastOrigin(20);
@@ -22,6 +23,8 @@ export function MethodOdePage({ dark }: { dark: boolean }) {
           Step-size convergence study on the dengue SIR/SI ODE against SciPy DOP853 (rtol = 1e-10).
         </p>
       </header>
+
+      <MethodIntro method="ode" />
 
       <KatexBlock
         tex={String.raw`y_{n+1} = y_n + \frac{h}{6}(k_1 + 2k_2 + 2k_3 + k_4), \quad \text{local error } \mathcal{O}(h^5),\ \text{global } \mathcal{O}(h^4)`}

@@ -24,8 +24,8 @@ Every requirement ID from `docs/architecture/requirements.md` (`A1`–`D12`, `M1
 | **M6** | Peak detector | `test_analysis.py` | `/api/v1/peak` | Forecast, Method: Bisection Peak | `docs/guides/analysers.md` | PASS |
 | **M7** | Burden estimator | `test_analysis.py`, `test_numerics_integration.py` | `/api/v1/burden` | Forecast, Method: Integration | `docs/guides/analysers.md` | PASS |
 | **M8** | Back-test evaluation & early warning | `test_forecast.py` | `/api/v1/backtest/*`, `/api/v1/risk/current` | Back-Test, Forecast vs Actual | `docs/guides/backtest-report.md` | PASS |
-| **M9** | Backend API & PostgreSQL database | `test_db_and_api.py`, `test_failure_and_hardening.py` | All `/api/v1/*` | All 16 pages | `docs/api/openapi.json` | PASS |
-| **M10** | React 18 Dashboard | `components.test.tsx`, `dashboard.spec.ts`, `methods.spec.ts` | All `/api/v1/*` | All 16 pages | `docs/images/01_*.png`–`16_*.png` | PASS |
+| **M9** | Backend API & PostgreSQL database | `test_db_and_api.py`, `test_failure_and_hardening.py` | All `/api/v1/*` | All 22 pages | `docs/api/openapi.json` | PASS |
+| **M10** | React 18 Dashboard | `components.test.tsx`, `dashboard.spec.ts`, `methods.spec.ts` | All `/api/v1/*` | All 22 pages | `docs/images/01_*.png`–`19_*.png` | PASS |
 
 ## Partial / Known Scope Notes
 - **D1 Spatial Proxy:** Pakistan national weekly cases are paired with Karachi daily weather because Karachi/Sindh weekly archives span `< 3` outbreak seasons (`docs/architecture/data-feasibility.md`).

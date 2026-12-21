@@ -6,7 +6,7 @@ const DEFAULT_START = "2013-08-26";
 const SCREENSHOT_DIR = path.resolve(process.cwd(), "..", "docs", "images");
 
 test.describe("Dengue EWS interactive numerical methods pages", () => {
-  test("all 8 method pages match API traces, SciPy diffs < tol, respond to inputs, and save screenshots", async ({
+  test("all 8 method pages explain the method, match API traces, SciPy diffs < tol, respond to inputs, and save screenshots", async ({
     page,
     request,
   }) => {
@@ -16,8 +16,12 @@ test.describe("Dengue EWS interactive numerical methods pages", () => {
         data: { runge_degree: 10 },
       })
     ).json();
-    await page.goto("/methods/interpolation");
+    await page.goto("/methodology/methods/interpolation");
+    const nav = page.getByRole("navigation", { name: "Primary Navigation" });
     await expect(page.getByRole("heading", { name: /Method 1: Interpolation/i })).toBeVisible();
+    const intro = page.getByRole("region", { name: "About this method" });
+    await expect(intro).toContainText("Why the system needs it");
+    await expect(intro).toContainText("src/dengue_ews/numerics/interpolation.py");
     await expect(page.locator("[data-testid='trace-row']")).toHaveCount(
       interpApi.window_weeks.length
     );
@@ -35,7 +39,7 @@ test.describe("Dengue EWS interactive numerical methods pages", () => {
         data: { origin: DEFAULT_START, horizon_weeks: 12 },
       })
     ).json();
-    await page.getByRole("link", { name: "Euler vs RK4" }).click();
+    await nav.getByRole("link", { name: "Euler vs RK4" }).click();
     await expect(page.getByRole("heading", { name: /Method 2: Euler vs Classical RK4/i })).toBeVisible();
     await expect(page.locator("[data-testid='trace-row']")).toHaveCount(odeApi.rk4.length);
     const odeDiff = Number(await page.getByTestId("scipy-diff").textContent());
@@ -49,7 +53,7 @@ test.describe("Dengue EWS interactive numerical methods pages", () => {
         data: { train_end: DEFAULT_START, tol: 1e-4 },
       })
     ).json();
-    await page.getByRole("link", { name: "Golden Section" }).click();
+    await nav.getByRole("link", { name: "Golden Section" }).click();
     await expect(page.getByRole("heading", { name: /Method 3: Golden Section/i })).toBeVisible({
       timeout: 30_000,
     });
@@ -81,7 +85,7 @@ test.describe("Dengue EWS interactive numerical methods pages", () => {
         data: { beta0: fitApi.beta0, tol: 1e-6 },
       })
     ).json();
-    await page.getByRole("link", { name: "Newton-Raphson" }).click();
+    await nav.getByRole("link", { name: "Newton-Raphson" }).click();
     await expect(page.getByRole("heading", { name: /Method 4: Newton-Raphson/i })).toBeVisible();
     await expect(page.locator("[data-testid='trace-row']")).toHaveCount(
       nwApi.lower.newton_trace.length
@@ -100,7 +104,7 @@ test.describe("Dengue EWS interactive numerical methods pages", () => {
         data: { origin: DEFAULT_START, horizon_weeks: 20, tol: 1e-5 },
       })
     ).json();
-    await page.getByRole("link", { name: "Bisection Peak" }).click();
+    await nav.getByRole("link", { name: "Bisection Peak" }).click();
     await expect(page.getByRole("heading", { name: /Method 5: Bisection/i })).toBeVisible();
     await expect(page.locator("[data-testid='trace-row']")).toHaveCount(
       pkApi.trace.length > 0 ? pkApi.trace.length : pkApi.prevalence.trace.length
@@ -119,7 +123,7 @@ test.describe("Dengue EWS interactive numerical methods pages", () => {
         data: { origin: DEFAULT_START, horizon_weeks: 12, capacity_per_week: 500 },
       })
     ).json();
-    await page.getByRole("link", { name: "Integration" }).click();
+    await nav.getByRole("link", { name: "Integration" }).click();
     await expect(page.getByRole("heading", { name: /Method 6: Numerical Integration/i })).toBeVisible();
     await expect(page.locator("[data-testid='trace-row']")).toHaveCount(igApi.convergence.length);
     const igDiff = Number(await page.getByTestId("scipy-diff").textContent());
@@ -131,7 +135,7 @@ test.describe("Dengue EWS interactive numerical methods pages", () => {
     });
 
     // 7. Error Analysis
-    await page.getByRole("link", { name: "Error Analysis" }).click();
+    await nav.getByRole("link", { name: "Error Analysis" }).click();
     await expect(page.getByRole("heading", { name: /Method 7: Error Analysis/i })).toBeVisible();
     await expect(page.locator("[data-testid='trace-row']")).toHaveCount(12, { timeout: 20_000 });
     await page.waitForTimeout(500);
@@ -142,7 +146,7 @@ test.describe("Dengue EWS interactive numerical methods pages", () => {
 
     // 8. Method Map
     const mapApi = await (await request.get("http://127.0.0.1:8000/api/v1/methods/map")).json();
-    await page.getByRole("link", { name: "Method Map" }).click();
+    await page.goto("/methodology/methods/map");
     await expect(page.getByRole("heading", { name: /Method 8: Numerical Methods/i })).toBeVisible();
     await expect(page.locator("[data-testid='trace-row']")).toHaveCount(mapApi.length);
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "16_method_map.png"), fullPage: true });
