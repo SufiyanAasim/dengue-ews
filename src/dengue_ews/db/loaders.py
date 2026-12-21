@@ -49,6 +49,8 @@ def load_data_sources_and_region(
         path_str = str(entry.get("path", ""))
         if "opendengue" in path_str.lower() or "opendengue" in src_name.lower():
             logical_id = "opendengue_v1_4"
+        elif src_name == "nasa_power_regional":
+            logical_id = src_name
         elif "nasa_power" in path_str.lower() or "nasa" in src_name.lower():
             logical_id = "nasa_power_karachi"
         else:
