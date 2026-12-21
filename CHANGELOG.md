@@ -7,6 +7,34 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+The main pages move from the national series that ended in 2017 to provincial data up to
+November 2026.
+
+### Added
+
+- Weekly suspected cases for five areas from 209 NIH bulletins (2021–2026), with district counts
+  for Sindh and Khyber Pakhtunkhwa, weather for six cities, and population from the 2023 census.
+- Forecasts 1–12 weeks ahead for Sindh, Khyber Pakhtunkhwa and Balochistan, with ranges, levels
+  and outbreak warnings, chosen by a rolling back-test against four alternatives.
+- Seven `/api/v1/regional` endpoints; `region` parameter on `/data/cases` and `/data/weather`.
+- Weather and Forecast Validation pages; province and district maps.
+- Gaussian elimination with partial pivoting in `numerics/`.
+- `scripts/refresh_data.py`, the `evaluate-regional` command and a weekly *Refresh data* workflow.
+- Dataset inventory, data dictionary, processing log, data research report, forecast method and
+  generated data quality and evaluation reports.
+
+### Changed
+
+- Overview, Dengue Trends, Predictions, Risk Map and Early Warnings use the provincial data.
+  *Run forecast* fits the model on the server for the chosen week.
+- The national pages (2013–2017) moved to `/methodology/national`. `/predictions/scenario`
+  redirects.
+
+### Fixed
+
+- `npm run typecheck` checked no files; it now checks the whole dashboard.
+- Date pickers use their visible label as accessible name.
+
 ## [3.0.0] - 2026-12-22
 
 Codename **Antibiotic** (Product Redesign). The dashboard is rebuilt around the current
