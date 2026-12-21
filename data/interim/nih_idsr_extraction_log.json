@@ -1,0 +1,265 @@
+[
+  {
+    "file": "IDSR-Weekly-Report-11-2022.pdf",
+    "pages": 7,
+    "status": "ok",
+    "warnings": [],
+    "errors": [],
+    "epi_week": 11,
+    "year": 2022
+  },
+  {
+    "file": "IDSR-Weekly-Report-13-2022-1.pdf",
+    "pages": 7,
+    "status": "ok",
+    "warnings": [],
+    "errors": [],
+    "epi_week": 13,
+    "year": 2022
+  },
+  {
+    "file": "IDSR-Weekly-Report-14-2022.pdf",
+    "pages": 7,
+    "status": "ok",
+    "warnings": [],
+    "errors": [],
+    "epi_week": 14,
+    "year": 2022
+  },
+  {
+    "file": "IDSR-Weekly-Report-15-2022.pdf",
+    "pages": 7,
+    "status": "ok",
+    "warnings": [],
+    "errors": [],
+    "epi_week": 15,
+    "year": 2022
+  },
+  {
+    "file": "IDSR-Weekly-Report-16-2022.pdf",
+    "pages": 7,
+    "status": "ok",
+    "warnings": [],
+    "errors": [],
+    "epi_week": 16,
+    "year": 2022
+  },
+  {
+    "file": "IDSR-Weekly-Report-2-2022.pdf",
+    "pages": 7,
+    "status": "ok",
+    "warnings": [],
+    "errors": [],
+    "epi_week": 2,
+    "year": 2022
+  },
+  {
+    "file": "IDSR-Weekly-Report-21-June-2021.pdf",
+    "pages": 7,
+    "status": "warning",
+    "warnings": [
+      "Page 2: Sindh district table present but no Dengue row (below reporting threshold)",
+      "No Dengue row extracted from province or Sindh district tables"
+    ],
+    "errors": [],
+    "epi_week": 21,
+    "year": 2021
+  },
+  {
+    "file": "IDSR-Weekly-Report-23_3.pdf",
+    "pages": 8,
+    "status": "warning",
+    "warnings": [
+      "Page 2: Sindh district table present but no Dengue row (below reporting threshold)",
+      "No Dengue row extracted from province or Sindh district tables"
+    ],
+    "errors": [],
+    "epi_week": 23,
+    "year": 2021
+  },
+  {
+    "file": "IDSR-Weekly-Report-25-2021.pdf",
+    "pages": 7,
+    "status": "warning",
+    "warnings": [
+      "Page 2: Sindh district table present but no Dengue row (below reporting threshold)",
+      "No Dengue row extracted from province or Sindh district tables"
+    ],
+    "errors": [],
+    "epi_week": 25,
+    "year": 2021
+  },
+  {
+    "file": "IDSR-Weekly-Report-27-2021.pdf",
+    "pages": 8,
+    "status": "warning",
+    "warnings": [
+      "Page 2: Sindh district table present but no Dengue row (below reporting threshold)",
+      "No Dengue row extracted from province or Sindh district tables"
+    ],
+    "errors": [],
+    "epi_week": 27,
+    "year": 2021
+  },
+  {
+    "file": "IDSR-Weekly-Report-29-2021-Final.pdf",
+    "pages": 7,
+    "status": "warning",
+    "warnings": [
+      "Page 2: Sindh district table present but no Dengue row (below reporting threshold)",
+      "No Dengue row extracted from province or Sindh district tables"
+    ],
+    "errors": [],
+    "epi_week": 29,
+    "year": 2021
+  },
+  {
+    "file": "IDSR-Weekly-Report-30-2021.pdf",
+    "pages": 7,
+    "status": "warning",
+    "warnings": [
+      "Page 2: Sindh district table present but no Dengue row (below reporting threshold)",
+      "No Dengue row extracted from province or Sindh district tables"
+    ],
+    "errors": [],
+    "epi_week": 30,
+    "year": 2021
+  },
+  {
+    "file": "IDSR-Weekly-Report-32-2021.pdf",
+    "pages": 6,
+    "status": "ok",
+    "warnings": [
+      "Page 2: Sindh district table present but no Dengue row (below reporting threshold)"
+    ],
+    "errors": [],
+    "epi_week": 32,
+    "year": 2021
+  },
+  {
+    "file": "IDSR-Weekly-Report-34-2021-1.pdf",
+    "pages": 6,
+    "status": "warning",
+    "warnings": [
+      "Page 2: Sindh district table present but no Dengue row (below reporting threshold)",
+      "No Dengue row extracted from province or Sindh district tables"
+    ],
+    "errors": [],
+    "epi_week": 34,
+    "year": 2021
+  },
+  {
+    "file": "IDSR-Weekly-Report-36-2021.pdf",
+    "pages": 6,
+    "status": "warning",
+    "warnings": [
+      "Page 2: Sindh district table present but no Dengue row (below reporting threshold)",
+      "No Dengue row extracted from province or Sindh district tables"
+    ],
+    "errors": [],
+    "epi_week": 36,
+    "year": 2021
+  },
+  {
+    "file": "IDSR-Weekly-Report-38-2021.pdf",
+    "pages": 6,
+    "status": "ok",
+    "warnings": [],
+    "errors": [],
+    "epi_week": 38,
+    "year": 2021
+  },
+  {
+    "file": "IDSR-Weekly-Report-4-2022.pdf",
+    "pages": 8,
+    "status": "ok",
+    "warnings": [],
+    "errors": [],
+    "epi_week": 4,
+    "year": 2022
+  },
+  {
+    "file": "IDSR-Weekly-Report-40-Final.pdf",
+    "pages": 6,
+    "status": "ok",
+    "warnings": [],
+    "errors": [],
+    "epi_week": 40,
+    "year": 2021
+  },
+  {
+    "file": "IDSR-Weekly-Report-42-2021.pdf",
+    "pages": 6,
+    "status": "ok",
+    "warnings": [],
+    "errors": [],
+    "epi_week": 42,
+    "year": 2021
+  },
+  {
+    "file": "IDSR-Weekly-Report-44-2021.pdf",
+    "pages": 6,
+    "status": "ok",
+    "warnings": [],
+    "errors": [],
+    "epi_week": 44,
+    "year": 2021
+  },
+  {
+    "file": "IDSR-Weekly-Report-46-2021.pdf",
+    "pages": 6,
+    "status": "ok",
+    "warnings": [],
+    "errors": [],
+    "epi_week": 46,
+    "year": 2021
+  },
+  {
+    "file": "IDSR-Weekly-Report-48-Final.pdf",
+    "pages": 6,
+    "status": "ok",
+    "warnings": [],
+    "errors": [],
+    "epi_week": 48,
+    "year": 2021
+  },
+  {
+    "file": "IDSR-Weekly-Report-50.pdf",
+    "pages": 6,
+    "status": "ok",
+    "warnings": [],
+    "errors": [],
+    "epi_week": 50,
+    "year": 2021
+  },
+  {
+    "file": "IDSR-Weekly-Report-52-2021.pdf",
+    "pages": 6,
+    "status": "ok",
+    "warnings": [],
+    "errors": [],
+    "epi_week": 52,
+    "year": 2022
+  },
+  {
+    "file": "IDSR-Weekly-Report-7-1.pdf",
+    "pages": 7,
+    "status": "ok",
+    "warnings": [],
+    "errors": [],
+    "epi_week": 7,
+    "year": 2022
+  },
+  {
+    "file": "IDSR-Weekly-Report-9-2022.pdf",
+    "pages": 7,
+    "status": "ok",
+    "warnings": [
+      "Page 2: Expected non-negative integer, got 'N.R'",
+      "Page 2: Sindh district table present but no Dengue row (below reporting threshold)"
+    ],
+    "errors": [],
+    "epi_week": 9,
+    "year": 2022
+  }
+]

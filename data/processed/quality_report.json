@@ -1,0 +1,125 @@
+{
+  "region": "Pakistan (National)",
+  "temporal_resolution": "Week",
+  "case_definition": "Confirmed",
+  "gap_fill_method": "linear",
+  "date_range": [
+    "2012-12-31",
+    "2017-11-20"
+  ],
+  "total_calendar_weeks": 256,
+  "observed_case_weeks": 106,
+  "observed_weather_weeks": 256,
+  "content_sha256": "986039bd5e54f7fea81ab6a1f0cb4671a3e7c3d3fad7918a2e328fe273692da7",
+  "by_year": [
+    {
+      "year": 2012,
+      "calendar_weeks": 1,
+      "cases_missing_raw": 0,
+      "cases_filled": 0,
+      "cases_missing_after_fill": 0,
+      "cases_outliers_flagged": 0,
+      "weather_missing_raw": 0,
+      "weather_filled": 0,
+      "weather_outliers_flagged": 0
+    },
+    {
+      "year": 2013,
+      "calendar_weeks": 52,
+      "cases_missing_raw": 0,
+      "cases_filled": 0,
+      "cases_missing_after_fill": 0,
+      "cases_outliers_flagged": 17,
+      "weather_missing_raw": 0,
+      "weather_filled": 0,
+      "weather_outliers_flagged": 29
+    },
+    {
+      "year": 2014,
+      "calendar_weeks": 52,
+      "cases_missing_raw": 19,
+      "cases_filled": 5,
+      "cases_missing_after_fill": 14,
+      "cases_outliers_flagged": 0,
+      "weather_missing_raw": 0,
+      "weather_filled": 0,
+      "weather_outliers_flagged": 18
+    },
+    {
+      "year": 2015,
+      "calendar_weeks": 52,
+      "cases_missing_raw": 52,
+      "cases_filled": 0,
+      "cases_missing_after_fill": 52,
+      "cases_outliers_flagged": 0,
+      "weather_missing_raw": 0,
+      "weather_filled": 0,
+      "weather_outliers_flagged": 23
+    },
+    {
+      "year": 2016,
+      "calendar_weeks": 52,
+      "cases_missing_raw": 52,
+      "cases_filled": 0,
+      "cases_missing_after_fill": 52,
+      "cases_outliers_flagged": 0,
+      "weather_missing_raw": 0,
+      "weather_filled": 0,
+      "weather_outliers_flagged": 20
+    },
+    {
+      "year": 2017,
+      "calendar_weeks": 47,
+      "cases_missing_raw": 27,
+      "cases_filled": 0,
+      "cases_missing_after_fill": 27,
+      "cases_outliers_flagged": 13,
+      "weather_missing_raw": 0,
+      "weather_filled": 0,
+      "weather_outliers_flagged": 21
+    }
+  ],
+  "longest_gaps_gt_2_weeks": [
+    {
+      "variable": "cases",
+      "start_week": "2014-06-23",
+      "end_week": "2014-08-18",
+      "length_weeks": 9
+    },
+    {
+      "variable": "cases",
+      "start_week": "2014-12-01",
+      "end_week": "2017-07-03",
+      "length_weeks": 136
+    }
+  ],
+  "weather_cross_check_noaa_ghcnd": {
+    "station": "PKM00041780 (Jinnah International Airport, Karachi)",
+    "temp_pearson_r": 0.987,
+    "temp_overlap_weeks": 203,
+    "rainfall_pearson_r": 0.8085,
+    "rainfall_overlap_weeks": 201
+  },
+  "outbreak_season_rule": "Calendar year with >= 100 total confirmed cases AND peak weekly cases >= 50",
+  "outbreak_seasons_detected": [
+    {
+      "year": 2013,
+      "observed_weeks": 52,
+      "total_confirmed_cases": 17628,
+      "peak_weekly_cases": 2184
+    },
+    {
+      "year": 2014,
+      "observed_weeks": 33,
+      "total_confirmed_cases": 567,
+      "peak_weekly_cases": 163
+    },
+    {
+      "year": 2017,
+      "observed_weeks": 20,
+      "total_confirmed_cases": 24685,
+      "peak_weekly_cases": 2973
+    }
+  ],
+  "limitation_statement": "Data Limitation (D1): Publicly available weekly dengue surveillance for Karachi (Admin2, 2021-2022) and Sindh (Admin1, 2020-2022) spans fewer than 3 distinct outbreak seasons. Per Decision D1, this study uses National Weekly (Pakistan, 2013-2017, 106 confirmed weekly observations across 3 outbreak seasons from OpenDengue V1.4) paired with Karachi daily weather (NASA POWER, 24.86 N, 67.01 E) as a stated spatial proxy. National totals aggregate multi-province outbreaks (including Punjab/KP/Sindh), so Karachi weather is an approximate proxy and absolute case counts reflect national confirmed reporting rather than Karachi-only burden."
+}
