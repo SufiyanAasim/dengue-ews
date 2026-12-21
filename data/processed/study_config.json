@@ -1,0 +1,20 @@
+{
+  "d1_selected_option": 4,
+  "region": "Pakistan (National)",
+  "admin_level": "Admin0",
+  "temporal_resolution": "Week",
+  "date_range": [
+    "2012-12-30",
+    "2017-11-25"
+  ],
+  "outbreak_seasons": [
+    2013,
+    2014,
+    2017
+  ],
+  "case_definition": "Confirmed",
+  "primary_dengue_source": "OpenDengue V1.4 (Temporal_extract_V1_4.csv, Admin0 Week)",
+  "weather_source": "NASA POWER daily (24.86 N, 67.01 E, Karachi)",
+  "weather_proxy": "Karachi (24.86 N, 67.01 E) meteorological forcing used as a stated coastal/urban proxy for Pakistan national weekly dengue dynamics; sub-national weekly data (Karachi/Sindh) has < 3 distinct outbreak seasons in available public archives.",
+  "limitation_statement": "Data Limitation (D1): Publicly available weekly dengue surveillance for Karachi (Admin2, 2021-2022) and Sindh (Admin1, 2020-2022) spans fewer than 3 distinct outbreak seasons. Per Decision D1, this study uses National Weekly (Pakistan, 2013-2017, 106 confirmed weekly observations across 3 outbreak seasons from OpenDengue V1.4) paired with Karachi daily weather (NASA POWER, 24.86 N, 67.01 E) as a stated spatial proxy. National totals aggregate multi-province outbreaks (including Punjab/KP/Sindh), so Karachi weather is an approximate proxy and absolute case counts reflect national confirmed reporting rather than Karachi-only burden."
+}

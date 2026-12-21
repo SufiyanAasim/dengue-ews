@@ -1,0 +1,24 @@
+{
+  "baseline_off": {
+    "mean_climatology_mae": 574.861152948322,
+    "mean_climatology_rmse": 742.6561765734193,
+    "config_hash": "c961d28f8f24c4ce0448b6630dd6b06ebc40cca32df0c72f19701f7b6cbe2d0a",
+    "runtime_seconds": 3.805
+  },
+  "rainfall_on": {
+    "mean_climatology_mae": 589.0891703580614,
+    "mean_climatology_rmse": 754.1259475187112,
+    "config_hash": "5135aeb1552d4ba1f810bc95ed16fc3c35312219c0866da9a9ecdebf2564271b",
+    "runtime_seconds": 4.093
+  },
+  "humidity_on": {
+    "mean_climatology_mae": 646.1849064941697,
+    "mean_climatology_rmse": 825.2491731359211,
+    "config_hash": "1277a243c0e6d698c393036f778530fec6d0be2b0d48f0b7dc2ecaba2b58fef6",
+    "runtime_seconds": 4.992
+  },
+  "decisions": {
+    "keep_rainfall": false,
+    "keep_humidity": false
+  }
+}

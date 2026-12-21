@@ -1,0 +1,306 @@
+{
+  "reference_step_h": 0.00390625,
+  "t_end_weeks": 51.0,
+  "regimes": [
+    {
+      "regime_name": "sub_threshold_R0sq_lt_1",
+      "beta0": 0.05,
+      "r0_sq_range": [
+        0.0,
+        0.26846514791977116
+      ],
+      "max_euler_step_product": 1.6403654949885158,
+      "euler_h1_linearly_stable": true,
+      "euler_records": [
+        {
+          "method": "euler",
+          "h": 1.0,
+          "n_evals": 51,
+          "max_abs_error": 6.431340055326421e-07,
+          "final_time_error": 1.1768241844875796e-08,
+          "weekly_incidence_rel_error": 0.8730943888798836,
+          "max_conservation_drift": 5.551115123125783e-16,
+          "min_state_value": -3.897476595691217e-07,
+          "went_negative": true
+        },
+        {
+          "method": "euler",
+          "h": 0.5,
+          "n_evals": 102,
+          "max_abs_error": 1.567223246834495e-07,
+          "final_time_error": 6.2503031639238316e-09,
+          "weekly_incidence_rel_error": 0.3931061401489028,
+          "max_conservation_drift": 2.220446049250313e-16,
+          "min_state_value": 0.0,
+          "went_negative": false
+        },
+        {
+          "method": "euler",
+          "h": 0.25,
+          "n_evals": 204,
+          "max_abs_error": 6.826807291245942e-08,
+          "final_time_error": 3.314717500479958e-09,
+          "weekly_incidence_rel_error": 0.21442176320640965,
+          "max_conservation_drift": 8.881784197001252e-16,
+          "min_state_value": 0.0,
+          "went_negative": false
+        },
+        {
+          "method": "euler",
+          "h": 0.125,
+          "n_evals": 408,
+          "max_abs_error": 3.2104999279639674e-08,
+          "final_time_error": 1.7015776565543206e-09,
+          "weekly_incidence_rel_error": 0.11187966736219006,
+          "max_conservation_drift": 5.551115123125783e-16,
+          "min_state_value": 0.0,
+          "went_negative": false
+        },
+        {
+          "method": "euler",
+          "h": 0.0625,
+          "n_evals": 816,
+          "max_abs_error": 1.559511271423974e-08,
+          "final_time_error": 8.615831381675321e-10,
+          "weekly_incidence_rel_error": 0.05713287151518966,
+          "max_conservation_drift": 8.881784197001252e-16,
+          "min_state_value": 0.0,
+          "went_negative": false
+        },
+        {
+          "method": "euler",
+          "h": 0.03125,
+          "n_evals": 1632,
+          "max_abs_error": 7.688737612560949e-09,
+          "final_time_error": 4.3346526368281957e-10,
+          "weekly_incidence_rel_error": 0.028867984178527074,
+          "max_conservation_drift": 1.1102230246251565e-15,
+          "min_state_value": 0.0,
+          "went_negative": false
+        }
+      ],
+      "rk4_records": [
+        {
+          "method": "rk4",
+          "h": 1.0,
+          "n_evals": 204,
+          "max_abs_error": 3.579725346145617e-08,
+          "final_time_error": 1.701141848664073e-10,
+          "weekly_incidence_rel_error": 0.002894395297739289,
+          "max_conservation_drift": 5.551115123125783e-16,
+          "min_state_value": 0.0,
+          "went_negative": false
+        },
+        {
+          "method": "rk4",
+          "h": 0.5,
+          "n_evals": 408,
+          "max_abs_error": 1.2343894177326196e-09,
+          "final_time_error": 6.3758998081198115e-12,
+          "weekly_incidence_rel_error": 0.00010618361148866566,
+          "max_conservation_drift": 5.551115123125783e-16,
+          "min_state_value": 0.0,
+          "went_negative": false
+        },
+        {
+          "method": "rk4",
+          "h": 0.25,
+          "n_evals": 816,
+          "max_abs_error": 5.7384637693414775e-11,
+          "final_time_error": 3.1030733538273125e-13,
+          "weekly_incidence_rel_error": 5.0689150782191e-06,
+          "max_conservation_drift": 5.551115123125783e-16,
+          "min_state_value": 0.0,
+          "went_negative": false
+        },
+        {
+          "method": "rk4",
+          "h": 0.125,
+          "n_evals": 1632,
+          "max_abs_error": 3.0973901387279856e-12,
+          "final_time_error": 1.7208456881689926e-14,
+          "weekly_incidence_rel_error": 2.794008510567139e-07,
+          "max_conservation_drift": 1.2212453270876722e-15,
+          "min_state_value": 0.0,
+          "went_negative": false
+        },
+        {
+          "method": "rk4",
+          "h": 0.0625,
+          "n_evals": 3264,
+          "max_abs_error": 1.799457304579249e-13,
+          "final_time_error": 1.1102230246251565e-15,
+          "weekly_incidence_rel_error": 1.676884018884152e-08,
+          "max_conservation_drift": 9.992007221626409e-16,
+          "min_state_value": 0.0,
+          "went_negative": false
+        },
+        {
+          "method": "rk4",
+          "h": 0.03125,
+          "n_evals": 6528,
+          "max_abs_error": 1.084141588453952e-14,
+          "final_time_error": 9.992007221626409e-16,
+          "weekly_incidence_rel_error": 1.0495787125301652e-09,
+          "max_conservation_drift": 1.1102230246251565e-15,
+          "min_state_value": 0.0,
+          "went_negative": false
+        }
+      ],
+      "euler_order_slope": 1.228762617100984,
+      "euler_order_r2": 0.98109740409029,
+      "rk4_order_slope": 4.3062201514496135,
+      "rk4_order_r2": 0.9988789696252204
+    },
+    {
+      "regime_name": "super_threshold_R0sq_gt_1",
+      "beta0": 0.4,
+      "r0_sq_range": [
+        0.0,
+        2.1477211833581693
+      ],
+      "max_euler_step_product": 2.1633229802098004,
+      "euler_h1_linearly_stable": false,
+      "euler_records": [
+        {
+          "method": "euler",
+          "h": 1.0,
+          "n_evals": 51,
+          "max_abs_error": 0.00010947519602382631,
+          "final_time_error": 0.00010943124027882932,
+          "weekly_incidence_rel_error": 1.089921860352287,
+          "max_conservation_drift": 2.220446049250313e-16,
+          "min_state_value": -3.179812765529715e-07,
+          "went_negative": true
+        },
+        {
+          "method": "euler",
+          "h": 0.5,
+          "n_evals": 102,
+          "max_abs_error": 6.534576700995871e-05,
+          "final_time_error": 6.527318116534184e-05,
+          "weekly_incidence_rel_error": 0.5696652286895081,
+          "max_conservation_drift": 4.440892098500626e-16,
+          "min_state_value": 0.0,
+          "went_negative": false
+        },
+        {
+          "method": "euler",
+          "h": 0.25,
+          "n_evals": 204,
+          "max_abs_error": 3.64597084030026e-05,
+          "final_time_error": 3.640931577111886e-05,
+          "weekly_incidence_rel_error": 0.33166629083143334,
+          "max_conservation_drift": 3.3306690738754696e-16,
+          "min_state_value": 0.0,
+          "went_negative": false
+        },
+        {
+          "method": "euler",
+          "h": 0.125,
+          "n_evals": 408,
+          "max_abs_error": 1.931157359861391e-05,
+          "final_time_error": 1.9282457308776672e-05,
+          "weekly_incidence_rel_error": 0.17873943132542666,
+          "max_conservation_drift": 6.661338147750939e-16,
+          "min_state_value": 0.0,
+          "went_negative": false
+        },
+        {
+          "method": "euler",
+          "h": 0.0625,
+          "n_evals": 816,
+          "max_abs_error": 9.945759888828402e-06,
+          "final_time_error": 9.930172121238684e-06,
+          "weekly_incidence_rel_error": 0.09266266657120785,
+          "max_conservation_drift": 1.7763568394002505e-15,
+          "min_state_value": 0.0,
+          "went_negative": false
+        },
+        {
+          "method": "euler",
+          "h": 0.03125,
+          "n_evals": 1632,
+          "max_abs_error": 5.048011144929607e-06,
+          "final_time_error": 5.039957481023372e-06,
+          "weekly_incidence_rel_error": 0.04706169683449173,
+          "max_conservation_drift": 2.886579864025407e-15,
+          "min_state_value": 0.0,
+          "went_negative": false
+        }
+      ],
+      "rk4_records": [
+        {
+          "method": "rk4",
+          "h": 1.0,
+          "n_evals": 204,
+          "max_abs_error": 8.546402243849837e-08,
+          "final_time_error": 3.191455144602173e-08,
+          "weekly_incidence_rel_error": 0.2247705239686604,
+          "max_conservation_drift": 3.3306690738754696e-16,
+          "min_state_value": 0.0,
+          "went_negative": false
+        },
+        {
+          "method": "rk4",
+          "h": 0.5,
+          "n_evals": 408,
+          "max_abs_error": 4.086212583196639e-09,
+          "final_time_error": 3.727337549719323e-09,
+          "weekly_incidence_rel_error": 0.004933357172882692,
+          "max_conservation_drift": 4.440892098500626e-16,
+          "min_state_value": 0.0,
+          "went_negative": false
+        },
+        {
+          "method": "rk4",
+          "h": 0.25,
+          "n_evals": 816,
+          "max_abs_error": 3.0686653218481297e-10,
+          "final_time_error": 3.0686653218481297e-10,
+          "weekly_incidence_rel_error": 0.002281099240264531,
+          "max_conservation_drift": 3.3306690738754696e-16,
+          "min_state_value": 0.0,
+          "went_negative": false
+        },
+        {
+          "method": "rk4",
+          "h": 0.125,
+          "n_evals": 1632,
+          "max_abs_error": 5.252009938061519e-11,
+          "final_time_error": 5.252009938061519e-11,
+          "weekly_incidence_rel_error": 0.0009823240540012316,
+          "max_conservation_drift": 1.3322676295501878e-15,
+          "min_state_value": 0.0,
+          "went_negative": false
+        },
+        {
+          "method": "rk4",
+          "h": 0.0625,
+          "n_evals": 3264,
+          "max_abs_error": 1.428879237153069e-11,
+          "final_time_error": 1.428879237153069e-11,
+          "weekly_incidence_rel_error": 0.0003347686380984759,
+          "max_conservation_drift": 1.1102230246251565e-15,
+          "min_state_value": 0.0,
+          "went_negative": false
+        },
+        {
+          "method": "rk4",
+          "h": 0.03125,
+          "n_evals": 6528,
+          "max_abs_error": 4.998224056862455e-13,
+          "final_time_error": 4.998224056862455e-13,
+          "weekly_incidence_rel_error": 1.1107973968029273e-05,
+          "max_conservation_drift": 1.5543122344752192e-15,
+          "min_state_value": 0.0,
+          "went_negative": false
+        }
+      ],
+      "euler_order_slope": 0.8930966789403646,
+      "euler_order_r2": 0.9976408343102469,
+      "rk4_order_slope": 3.2555311353644187,
+      "rk4_order_r2": 0.9836025253824483
+    }
+  ]
+}
