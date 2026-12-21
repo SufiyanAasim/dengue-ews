@@ -155,14 +155,48 @@ the verdict, warning skill (hits, false alarms, misses, precision, recall) and r
 Model, persistence, seasonal-naive and actual values for one back-test origin.
 `GET /backtest/origins` lists valid origins.
 
+## Provincial forecast endpoints
+
+Regions are `sindh`, `kp`, `balochistan` (with forecast), `punjab` and `islamabad` (data only).
+Method and rules: [regional-forecast.md](../guides/regional-forecast.md).
+
+### `GET /regional/outlook`
+
+Newest forecast, level and warning of every province, and the reason where there is none.
+
+### `POST /regional/forecast`
+
+| Field | Type | Default | Meaning |
+| :--- | :--- | :--- | :--- |
+| `region` | string | required | `sindh`, `kp` or `balochistan` |
+| `origin` | date | newest week | Monday; only data up to this week is used |
+| `horizon_weeks` | 1–12 | 12 | Weeks ahead |
+
+```bash
+curl -X POST https://<api-host>/api/v1/regional/forecast \
+  -H "Content-Type: application/json" \
+  -d '{"region": "kp", "origin": "2025-09-01", "horizon_weeks": 8}'
+```
+
+Each entry of `forecast` has `week_start`, `weeks_ahead`, `cases`, `lower`, `upper` and `reported`
+(the later count, or `null`). An unknown region gives 404; a region without a forecast or an origin
+outside the allowed weeks gives 422.
+
 ## All endpoints
 
 | Method | Path | Purpose |
 | :--- | :--- | :--- |
 | GET | `/health` | Liveness and database status |
 | GET | `/regions` | Regions in the database |
-| GET | `/data/cases` | Weekly cases; optional `start_date`, `end_date` |
-| GET | `/data/weather` | Weekly temperature, rainfall, humidity; optional date range |
+| GET | `/regional/outlook` | Forecast, level and warning per province |
+| POST | `/regional/forecast` | Fit and run the forecast for one province |
+| GET | `/regional/series` | Weekly cases and weather of one region |
+| GET | `/regional/evaluation` | Back-test and warning record of one province |
+| GET | `/regional/districts` | Reported cases by district for one week |
+| GET | `/regional/environment` | Observed, usual and forecast weather |
+| GET | `/regional/quality` | Data quality of the bulletins |
+| GET | `/data/cases` | Weekly cases; optional `region`, `start_date`, `end_date` |
+| GET | `/data/weather` | Weekly temperature, rainfall, humidity; optional `region` and date range |
 | GET | `/data/quality` | Data quality report (gaps, interpolation, NOAA cross-check) |
 | POST | `/simulate` | Run the ODE model for given parameters |
 | GET | `/solver-study` | Stored Euler vs RK4 convergence study |

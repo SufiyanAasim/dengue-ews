@@ -1514,6 +1514,13 @@ def method_map() -> list[dict[str, str]]:
             "test_file": "tests/test_numerics_integration.py",
         },
         {
+            "method": "Gaussian Elimination with Partial Pivoting",
+            "module": "dengue_ews.numerics.linear",
+            "dashboard_use": "Fitting the provincial forecast (ridge normal equations)",
+            "code_file": "src/dengue_ews/numerics/linear.py",
+            "test_file": "tests/test_regional.py",
+        },
+        {
             "method": "Error Measures & Log-Log Order Fit",
             "module": "dengue_ews.numerics.errors",
             "dashboard_use": "Back-test MAE, RMSE, relative error (>=5), solver orders",
