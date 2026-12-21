@@ -21,7 +21,7 @@
     "plotly.js-basic-dist-min": "^2.35.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-plotly.js": "^2.6.0",
+    "react-plotly.js": "^4.1.0",
     "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
