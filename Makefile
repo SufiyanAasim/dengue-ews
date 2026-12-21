@@ -1,6 +1,6 @@
 # Cross-platform targets. On Windows run them from Git Bash, or call the
 # commands directly (see docs/development/development.md).
-.PHONY: install install-frontend bootstrap test lint audit run-api run-frontend docker-up docker-down
+.PHONY: install install-frontend bootstrap test lint audit run-api run-frontend
 
 ifeq ($(OS),Windows_NT)
 VENV_BIN ?= .venv/Scripts
@@ -36,9 +36,3 @@ run-api:
 
 run-frontend:
 	cd frontend && npm run dev -- --host 127.0.0.1 --port 5173
-
-docker-up:
-	docker compose up --build -d
-
-docker-down:
-	docker compose down

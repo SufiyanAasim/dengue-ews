@@ -30,8 +30,7 @@ All notable changes to this project are documented here. The format follows
   light and dark themes, collapsible icon sidebar, command bar, keyboard shortcuts, an
   interactive Overview (KPI micro-charts, legend toggles, zoom, provenance dock) and an
   animated host–vector background that respects reduced-motion settings.
-- Deployment: `Dockerfile`, `docker-compose.yml`, Render Blueprint (`render.yaml`) and
-  `frontend/vercel.json`.
+- Deployment: Render Blueprint (`render.yaml`) and `frontend/vercel.json`.
 - GitHub workflows (lint, test, build, security), issue and pull request templates, Dependabot.
 - Documentation: API reference, deployment, development, troubleshooting and user guides.
 

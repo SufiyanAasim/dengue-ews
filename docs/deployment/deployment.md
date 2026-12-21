@@ -60,20 +60,6 @@ Render's connection string starts with `postgres://`. The app converts it to the
 - Render's free PostgreSQL databases expire after a limited period. Re-create the database and
   redeploy; `bootstrap` reloads everything from the repository.
 
-### 1.4 Docker instead
-
-The [`Dockerfile`](../../Dockerfile) builds the same backend. Any container host works:
-
-```bash
-docker build -t dengue-ews-api .
-docker run -p 8000:8000 \
-  -e DATABASE_URL=postgresql+psycopg://user:pass@host:5432/dengue_ews \
-  -e FRONTEND_ORIGIN=https://dengue-ews.vercel.app \
-  dengue-ews-api
-```
-
-For a local stack with PostgreSQL use `docker compose up --build`.
-
 ## 2. Frontend on Vercel
 
 1. In Vercel choose **Add New → Project** and import the repository.
@@ -101,7 +87,7 @@ For a local stack with PostgreSQL use `docker compose up --build`.
 | `REQUEST_TIMEOUT_SECONDS` | Backend | No | `30` | Time limit for one API request |
 | `RATE_LIMIT_PER_MINUTE` | Backend | No | `600` | Requests per minute per client IP |
 | `BACKTEST_WORKERS` | Backend | No | CPU count − 1 | Processes used if the back-test must be recomputed |
-| `PORT` | Backend | Set by host | `8000` (Docker) | Port uvicorn listens on |
+| `PORT` | Backend | Set by host | `8000` | Port uvicorn listens on |
 | `TEST_DATABASE_URL` | Tests | For DB tests | – | Separate database used by `pytest` |
 | `VITE_API_BASE_URL` | Frontend | Yes in production | empty (Vite dev proxy) | Backend base URL |
 

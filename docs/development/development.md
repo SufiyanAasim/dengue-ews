@@ -6,7 +6,7 @@
 | :--- | :--- |
 | Python | 3.12 or 3.13 |
 | Node.js | 22 or newer (CI uses 22) |
-| PostgreSQL | 16 (local install or Docker) |
+| PostgreSQL | 16 (local install) |
 | Git | any recent version |
 
 ## Setup
@@ -20,7 +20,7 @@ python -m venv .venv
 pip install -e ".[dev,data]"
 
 cp .env.example .env          # then edit DATABASE_URL if needed
-docker compose up -d db       # or use your own PostgreSQL 16
+# ensure PostgreSQL 16 is running locally
 
 python -m dengue_ews.cli bootstrap
 uvicorn dengue_ews.api.app:app --reload --port 8000

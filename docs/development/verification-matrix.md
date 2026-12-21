@@ -29,4 +29,4 @@ Every requirement ID from `docs/architecture/requirements.md` (`A1`–`D12`, `M1
 
 ## Partial / Known Scope Notes
 - **D1 Spatial Proxy:** Pakistan national weekly cases are paired with Karachi daily weather because Karachi/Sindh weekly archives span `< 3` outbreak seasons (`docs/architecture/data-feasibility.md`).
-- **Local Non-Containerized Execution:** Because Docker Desktop Linux Engine is not running on this Windows host, local verification and fresh-clone bootstrap run against the local PostgreSQL 18 cluster (`localhost:5433`) rather than `docker compose up`.
+- **Local Execution:** Local verification and fresh-clone bootstrap run against the local PostgreSQL 18 cluster (`localhost:5433`).
