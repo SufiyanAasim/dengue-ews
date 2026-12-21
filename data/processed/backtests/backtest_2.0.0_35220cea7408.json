@@ -1,6 +1,6 @@
 {
-  "code_version": "1.0.0",
-  "config_hash": "c961d28f8f24c4ce0448b6630dd6b06ebc40cca32df0c72f19701f7b6cbe2d0a",
+  "code_version": "2.0.0",
+  "config_hash": "35220cea740808801e94640fb476c79ce89a40adb000202eaa012523f6814fda",
   "config": {
     "horizon_weeks": 12,
     "min_train_obs": 12,
@@ -30,7 +30,7 @@
     "half_range_log": 1.2,
     "climatology_years": 10
   },
-  "runtime_seconds": 3.805,
+  "runtime_seconds": 4.703,
   "n_workers": 23,
   "seasons": [
     2013,

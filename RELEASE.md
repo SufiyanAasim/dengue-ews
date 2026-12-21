@@ -2,7 +2,7 @@
 
 Releases follow [Semantic Versioning](https://semver.org): `MAJOR` for breaking API, schema or
 config changes, `MINOR` for new features, `PATCH` for bug fixes only. Each release has a
-one-word codename; v1.0.0 is **Syrup**.
+one-word codename: v1.0.0 was **Syrup** and v2.0.0 is **Tablet**.
 
 ## Steps
 

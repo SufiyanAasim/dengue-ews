@@ -4,8 +4,8 @@
 
 ### A from-scratch numerical forecasting, calibration, and early-warning dashboard for Pakistan
 
-[![Version](https://img.shields.io/badge/version-1.0.0-0f766e?style=flat)](docs/releases/v1.0.0.md)
-[![Release](https://img.shields.io/badge/release-Syrup%20%E2%80%94%20Foundation-8A2BE2?style=flat)](docs/releases/v1.0.0.md)
+[![Version](https://img.shields.io/badge/version-2.0.0-0f766e?style=flat)](docs/releases/v2.0.0.md)
+[![Release](https://img.shields.io/badge/release-Tablet%20%E2%80%94%20Live%20Deployment-8A2BE2?style=flat)](docs/releases/v2.0.0.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.12%20%7C%203.13-3776ab?style=flat&logo=python&logoColor=white)](docs/development/development.md)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.168-009688?style=flat&logo=fastapi&logoColor=white)](docs/api/api.md)
@@ -19,14 +19,14 @@ forecast 4–12 weeks ahead with measured back-test error, and inspect every
 numerical method (Euler, RK4, Bisection, Newton–Raphson, Golden Section,
 Trapezoid, Simpson, Newton interpolation) step by step.
 
-[**Release Notes (Syrup)**](docs/releases/v1.0.0.md) · [**Changelog**](CHANGELOG.md) · [**Roadmap**](ROADMAP.md) · [**Report a Bug**](.github/ISSUE_TEMPLATE/bug_report.yml)
+[**Release Notes (Tablet)**](docs/releases/v2.0.0.md) · [**Changelog**](CHANGELOG.md) · [**Roadmap**](ROADMAP.md) · [**Report a Bug**](.github/ISSUE_TEMPLATE/bug_report.yml)
 
 </div>
 
 ---
 
 **Authors:** [M Sufiyan Aasim](https://github.com/SufiyanAasim) (`sufiyanaasim@outlook.com`) · Muhammad Umer Qureshi (`umerqureshi.dev@gmail.com`) · Muhammad Umer (`muhammadumer99998@gmail.com`)<br>
-**Latest release:** v1.0.0 — **Syrup** _(Foundation)_
+**Latest release:** v2.0.0 — **Tablet** _(Live Deployment)_
 
 **Docs:** [Architecture](docs/architecture/system-and-data.md) · [Model & Methods](docs/architecture/model-and-methods.md) · [API](docs/api/api.md) · [Development](docs/development/development.md) · [User Guide](docs/guides/user-guide.md) · [Deployment](docs/deployment/deployment.md) · [Troubleshooting](docs/troubleshooting/troubleshooting.md) · [Release Notes](docs/releases/)<br>
 **Community:** [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Support](SUPPORT.md) · [Roadmap](ROADMAP.md) · [Release Process](RELEASE.md) · [Code of Conduct](CODE_OF_CONDUCT.md)
@@ -79,7 +79,7 @@ routine is written from scratch with **no SciPy** in production modules.
 
 | Endpoint | Purpose |
 | :--- | :--- |
-| `GET /api/v1/health` | Service, database, and `1.0.0` version health check |
+| `GET /api/v1/health` | Service, database, and `2.0.0` version health check |
 | `POST /api/v1/forecast` | 4–12 week forecast with `peak_status` and empirical bands |
 | `POST /api/v1/scenario` | Warmer/wetter what-if projection against baseline |
 | `POST /api/v1/thresholds` | Critical temperatures ($T_{\text{low}}, T_{\text{high}}$) using calibrated $\beta_0$ |
@@ -229,7 +229,7 @@ dengue-ews/
 │   ├── development/     # Development guide, rules, verification, performance
 │   ├── guides/          # User guide, methods, calibration, results
 │   ├── images/          # Screenshots and figures
-│   ├── releases/        # Per-version release notes (v1.0.0 — Syrup)
+│   ├── releases/        # Per-version release notes (v1.0.0 Syrup, v2.0.0 Tablet)
 │   └── troubleshooting/
 ├── frontend/            # React + TypeScript + Vite dashboard
 ├── notebooks/           # Exploratory notebook
@@ -262,6 +262,7 @@ Each release has a one-word codename. Full notes live in [docs/releases](docs/re
 
 | Version | Codename | Milestone | Highlights |
 | :--- | :--- | :--- | :--- |
+| [v2.0.0](docs/releases/v2.0.0.md) | **Tablet** | Live Deployment | Live on Render and Vercel, Docker setup removed, `/` redirects to API docs, GitHub `production`/`preview` deployments, FastAPI 0.168.4 |
 | [v1.0.0](docs/releases/v1.0.0.md) | **Syrup** | Foundation | Host–vector model, from-scratch numerics, 82-origin back-test, FastAPI (34 endpoints), React dashboard (16 pages), Render & Vercel deploy |
 
 ---
