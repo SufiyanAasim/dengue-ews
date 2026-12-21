@@ -6,7 +6,7 @@ import hashlib
 import json
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, cast
+from typing import Any
 
 import requests
 
@@ -44,18 +44,62 @@ def save_manifest(manifest: dict[str, Any], manifest_path: Path = MANIFEST_PATH)
         fh.write("\n")
 
 
-def upsert_manifest_entry(
-    entry: dict[str, Any],
+def upsert_manifest_entries(
+    entries: list[dict[str, Any]],
     manifest_path: Path = MANIFEST_PATH,
 ) -> None:
-    """Insert or update a manifest entry keyed by local_path."""
+    """Insert or update manifest entries keyed by local_path."""
     manifest = load_manifest(manifest_path)
-    files: list[dict[str, Any]] = [
-        e for e in manifest["files"] if e.get("local_path") != entry["local_path"]
-    ]
-    files.append(entry)
-    manifest["files"] = files
+    new_paths = {e["local_path"] for e in entries}
+    kept = [e for e in manifest["files"] if e.get("local_path") not in new_paths]
+    manifest["files"] = kept + entries
     save_manifest(manifest, manifest_path)
+
+
+def download_file(
+    url: str,
+    dest_path: Path,
+    *,
+    source: str,
+    licence: str,
+    timeout: int = 60,
+    recorded: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Fetch a raw file if needed and return its manifest entry.
+
+    ``recorded`` is the file's current manifest entry, if any: a file whose checksum still
+    matches is not downloaded again. The manifest itself is neither read nor written here, so
+    this can run in several threads.
+    """
+    dest_path.parent.mkdir(parents=True, exist_ok=True)
+    rel_path = dest_path.relative_to(REPO_ROOT).as_posix()
+    present = dest_path.exists() and dest_path.stat().st_size > 0
+    final_url, status = url, 200
+    if present:
+        sha = compute_sha256(dest_path)
+        if recorded is not None and sha == recorded.get("sha256"):
+            return recorded
+    if not present or recorded is not None:
+        headers = {"User-Agent": "python-requests (research data download)"}
+        resp = requests.get(url, headers=headers, timeout=timeout, stream=True)
+        resp.raise_for_status()
+        final_url, status = resp.url, resp.status_code
+        tmp_path = dest_path.with_suffix(dest_path.suffix + ".part")
+        with tmp_path.open("wb") as fh:
+            for chunk in resp.iter_content(chunk_size=1024 * 256):
+                if chunk:
+                    fh.write(chunk)
+        tmp_path.replace(dest_path)
+    return {
+        "source": source,
+        "local_path": rel_path,
+        "url": final_url,
+        "retrieved_at": datetime.now(UTC).isoformat(),
+        "http_status": status,
+        "licence": licence,
+        "sha256": compute_sha256(dest_path),
+        "size_bytes": dest_path.stat().st_size,
+    }
 
 
 def download_idempotent(
@@ -67,57 +111,12 @@ def download_idempotent(
     timeout: int = 60,
     manifest_path: Path = MANIFEST_PATH,
 ) -> dict[str, Any]:
-    """Download a file if not already present with a valid manifest hash.
-
-    Never overwrites or modifies an existing raw file once recorded.
-    """
-    dest_path.parent.mkdir(parents=True, exist_ok=True)
+    """Download a raw file if needed and record it in the manifest."""
     rel_path = dest_path.relative_to(REPO_ROOT).as_posix()
-
-    manifest = load_manifest(manifest_path)
-    existing = next((e for e in manifest["files"] if e.get("local_path") == rel_path), None)
-    if dest_path.exists() and dest_path.stat().st_size > 0 and existing is not None:
-        current_sha = compute_sha256(dest_path)
-        if current_sha == existing.get("sha256"):
-            return cast(dict[str, Any], existing)
-
-    if dest_path.exists() and dest_path.stat().st_size > 0 and existing is None:
-        # File exists on disk without manifest entry: record without re-downloading.
-        sha = compute_sha256(dest_path)
-        entry = {
-            "source": source,
-            "local_path": rel_path,
-            "url": url,
-            "retrieved_at": datetime.now(UTC).isoformat(),
-            "http_status": 200,
-            "licence": licence,
-            "sha256": sha,
-            "size_bytes": dest_path.stat().st_size,
-        }
-        upsert_manifest_entry(entry, manifest_path)
-        return entry
-
-    headers = {"User-Agent": "python-requests (research data download)"}
-    resp = requests.get(url, headers=headers, timeout=timeout, stream=True, allow_redirects=True)
-    resp.raise_for_status()
-
-    tmp_path = dest_path.with_suffix(dest_path.suffix + ".part")
-    with tmp_path.open("wb") as fh:
-        for chunk in resp.iter_content(chunk_size=1024 * 256):
-            if chunk:
-                fh.write(chunk)
-    tmp_path.replace(dest_path)
-
-    sha = compute_sha256(dest_path)
-    entry = {
-        "source": source,
-        "local_path": rel_path,
-        "url": resp.url,
-        "retrieved_at": datetime.now(UTC).isoformat(),
-        "http_status": resp.status_code,
-        "licence": licence,
-        "sha256": sha,
-        "size_bytes": dest_path.stat().st_size,
-    }
-    upsert_manifest_entry(entry, manifest_path)
+    files = load_manifest(manifest_path)["files"]
+    recorded = next((e for e in files if e.get("local_path") == rel_path), None)
+    entry = download_file(
+        url, dest_path, source=source, licence=licence, timeout=timeout, recorded=recorded
+    )
+    upsert_manifest_entries([entry], manifest_path)
     return entry

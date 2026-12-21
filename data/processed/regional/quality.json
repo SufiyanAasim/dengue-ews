@@ -1,0 +1,120 @@
+{
+  "bulletins_read": 209,
+  "bulletins_with_dengue_row": 199,
+  "first_week": "2021-06-21",
+  "unbroken_run_start": "2023-05-29",
+  "last_week": "2026-11-16",
+  "weeks_without_dengue_row": [
+    "2021-05-24",
+    "2021-06-07",
+    "2021-07-05",
+    "2021-07-19",
+    "2021-07-26",
+    "2021-08-09",
+    "2021-08-23",
+    "2021-09-06",
+    "2022-01-24",
+    "2022-02-28"
+  ],
+  "checksum_mismatches": [
+    {
+      "week_start": "2021-11-15",
+      "file": "IDSR-Weekly-Report-46-2021.pdf",
+      "detail": [
+        "province sum 386 differs from printed total 563"
+      ]
+    },
+    {
+      "week_start": "2023-07-03",
+      "file": "Weekly_Report_27_2023.pdf",
+      "detail": [
+        "province sum 682 differs from printed total 161"
+      ]
+    },
+    {
+      "week_start": "2023-07-10",
+      "file": "Weekly_Report_28_2023.pdf",
+      "detail": [
+        "province sum 571 differs from printed total 115"
+      ]
+    }
+  ],
+  "punjab_zero_weeks_treated_as_missing": [
+    "2021-06-21",
+    "2022-02-14",
+    "2022-03-14",
+    "2022-03-28",
+    "2022-04-04",
+    "2022-04-11",
+    "2022-04-18",
+    "2024-04-22",
+    "2025-11-24"
+  ],
+  "opendengue_check": {
+    "months": 41,
+    "nih_total": 107763,
+    "opendengue_total": 110110,
+    "monthly_correlation": 0.962
+  },
+  "district_weeks": {
+    "Khyber Pakhtunkhwa": 16,
+    "Sindh": 11
+  },
+  "karachi_weeks": [
+    "2025-10-06",
+    "2025-10-13",
+    "2025-10-20",
+    "2025-10-27",
+    "2025-11-03",
+    "2025-11-10",
+    "2025-11-17",
+    "2025-11-24",
+    "2025-12-08",
+    "2026-01-05",
+    "2026-05-11"
+  ],
+  "lab_weeks": 139,
+  "regions": {
+    "sindh": {
+      "weeks_in_run": 182,
+      "weeks_reported": 182,
+      "weeks_missing": 0,
+      "total_cases": 26150,
+      "max_cases": 952,
+      "max_week": "2025-11-17"
+    },
+    "kp": {
+      "weeks_in_run": 182,
+      "weeks_reported": 182,
+      "weeks_missing": 0,
+      "total_cases": 26966,
+      "max_cases": 1523,
+      "max_week": "2026-10-12"
+    },
+    "balochistan": {
+      "weeks_in_run": 182,
+      "weeks_reported": 182,
+      "weeks_missing": 0,
+      "total_cases": 6358,
+      "max_cases": 1728,
+      "max_week": "2024-05-13"
+    },
+    "punjab": {
+      "weeks_in_run": 182,
+      "weeks_reported": 50,
+      "weeks_missing": 132,
+      "total_cases": 51525,
+      "max_cases": 2490,
+      "max_week": "2024-10-28"
+    },
+    "islamabad": {
+      "weeks_in_run": 182,
+      "weeks_reported": 182,
+      "weeks_missing": 0,
+      "total_cases": 291,
+      "max_cases": 91,
+      "max_week": "2024-09-23"
+    }
+  },
+  "case_definition": "Suspected cases reported to NIH IDSR; not laboratory confirmed"
+}
