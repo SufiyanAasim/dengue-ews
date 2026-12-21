@@ -52,7 +52,7 @@ curl https://<api-host>/api/v1/health
 ```
 
 ```json
-{"status": "ok", "database": "connected", "code_version": "2.0.0"}
+{"status": "ok", "database": "connected", "code_version": "3.0.0"}
 ```
 
 ### `GET /risk/current`

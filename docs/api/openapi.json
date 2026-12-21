@@ -3,7 +3,7 @@
   "info": {
     "title": "Dengue Outbreak Prediction & Early Warning API",
     "description": "Leakage-proof numerical SIR/SI dengue forecasting and analysis API.",
-    "version": "2.0.0"
+    "version": "3.0.0"
   },
   "paths": {
     "/api/v1/health": {
