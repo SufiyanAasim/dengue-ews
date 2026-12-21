@@ -1,0 +1,916 @@
+province,district,week_start,cases,source_file
+Khyber Pakhtunkhwa,Abbottabad,2025-09-15,68,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,Bajaur,2025-09-15,9,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,Bannu,2025-09-15,8,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,Battagram,2025-09-15,13,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,Buner,2025-09-15,0,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,Charsadda,2025-09-15,71,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,Chitral Lower,2025-09-15,2,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,Chitral Upper,2025-09-15,0,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,D.I. Khan,2025-09-15,0,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,Dir Lower,2025-09-15,12,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,Dir Upper,2025-09-15,0,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,Hangu,2025-09-15,21,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,Haripur,2025-09-15,46,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,Karak,2025-09-15,0,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,Khyber,2025-09-15,0,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,Kohat,2025-09-15,3,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,Kohistan Lower,2025-09-15,1,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,Kohistan Upper,2025-09-15,0,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,Kolai Palas,2025-09-15,16,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,L & C Kurram,2025-09-15,0,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,Lakki Marwat,2025-09-15,1,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,Malakand,2025-09-15,0,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,Mansehra,2025-09-15,124,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,Mardan,2025-09-15,29,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,Mohmand,2025-09-15,1,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,North Waziristan,2025-09-15,31,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,Nowshera,2025-09-15,14,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,Orakzai,2025-09-15,0,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,Peshawar,2025-09-15,43,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,Shangla,2025-09-15,2,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,South Waziristan (Lower),2025-09-15,2,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,South Waziristan (Upper),2025-09-15,0,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,Swabi,2025-09-15,52,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,Swat,2025-09-15,72,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,Tank,2025-09-15,0,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,Tor Ghar,2025-09-15,0,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,Upper Kurram,2025-09-15,0,Weekly_Report-38-2025.pdf
+Khyber Pakhtunkhwa,Abbottabad,2025-09-29,42,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,Bajaur,2025-09-29,12,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,Bannu,2025-09-29,5,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,Battagram,2025-09-29,21,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,Buner,2025-09-29,0,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,Charsadda,2025-09-29,99,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,Chitral Lower,2025-09-29,2,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,Chitral Upper,2025-09-29,0,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,D.I. Khan,2025-09-29,0,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,Dir Lower,2025-09-29,22,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,Dir Upper,2025-09-29,0,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,Hangu,2025-09-29,17,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,Haripur,2025-09-29,40,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,Karak,2025-09-29,2,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,Khyber,2025-09-29,0,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,Kohat,2025-09-29,38,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,Kohistan Lower,2025-09-29,25,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,Kohistan Upper,2025-09-29,0,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,Kolai Palas,2025-09-29,0,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,L & C Kurram,2025-09-29,0,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,Lakki Marwat,2025-09-29,14,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,Malakand,2025-09-29,0,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,Mansehra,2025-09-29,45,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,Mardan,2025-09-29,32,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,Mohmand,2025-09-29,1,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,North Waziristan,2025-09-29,14,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,Nowshera,2025-09-29,11,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,Orakzai,2025-09-29,0,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,Peshawar,2025-09-29,108,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,Shangla,2025-09-29,5,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,South Waziristan (Lower),2025-09-29,2,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,South Waziristan (Upper),2025-09-29,0,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,Swabi,2025-09-29,56,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,Swat,2025-09-29,94,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,Tank,2025-09-29,0,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,Tor Ghar,2025-09-29,0,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,Upper Kurram,2025-09-29,1,Weekly_Report-40-2025.pdf
+Khyber Pakhtunkhwa,Abbottabad,2025-10-06,51,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,Bajaur,2025-10-06,11,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,Bannu,2025-10-06,25,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,Battagram,2025-10-06,27,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,Buner,2025-10-06,0,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,Charsadda,2025-10-06,196,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,Chitral Lower,2025-10-06,2,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,Chitral Upper,2025-10-06,1,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,D.I. Khan,2025-10-06,2,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,Dir Lower,2025-10-06,21,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,Dir Upper,2025-10-06,2,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,Hangu,2025-10-06,13,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,Haripur,2025-10-06,65,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,Karak,2025-10-06,1,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,Khyber,2025-10-06,0,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,Kohat,2025-10-06,2,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,Kohistan Lower,2025-10-06,0,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,Kohistan Upper,2025-10-06,7,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,Kolai Palas,2025-10-06,1,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,L & C Kurram,2025-10-06,0,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,Lakki Marwat,2025-10-06,18,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,Malakand,2025-10-06,0,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,Mansehra,2025-10-06,32,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,Mardan,2025-10-06,22,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,Mohmand,2025-10-06,7,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,North Waziristan,2025-10-06,27,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,Nowshera,2025-10-06,19,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,Orakzai,2025-10-06,0,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,Peshawar,2025-10-06,125,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,Shangla,2025-10-06,5,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,South Waziristan (Lower),2025-10-06,2,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,South Waziristan (Upper),2025-10-06,0,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,Swabi,2025-10-06,35,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,Swat,2025-10-06,78,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,Tank,2025-10-06,0,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,Tor Ghar,2025-10-06,1,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,Upper Kurram,2025-10-06,3,Weekly_Report-41-2025.pdf
+Khyber Pakhtunkhwa,Abbottabad,2025-10-27,19,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,Bajaur,2025-10-27,9,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,Bannu,2025-10-27,12,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,Battagram,2025-10-27,0,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,Buner,2025-10-27,0,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,Charsadda,2025-10-27,118,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,Chitral Lower,2025-10-27,4,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,Chitral Upper,2025-10-27,0,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,D.I. Khan,2025-10-27,0,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,Dir Lower,2025-10-27,41,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,Dir Upper,2025-10-27,4,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,Hangu,2025-10-27,7,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,Haripur,2025-10-27,69,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,Karak,2025-10-27,22,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,Khyber,2025-10-27,0,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,Kohat,2025-10-27,3,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,Kohistan Lower,2025-10-27,1,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,Kohistan Upper,2025-10-27,78,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,Kolai Palas,2025-10-27,0,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,L & C Kurram,2025-10-27,0,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,Lakki Marwat,2025-10-27,16,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,Malakand,2025-10-27,0,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,Mansehra,2025-10-27,49,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,Mardan,2025-10-27,34,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,Mohmand,2025-10-27,22,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,North Waziristan,2025-10-27,10,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,Nowshera,2025-10-27,24,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,Orakzai,2025-10-27,0,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,Peshawar,2025-10-27,215,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,Shangla,2025-10-27,2,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,South Waziristan (Lower),2025-10-27,2,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,South Waziristan (Upper),2025-10-27,0,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,Swabi,2025-10-27,28,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,Swat,2025-10-27,43,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,Tank,2025-10-27,1,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,Upper Kurram,2025-10-27,2,Weekly_Report-44-2025.pdf
+Khyber Pakhtunkhwa,Abbottabad,2025-11-03,17,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,Bajaur,2025-11-03,5,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,Bannu,2025-11-03,0,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,Battagram,2025-11-03,0,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,Buner,2025-11-03,0,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,Charsadda,2025-11-03,29,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,Chitral Lower,2025-11-03,7,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,Chitral Upper,2025-11-03,0,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,D.I. Khan,2025-11-03,0,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,Dir Lower,2025-11-03,34,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,Dir Upper,2025-11-03,1,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,Hangu,2025-11-03,0,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,Haripur,2025-11-03,50,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,Karak,2025-11-03,8,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,Khyber,2025-11-03,0,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,Kohat,2025-11-03,87,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,Kohistan Lower,2025-11-03,0,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,Kohistan Upper,2025-11-03,3,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,Kolai Palas,2025-11-03,0,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,L & C Kurram,2025-11-03,0,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,Lakki Marwat,2025-11-03,11,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,Malakand,2025-11-03,0,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,Mansehra,2025-11-03,0,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,Mardan,2025-11-03,39,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,Mohmand,2025-11-03,20,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,North Waziristan,2025-11-03,39,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,Nowshera,2025-11-03,17,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,Orakzai,2025-11-03,0,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,Peshawar,2025-11-03,125,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,Shangla,2025-11-03,6,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,South Waziristan (Lower),2025-11-03,3,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,South Waziristan (Upper),2025-11-03,0,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,Swabi,2025-11-03,68,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,Swat,2025-11-03,22,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,Tank,2025-11-03,0,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,Tor Ghar,2025-11-03,0,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,Upper Kurram,2025-11-03,0,Weekly_Report-45-2025.pdf
+Khyber Pakhtunkhwa,Abbottabad,2025-11-10,2,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,Bajaur,2025-11-10,2,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,Bannu,2025-11-10,3,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,Battagram,2025-11-10,6,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,Buner,2025-11-10,0,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,Charsadda,2025-11-10,26,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,Chitral Lower,2025-11-10,1,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,Chitral Upper,2025-11-10,0,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,D.I. Khan,2025-11-10,0,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,Dir Lower,2025-11-10,2,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,Dir Upper,2025-11-10,0,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,Hangu,2025-11-10,5,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,Haripur,2025-11-10,40,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,Karak,2025-11-10,2,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,Khyber,2025-11-10,22,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,Kohat,2025-11-10,19,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,Kohistan Lower,2025-11-10,0,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,Kohistan Upper,2025-11-10,10,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,Kolai Palas,2025-11-10,0,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,L & C Kurram,2025-11-10,0,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,Lakki Marwat,2025-11-10,15,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,Malakand,2025-11-10,0,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,Mardan,2025-11-10,30,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,Mohmand,2025-11-10,19,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,North Waziristan,2025-11-10,0,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,Nowshera,2025-11-10,15,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,Orakzai,2025-11-10,0,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,Peshawar,2025-11-10,70,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,Shangla,2025-11-10,2,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,South Waziristan (Lower),2025-11-10,4,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,South Waziristan (Upper),2025-11-10,0,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,Swabi,2025-11-10,13,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,Swat,2025-11-10,7,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,Tank,2025-11-10,0,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,Tor Ghar,2025-11-10,0,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,Upper Kurram,2025-11-10,0,Weekly_Report-46-2025.pdf
+Khyber Pakhtunkhwa,Abbottabad,2026-09-07,15,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,Bajaur,2026-09-07,3,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,Bannu,2026-09-07,121,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,Battagram,2026-09-07,0,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,Buner,2026-09-07,0,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,Charsadda,2026-09-07,6,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,Chitral Lower,2026-09-07,0,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,Chitral Upper,2026-09-07,0,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,D.I. Khan,2026-09-07,0,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,Dir Lower,2026-09-07,0,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,Dir Upper,2026-09-07,1,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,Hangu,2026-09-07,0,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,Haripur,2026-09-07,14,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,Karak,2026-09-07,1,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,Khyber,2026-09-07,4,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,Kohat,2026-09-07,55,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,Kohistan Lower,2026-09-07,0,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,Kohistan Upper,2026-09-07,0,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,Kolai Palas,2026-09-07,0,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,L & C Kurram,2026-09-07,0,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,Lakki Marwat,2026-09-07,43,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,Malakand,2026-09-07,1,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,Mansehra,2026-09-07,2,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,Mardan,2026-09-07,3,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,Mohmand,2026-09-07,1,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,North Waziristan,2026-09-07,0,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,Nowshera,2026-09-07,17,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,Orakzai,2026-09-07,0,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,Peshawar,2026-09-07,30,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,Shangla,2026-09-07,0,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,South Waziristan (Lower),2026-09-07,2,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,South Waziristan (Upper),2026-09-07,0,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,Swabi,2026-09-07,1,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,Swat,2026-09-07,2,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,Tank,2026-09-07,0,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,Tor Ghar,2026-09-07,0,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,Upper Kurram,2026-09-07,0,Weekly_Report-37-2026.pdf
+Khyber Pakhtunkhwa,Abbottabad,2026-09-14,8,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,Bajaur,2026-09-14,2,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,Bannu,2026-09-14,144,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,Battagram,2026-09-14,0,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,Buner,2026-09-14,0,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,Charsadda,2026-09-14,6,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,Chitral Lower,2026-09-14,1,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,Chitral Upper,2026-09-14,0,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,D.I. Khan,2026-09-14,4,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,Dir Lower,2026-09-14,0,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,Dir Upper,2026-09-14,0,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,Hangu,2026-09-14,1,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,Haripur,2026-09-14,11,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,Karak,2026-09-14,2,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,Khyber,2026-09-14,5,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,Kohat,2026-09-14,81,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,Kohistan Lower,2026-09-14,0,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,Kohistan Upper,2026-09-14,0,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,Kolai Palas,2026-09-14,0,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,L & C Kurram,2026-09-14,0,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,Lakki Marwat,2026-09-14,34,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,Malakand,2026-09-14,0,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,Mansehra,2026-09-14,0,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,Mardan,2026-09-14,4,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,Mohmand,2026-09-14,2,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,North Waziristan,2026-09-14,2,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,Nowshera,2026-09-14,2,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,Orakzai,2026-09-14,0,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,Peshawar,2026-09-14,24,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,Shangla,2026-09-14,0,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,South Waziristan (Lower),2026-09-14,2,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,South Waziristan (Upper),2026-09-14,0,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,Swabi,2026-09-14,0,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,Swat,2026-09-14,5,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,Tank,2026-09-14,0,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,Tor Ghar,2026-09-14,0,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,Upper Kurram,2026-09-14,0,IDSR_weekly_report_38-NG_(1).pdf
+Khyber Pakhtunkhwa,Abbottabad,2026-09-28,0,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,Bajaur,2026-09-28,7,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,Bannu,2026-09-28,184,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,Battagram,2026-09-28,0,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,Buner,2026-09-28,0,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,Charsadda,2026-09-28,506,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,Chitral Lower,2026-09-28,0,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,Chitral Upper,2026-09-28,0,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,D.I. Khan,2026-09-28,4,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,Dir Lower,2026-09-28,0,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,Dir Upper,2026-09-28,0,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,Hangu,2026-09-28,0,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,Haripur,2026-09-28,11,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,Karak,2026-09-28,3,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,Khyber,2026-09-28,51,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,Kohat,2026-09-28,427,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,Kohistan Lower,2026-09-28,2,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,Kohistan Upper,2026-09-28,0,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,Kolai Palas,2026-09-28,0,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,L & C Kurram,2026-09-28,0,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,Lakki Marwat,2026-09-28,52,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,Malakand,2026-09-28,0,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,Mansehra,2026-09-28,1,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,Mardan,2026-09-28,2,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,Mohmand,2026-09-28,4,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,North Waziristan,2026-09-28,1,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,Nowshera,2026-09-28,16,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,Orakzai,2026-09-28,0,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,Peshawar,2026-09-28,60,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,Shangla,2026-09-28,0,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,South Waziristan (Lower),2026-09-28,0,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,South Waziristan (Upper),2026-09-28,0,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,Swabi,2026-09-28,2,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,Swat,2026-09-28,1,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,Tank,2026-09-28,0,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,Tor Ghar,2026-09-28,0,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,Upper Kurram,2026-09-28,0,IDSRS_Weekly_Report-40-2026-NG_(2).pdf
+Khyber Pakhtunkhwa,Abbottabad,2026-10-05,7,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,Bajaur,2026-10-05,6,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,Bannu,2026-10-05,192,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,Battagram,2026-10-05,0,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,Buner,2026-10-05,0,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,Charsadda,2026-10-05,582,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,Chitral Lower,2026-10-05,0,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,Chitral Upper,2026-10-05,0,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,D.I. Khan,2026-10-05,4,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,Dir Lower,2026-10-05,0,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,Dir Upper,2026-10-05,0,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,Hangu,2026-10-05,7,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,Haripur,2026-10-05,18,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,Karak,2026-10-05,9,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,Khyber,2026-10-05,23,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,Kohat,2026-10-05,400,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,Kohistan Lower,2026-10-05,7,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,Kohistan Upper,2026-10-05,0,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,Kolai Palas,2026-10-05,0,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,L & C Kurram,2026-10-05,0,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,Lakki Marwat,2026-10-05,71,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,Malakand,2026-10-05,0,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,Mansehra,2026-10-05,3,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,Mardan,2026-10-05,5,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,Mohmand,2026-10-05,4,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,North Waziristan,2026-10-05,3,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,Nowshera,2026-10-05,9,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,Orakzai,2026-10-05,0,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,Peshawar,2026-10-05,45,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,Shangla,2026-10-05,0,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,South Waziristan (Lower),2026-10-05,0,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,South Waziristan (Upper),2026-10-05,0,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,Swabi,2026-10-05,8,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,Swat,2026-10-05,5,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,Tank,2026-10-05,0,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,Tor Ghar,2026-10-05,0,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,Upper Kurram,2026-10-05,0,IDSRS_Weekly_Report-41-2026-NA.pdf
+Khyber Pakhtunkhwa,Abbottabad,2026-10-12,10,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,Bajaur,2026-10-12,2,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,Bannu,2026-10-12,261,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,Battagram,2026-10-12,0,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,Buner,2026-10-12,0,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,Charsadda,2026-10-12,529,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,Chitral Lower,2026-10-12,9,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,Chitral Upper,2026-10-12,0,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,D.I. Khan,2026-10-12,5,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,Dir Lower,2026-10-12,0,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,Dir Upper,2026-10-12,0,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,Hangu,2026-10-12,0,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,Haripur,2026-10-12,12,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,Karak,2026-10-12,0,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,Khyber,2026-10-12,31,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,Kohat,2026-10-12,481,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,Kohistan Lower,2026-10-12,0,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,Kohistan Upper,2026-10-12,0,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,Kolai Palas,2026-10-12,0,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,L & C Kurram,2026-10-12,0,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,Lakki Marwat,2026-10-12,65,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,Malakand,2026-10-12,0,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,Mansehra,2026-10-12,6,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,Mardan,2026-10-12,5,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,Mohmand,2026-10-12,5,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,North Waziristan,2026-10-12,2,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,Nowshera,2026-10-12,25,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,Orakzai,2026-10-12,0,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,Peshawar,2026-10-12,68,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,Shangla,2026-10-12,0,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,South Waziristan (Lower),2026-10-12,1,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,South Waziristan (Upper),2026-10-12,0,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,Swabi,2026-10-12,2,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,Swat,2026-10-12,3,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,Tank,2026-10-12,0,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,Tor Ghar,2026-10-12,0,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,Upper Kurram,2026-10-12,1,Weekly_Report-42-2026.pdf
+Khyber Pakhtunkhwa,Abbottabad,2026-10-19,7,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,Bajaur,2026-10-19,2,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,Bannu,2026-10-19,231,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,Battagram,2026-10-19,0,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,Buner,2026-10-19,0,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,Charsadda,2026-10-19,16,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,Chitral Lower,2026-10-19,0,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,Chitral Upper,2026-10-19,0,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,D.I. Khan,2026-10-19,6,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,Dir Lower,2026-10-19,0,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,Dir Upper,2026-10-19,0,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,Hangu,2026-10-19,1,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,Haripur,2026-10-19,14,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,Karak,2026-10-19,15,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,Khyber,2026-10-19,91,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,Kohat,2026-10-19,363,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,Kohistan Lower,2026-10-19,0,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,Kohistan Upper,2026-10-19,0,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,Kolai Palas,2026-10-19,0,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,L & C Kurram,2026-10-19,0,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,Lakki Marwat,2026-10-19,88,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,Malakand,2026-10-19,0,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,Mansehra,2026-10-19,1,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,Mardan,2026-10-19,11,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,Mohmand,2026-10-19,5,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,North Waziristan,2026-10-19,0,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,Nowshera,2026-10-19,6,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,Orakzai,2026-10-19,0,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,Peshawar,2026-10-19,92,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,Shangla,2026-10-19,0,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,South Waziristan (Lower),2026-10-19,0,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,South Waziristan (Upper),2026-10-19,0,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,Swabi,2026-10-19,3,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,Swat,2026-10-19,4,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,Tank,2026-10-19,0,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,Tor Ghar,2026-10-19,0,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,Upper Kurram,2026-10-19,0,IDSRS_Weekly_Report-43-2026_.pdf
+Khyber Pakhtunkhwa,Abbottabad,2026-10-26,7,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,Bajaur,2026-10-26,3,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,Bannu,2026-10-26,360,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,Battagram,2026-10-26,0,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,Buner,2026-10-26,0,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,Charsadda,2026-10-26,9,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,Chitral Lower,2026-10-26,3,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,Chitral Upper,2026-10-26,0,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,D.I. Khan,2026-10-26,9,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,Dir Lower,2026-10-26,0,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,Dir Upper,2026-10-26,0,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,Hangu,2026-10-26,35,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,Haripur,2026-10-26,10,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,Karak,2026-10-26,3,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,Khyber,2026-10-26,85,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,Kohat,2026-10-26,289,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,Kohistan Lower,2026-10-26,0,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,Kohistan Upper,2026-10-26,0,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,Kolai Palas,2026-10-26,0,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,L & C Kurram,2026-10-26,0,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,Lakki Marwat,2026-10-26,103,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,Mansehra,2026-10-26,6,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,Mardan,2026-10-26,5,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,Mohmand,2026-10-26,2,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,North Waziristan,2026-10-26,2,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,Nowshera,2026-10-26,15,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,Orakzai,2026-10-26,1,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,Peshawar,2026-10-26,175,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,Shangla,2026-10-26,0,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,South Waziristan (Lower),2026-10-26,1,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,South Waziristan (Upper),2026-10-26,0,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,Swabi,2026-10-26,2,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,Swat,2026-10-26,2,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,Tank,2026-10-26,0,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,Tor Ghar,2026-10-26,1,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,Upper Kurram,2026-10-26,0,Weekly_Report-44-2026_(1).pdf
+Khyber Pakhtunkhwa,Abbottabad,2026-11-02,3,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,Bajaur,2026-11-02,3,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,Bannu,2026-11-02,304,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,Battagram,2026-11-02,0,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,Charsadda,2026-11-02,5,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,Chitral Lower,2026-11-02,0,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,Chitral Upper,2026-11-02,0,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,D.I. Khan,2026-11-02,6,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,Dir Lower,2026-11-02,0,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,Dir Upper,2026-11-02,0,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,Hangu,2026-11-02,12,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,Haripur,2026-11-02,5,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,Karak,2026-11-02,15,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,Khyber,2026-11-02,62,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,Kohat,2026-11-02,207,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,Kohistan Lower,2026-11-02,0,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,Kohistan Upper,2026-11-02,2,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,Kolai Palas,2026-11-02,0,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,L & C Kurram,2026-11-02,0,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,Lakki Marwat,2026-11-02,143,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,Mansehra,2026-11-02,1,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,Mardan,2026-11-02,0,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,Mohmand,2026-11-02,4,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,North Waziristan,2026-11-02,0,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,Nowshera,2026-11-02,0,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,Orakzai,2026-11-02,1,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,Peshawar,2026-11-02,163,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,Shangla,2026-11-02,0,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,South Waziristan (Lower),2026-11-02,1,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,South Waziristan (Upper),2026-11-02,0,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,Swabi,2026-11-02,1,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,Swat,2026-11-02,3,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,Tank,2026-11-02,0,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,Tor Ghar,2026-11-02,0,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,Upper Kurram,2026-11-02,0,IDSRS_Weekly_Report-45-2026_Edited.pdf
+Khyber Pakhtunkhwa,Abbottabad,2026-11-09,6,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,Bajaur,2026-11-09,2,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,Bannu,2026-11-09,327,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,Battagram,2026-11-09,0,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,Charsadda,2026-11-09,4,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,Chitral Lower,2026-11-09,0,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,Chitral Upper,2026-11-09,0,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,D.I. Khan,2026-11-09,3,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,Dir Lower,2026-11-09,0,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,Dir Upper,2026-11-09,0,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,Hangu,2026-11-09,0,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,Haripur,2026-11-09,4,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,Karak,2026-11-09,10,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,Khyber,2026-11-09,39,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,Kohat,2026-11-09,362,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,Kohistan Lower,2026-11-09,0,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,Kohistan Upper,2026-11-09,0,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,Kolai Palas,2026-11-09,0,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,L & C Kurram,2026-11-09,0,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,Lakki Marwat,2026-11-09,105,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,Mansehra,2026-11-09,5,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,Mardan,2026-11-09,1,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,Mohmand,2026-11-09,2,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,North Waziristan,2026-11-09,2,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,Nowshera,2026-11-09,6,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,Orakzai,2026-11-09,0,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,Peshawar,2026-11-09,64,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,Shangla,2026-11-09,0,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,South Waziristan (Lower),2026-11-09,0,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,South Waziristan (Upper),2026-11-09,0,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,Swabi,2026-11-09,0,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,Swat,2026-11-09,0,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,Tank,2026-11-09,0,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,Tor Ghar,2026-11-09,0,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,Upper Kurram,2026-11-09,0,IDSR_Week_46_2026_Reviewed.pdf
+Khyber Pakhtunkhwa,Abbottabad,2026-11-16,0,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,Bajaur,2026-11-16,0,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,Bannu,2026-11-16,269,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,Battagram,2026-11-16,0,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,Buner,2026-11-16,0,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,Charsadda,2026-11-16,1,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,Chitral Lower,2026-11-16,0,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,Chitral Upper,2026-11-16,0,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,D.I. Khan,2026-11-16,11,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,Dir Lower,2026-11-16,0,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,Dir Upper,2026-11-16,0,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,Hangu,2026-11-16,9,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,Haripur,2026-11-16,3,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,Karak,2026-11-16,17,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,Khyber,2026-11-16,47,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,Kohat,2026-11-16,186,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,Kohistan Lower,2026-11-16,0,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,Kohistan Upper,2026-11-16,0,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,Kolai Palas,2026-11-16,0,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,L & C Kurram,2026-11-16,0,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,Lakki Marwat,2026-11-16,165,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,Malakand,2026-11-16,0,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,Mansehra,2026-11-16,0,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,Mardan,2026-11-16,0,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,Mohmand,2026-11-16,1,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,North Waziristan,2026-11-16,0,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,Nowshera,2026-11-16,2,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,Orakzai,2026-11-16,0,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,Peshawar,2026-11-16,43,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,Shangla,2026-11-16,0,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,South Waziristan (Lower),2026-11-16,4,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,South Waziristan (Upper),2026-11-16,0,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,Swabi,2026-11-16,0,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,Swat,2026-11-16,1,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,Tank,2026-11-16,0,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,Tor Ghar,2026-11-16,0,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Khyber Pakhtunkhwa,Upper Kurram,2026-11-16,0,IDSRS_Weekly_Report-47-2026_NG_(1).pdf
+Sindh,Badin,2025-10-06,0,Weekly_Report-41-2025.pdf
+Sindh,Dadu,2025-10-06,0,Weekly_Report-41-2025.pdf
+Sindh,Ghotki,2025-10-06,0,Weekly_Report-41-2025.pdf
+Sindh,Hyderabad,2025-10-06,215,Weekly_Report-41-2025.pdf
+Sindh,Jacobabad,2025-10-06,0,Weekly_Report-41-2025.pdf
+Sindh,Jamshoro,2025-10-06,95,Weekly_Report-41-2025.pdf
+Sindh,Kamber,2025-10-06,0,Weekly_Report-41-2025.pdf
+Sindh,Karachi Central,2025-10-06,1,Weekly_Report-41-2025.pdf
+Sindh,Karachi East,2025-10-06,50,Weekly_Report-41-2025.pdf
+Sindh,Karachi Keamari,2025-10-06,0,Weekly_Report-41-2025.pdf
+Sindh,Karachi Korangi,2025-10-06,16,Weekly_Report-41-2025.pdf
+Sindh,Karachi Malir,2025-10-06,36,Weekly_Report-41-2025.pdf
+Sindh,Karachi South,2025-10-06,0,Weekly_Report-41-2025.pdf
+Sindh,Karachi West,2025-10-06,0,Weekly_Report-41-2025.pdf
+Sindh,Kashmore,2025-10-06,0,Weekly_Report-41-2025.pdf
+Sindh,Khairpur,2025-10-06,0,Weekly_Report-41-2025.pdf
+Sindh,Larkana,2025-10-06,0,Weekly_Report-41-2025.pdf
+Sindh,Matiari,2025-10-06,7,Weekly_Report-41-2025.pdf
+Sindh,Mirpurkhas,2025-10-06,2,Weekly_Report-41-2025.pdf
+Sindh,Naushero Feroze,2025-10-06,0,Weekly_Report-41-2025.pdf
+Sindh,Sanghar,2025-10-06,0,Weekly_Report-41-2025.pdf
+Sindh,Shaheed Benazirabad,2025-10-06,0,Weekly_Report-41-2025.pdf
+Sindh,Shikarpur,2025-10-06,0,Weekly_Report-41-2025.pdf
+Sindh,Sujawal,2025-10-06,0,Weekly_Report-41-2025.pdf
+Sindh,Sukkur,2025-10-06,0,Weekly_Report-41-2025.pdf
+Sindh,Tando Allahyar,2025-10-06,0,Weekly_Report-41-2025.pdf
+Sindh,Tando Muhammad Khan,2025-10-06,1,Weekly_Report-41-2025.pdf
+Sindh,Tharparkar,2025-10-06,148,Weekly_Report-41-2025.pdf
+Sindh,Thatta,2025-10-06,0,Weekly_Report-41-2025.pdf
+Sindh,Umerkot,2025-10-06,0,Weekly_Report-41-2025.pdf
+Sindh,Badin,2025-10-13,2,Weekly_Report-42-2025.pdf
+Sindh,Dadu,2025-10-13,0,Weekly_Report-42-2025.pdf
+Sindh,Ghotki,2025-10-13,0,Weekly_Report-42-2025.pdf
+Sindh,Hyderabad,2025-10-13,286,Weekly_Report-42-2025.pdf
+Sindh,Jacobabad,2025-10-13,0,Weekly_Report-42-2025.pdf
+Sindh,Jamshoro,2025-10-13,94,Weekly_Report-42-2025.pdf
+Sindh,Kamber,2025-10-13,0,Weekly_Report-42-2025.pdf
+Sindh,Karachi Central,2025-10-13,2,Weekly_Report-42-2025.pdf
+Sindh,Karachi East,2025-10-13,49,Weekly_Report-42-2025.pdf
+Sindh,Karachi Keamari,2025-10-13,0,Weekly_Report-42-2025.pdf
+Sindh,Karachi Korangi,2025-10-13,27,Weekly_Report-42-2025.pdf
+Sindh,Karachi Malir,2025-10-13,56,Weekly_Report-42-2025.pdf
+Sindh,Karachi South,2025-10-13,0,Weekly_Report-42-2025.pdf
+Sindh,Karachi West,2025-10-13,0,Weekly_Report-42-2025.pdf
+Sindh,Kashmore,2025-10-13,0,Weekly_Report-42-2025.pdf
+Sindh,Khairpur,2025-10-13,4,Weekly_Report-42-2025.pdf
+Sindh,Larkana,2025-10-13,0,Weekly_Report-42-2025.pdf
+Sindh,Matiari,2025-10-13,7,Weekly_Report-42-2025.pdf
+Sindh,Mirpurkhas,2025-10-13,7,Weekly_Report-42-2025.pdf
+Sindh,Naushero Feroze,2025-10-13,0,Weekly_Report-42-2025.pdf
+Sindh,Sanghar,2025-10-13,1,Weekly_Report-42-2025.pdf
+Sindh,Shaheed Benazirabad,2025-10-13,0,Weekly_Report-42-2025.pdf
+Sindh,Shikarpur,2025-10-13,0,Weekly_Report-42-2025.pdf
+Sindh,Sujawal,2025-10-13,0,Weekly_Report-42-2025.pdf
+Sindh,Sukkur,2025-10-13,0,Weekly_Report-42-2025.pdf
+Sindh,Tando Allahyar,2025-10-13,0,Weekly_Report-42-2025.pdf
+Sindh,Tando Muhammad Khan,2025-10-13,2,Weekly_Report-42-2025.pdf
+Sindh,Tharparkar,2025-10-13,125,Weekly_Report-42-2025.pdf
+Sindh,Thatta,2025-10-13,0,Weekly_Report-42-2025.pdf
+Sindh,Umerkot,2025-10-13,0,Weekly_Report-42-2025.pdf
+Sindh,Badin,2025-10-20,9,Weekly_Report-43-2025.pdf
+Sindh,Dadu,2025-10-20,0,Weekly_Report-43-2025.pdf
+Sindh,Ghotki,2025-10-20,0,Weekly_Report-43-2025.pdf
+Sindh,Hyderabad,2025-10-20,212,Weekly_Report-43-2025.pdf
+Sindh,Jacobabad,2025-10-20,0,Weekly_Report-43-2025.pdf
+Sindh,Jamshoro,2025-10-20,122,Weekly_Report-43-2025.pdf
+Sindh,Kamber,2025-10-20,0,Weekly_Report-43-2025.pdf
+Sindh,Karachi Central,2025-10-20,28,Weekly_Report-43-2025.pdf
+Sindh,Karachi East,2025-10-20,45,Weekly_Report-43-2025.pdf
+Sindh,Karachi Keamari,2025-10-20,0,Weekly_Report-43-2025.pdf
+Sindh,Karachi Korangi,2025-10-20,23,Weekly_Report-43-2025.pdf
+Sindh,Karachi Malir,2025-10-20,49,Weekly_Report-43-2025.pdf
+Sindh,Karachi South,2025-10-20,7,Weekly_Report-43-2025.pdf
+Sindh,Karachi West,2025-10-20,0,Weekly_Report-43-2025.pdf
+Sindh,Kashmore,2025-10-20,0,Weekly_Report-43-2025.pdf
+Sindh,Khairpur,2025-10-20,1,Weekly_Report-43-2025.pdf
+Sindh,Larkana,2025-10-20,0,Weekly_Report-43-2025.pdf
+Sindh,Matiari,2025-10-20,11,Weekly_Report-43-2025.pdf
+Sindh,Mirpurkhas,2025-10-20,6,Weekly_Report-43-2025.pdf
+Sindh,Naushero Feroze,2025-10-20,0,Weekly_Report-43-2025.pdf
+Sindh,Sanghar,2025-10-20,0,Weekly_Report-43-2025.pdf
+Sindh,Shaheed Benazirabad,2025-10-20,0,Weekly_Report-43-2025.pdf
+Sindh,Shikarpur,2025-10-20,0,Weekly_Report-43-2025.pdf
+Sindh,Sujawal,2025-10-20,0,Weekly_Report-43-2025.pdf
+Sindh,Sukkur,2025-10-20,0,Weekly_Report-43-2025.pdf
+Sindh,Tando Allahyar,2025-10-20,1,Weekly_Report-43-2025.pdf
+Sindh,Tando Muhammad Khan,2025-10-20,0,Weekly_Report-43-2025.pdf
+Sindh,Tharparkar,2025-10-20,129,Weekly_Report-43-2025.pdf
+Sindh,Thatta,2025-10-20,3,Weekly_Report-43-2025.pdf
+Sindh,Umerkot,2025-10-20,0,Weekly_Report-43-2025.pdf
+Sindh,Badin,2025-10-27,2,Weekly_Report-44-2025.pdf
+Sindh,Dadu,2025-10-27,0,Weekly_Report-44-2025.pdf
+Sindh,Ghotki,2025-10-27,2,Weekly_Report-44-2025.pdf
+Sindh,Hyderabad,2025-10-27,315,Weekly_Report-44-2025.pdf
+Sindh,Jacobabad,2025-10-27,5,Weekly_Report-44-2025.pdf
+Sindh,Jamshoro,2025-10-27,147,Weekly_Report-44-2025.pdf
+Sindh,Kamber,2025-10-27,0,Weekly_Report-44-2025.pdf
+Sindh,Karachi Central,2025-10-27,32,Weekly_Report-44-2025.pdf
+Sindh,Karachi East,2025-10-27,2,Weekly_Report-44-2025.pdf
+Sindh,Karachi Keamari,2025-10-27,7,Weekly_Report-44-2025.pdf
+Sindh,Karachi Korangi,2025-10-27,46,Weekly_Report-44-2025.pdf
+Sindh,Karachi Malir,2025-10-27,86,Weekly_Report-44-2025.pdf
+Sindh,Karachi South,2025-10-27,9,Weekly_Report-44-2025.pdf
+Sindh,Karachi West,2025-10-27,0,Weekly_Report-44-2025.pdf
+Sindh,Kashmore,2025-10-27,0,Weekly_Report-44-2025.pdf
+Sindh,Khairpur,2025-10-27,4,Weekly_Report-44-2025.pdf
+Sindh,Larkana,2025-10-27,0,Weekly_Report-44-2025.pdf
+Sindh,Matiari,2025-10-27,27,Weekly_Report-44-2025.pdf
+Sindh,Mirpurkhas,2025-10-27,6,Weekly_Report-44-2025.pdf
+Sindh,Naushero Feroze,2025-10-27,0,Weekly_Report-44-2025.pdf
+Sindh,Sanghar,2025-10-27,4,Weekly_Report-44-2025.pdf
+Sindh,Shaheed Benazirabad,2025-10-27,0,Weekly_Report-44-2025.pdf
+Sindh,Shikarpur,2025-10-27,0,Weekly_Report-44-2025.pdf
+Sindh,Sujawal,2025-10-27,0,Weekly_Report-44-2025.pdf
+Sindh,Sukkur,2025-10-27,0,Weekly_Report-44-2025.pdf
+Sindh,Tando Allahyar,2025-10-27,1,Weekly_Report-44-2025.pdf
+Sindh,Tando Muhammad Khan,2025-10-27,0,Weekly_Report-44-2025.pdf
+Sindh,Tharparkar,2025-10-27,130,Weekly_Report-44-2025.pdf
+Sindh,Thatta,2025-10-27,13,Weekly_Report-44-2025.pdf
+Sindh,Umerkot,2025-10-27,0,Weekly_Report-44-2025.pdf
+Sindh,Badin,2025-11-03,0,Weekly_Report-45-2025.pdf
+Sindh,Dadu,2025-11-03,0,Weekly_Report-45-2025.pdf
+Sindh,Ghotki,2025-11-03,0,Weekly_Report-45-2025.pdf
+Sindh,Hyderabad,2025-11-03,363,Weekly_Report-45-2025.pdf
+Sindh,Jacobabad,2025-11-03,6,Weekly_Report-45-2025.pdf
+Sindh,Jamshoro,2025-11-03,105,Weekly_Report-45-2025.pdf
+Sindh,Kamber,2025-11-03,0,Weekly_Report-45-2025.pdf
+Sindh,Karachi Central,2025-11-03,42,Weekly_Report-45-2025.pdf
+Sindh,Karachi East,2025-11-03,3,Weekly_Report-45-2025.pdf
+Sindh,Karachi Keamari,2025-11-03,1,Weekly_Report-45-2025.pdf
+Sindh,Karachi Korangi,2025-11-03,57,Weekly_Report-45-2025.pdf
+Sindh,Karachi Malir,2025-11-03,46,Weekly_Report-45-2025.pdf
+Sindh,Karachi South,2025-11-03,7,Weekly_Report-45-2025.pdf
+Sindh,Karachi West,2025-11-03,0,Weekly_Report-45-2025.pdf
+Sindh,Kashmore,2025-11-03,0,Weekly_Report-45-2025.pdf
+Sindh,Khairpur,2025-11-03,8,Weekly_Report-45-2025.pdf
+Sindh,Larkana,2025-11-03,0,Weekly_Report-45-2025.pdf
+Sindh,Matiari,2025-11-03,62,Weekly_Report-45-2025.pdf
+Sindh,Mirpurkhas,2025-11-03,4,Weekly_Report-45-2025.pdf
+Sindh,Naushero Feroze,2025-11-03,0,Weekly_Report-45-2025.pdf
+Sindh,Sanghar,2025-11-03,16,Weekly_Report-45-2025.pdf
+Sindh,Shaheed Benazirabad,2025-11-03,0,Weekly_Report-45-2025.pdf
+Sindh,Shikarpur,2025-11-03,0,Weekly_Report-45-2025.pdf
+Sindh,Sujawal,2025-11-03,0,Weekly_Report-45-2025.pdf
+Sindh,Sukkur,2025-11-03,0,Weekly_Report-45-2025.pdf
+Sindh,Tando Allahyar,2025-11-03,5,Weekly_Report-45-2025.pdf
+Sindh,Tando Muhammad Khan,2025-11-03,6,Weekly_Report-45-2025.pdf
+Sindh,Tharparkar,2025-11-03,194,Weekly_Report-45-2025.pdf
+Sindh,Thatta,2025-11-03,10,Weekly_Report-45-2025.pdf
+Sindh,Umerkot,2025-11-03,7,Weekly_Report-45-2025.pdf
+Sindh,Badin,2025-11-10,3,Weekly_Report-46-2025.pdf
+Sindh,Dadu,2025-11-10,0,Weekly_Report-46-2025.pdf
+Sindh,Ghotki,2025-11-10,1,Weekly_Report-46-2025.pdf
+Sindh,Hyderabad,2025-11-10,236,Weekly_Report-46-2025.pdf
+Sindh,Jacobabad,2025-11-10,0,Weekly_Report-46-2025.pdf
+Sindh,Jamshoro,2025-11-10,153,Weekly_Report-46-2025.pdf
+Sindh,Kamber,2025-11-10,0,Weekly_Report-46-2025.pdf
+Sindh,Karachi Central,2025-11-10,30,Weekly_Report-46-2025.pdf
+Sindh,Karachi East,2025-11-10,2,Weekly_Report-46-2025.pdf
+Sindh,Karachi Keamari,2025-11-10,0,Weekly_Report-46-2025.pdf
+Sindh,Karachi Korangi,2025-11-10,52,Weekly_Report-46-2025.pdf
+Sindh,Karachi Malir,2025-11-10,31,Weekly_Report-46-2025.pdf
+Sindh,Karachi South,2025-11-10,11,Weekly_Report-46-2025.pdf
+Sindh,Karachi West,2025-11-10,0,Weekly_Report-46-2025.pdf
+Sindh,Kashmore,2025-11-10,0,Weekly_Report-46-2025.pdf
+Sindh,Khairpur,2025-11-10,7,Weekly_Report-46-2025.pdf
+Sindh,Larkana,2025-11-10,0,Weekly_Report-46-2025.pdf
+Sindh,Matiari,2025-11-10,52,Weekly_Report-46-2025.pdf
+Sindh,Mirpurkhas,2025-11-10,5,Weekly_Report-46-2025.pdf
+Sindh,Naushero Feroze,2025-11-10,0,Weekly_Report-46-2025.pdf
+Sindh,Sanghar,2025-11-10,9,Weekly_Report-46-2025.pdf
+Sindh,Shaheed Benazirabad,2025-11-10,0,Weekly_Report-46-2025.pdf
+Sindh,Shikarpur,2025-11-10,0,Weekly_Report-46-2025.pdf
+Sindh,Sujawal,2025-11-10,0,Weekly_Report-46-2025.pdf
+Sindh,Sukkur,2025-11-10,0,Weekly_Report-46-2025.pdf
+Sindh,Tando Allahyar,2025-11-10,17,Weekly_Report-46-2025.pdf
+Sindh,Tando Muhammad Khan,2025-11-10,4,Weekly_Report-46-2025.pdf
+Sindh,Tharparkar,2025-11-10,189,Weekly_Report-46-2025.pdf
+Sindh,Thatta,2025-11-10,0,Weekly_Report-46-2025.pdf
+Sindh,Umerkot,2025-11-10,4,Weekly_Report-46-2025.pdf
+Sindh,Badin,2025-11-17,0,Weekly_Report-47-2025.pdf
+Sindh,Dadu,2025-11-17,0,Weekly_Report-47-2025.pdf
+Sindh,Ghotki,2025-11-17,0,Weekly_Report-47-2025.pdf
+Sindh,Hyderabad,2025-11-17,465,Weekly_Report-47-2025.pdf
+Sindh,Jacobabad,2025-11-17,0,Weekly_Report-47-2025.pdf
+Sindh,Jamshoro,2025-11-17,155,Weekly_Report-47-2025.pdf
+Sindh,Kamber,2025-11-17,0,Weekly_Report-47-2025.pdf
+Sindh,Karachi Central,2025-11-17,44,Weekly_Report-47-2025.pdf
+Sindh,Karachi East,2025-11-17,0,Weekly_Report-47-2025.pdf
+Sindh,Karachi Keamari,2025-11-17,0,Weekly_Report-47-2025.pdf
+Sindh,Karachi Korangi,2025-11-17,59,Weekly_Report-47-2025.pdf
+Sindh,Karachi Malir,2025-11-17,22,Weekly_Report-47-2025.pdf
+Sindh,Karachi South,2025-11-17,4,Weekly_Report-47-2025.pdf
+Sindh,Karachi West,2025-11-17,0,Weekly_Report-47-2025.pdf
+Sindh,Kashmore,2025-11-17,0,Weekly_Report-47-2025.pdf
+Sindh,Khairpur,2025-11-17,1,Weekly_Report-47-2025.pdf
+Sindh,Larkana,2025-11-17,0,Weekly_Report-47-2025.pdf
+Sindh,Matiari,2025-11-17,45,Weekly_Report-47-2025.pdf
+Sindh,Mirpurkhas,2025-11-17,7,Weekly_Report-47-2025.pdf
+Sindh,Naushero Feroze,2025-11-17,0,Weekly_Report-47-2025.pdf
+Sindh,Sanghar,2025-11-17,1,Weekly_Report-47-2025.pdf
+Sindh,Shaheed Benazirabad,2025-11-17,0,Weekly_Report-47-2025.pdf
+Sindh,Shikarpur,2025-11-17,0,Weekly_Report-47-2025.pdf
+Sindh,Sujawal,2025-11-17,0,Weekly_Report-47-2025.pdf
+Sindh,Sukkur,2025-11-17,0,Weekly_Report-47-2025.pdf
+Sindh,Tando Allahyar,2025-11-17,11,Weekly_Report-47-2025.pdf
+Sindh,Tando Muhammad Khan,2025-11-17,1,Weekly_Report-47-2025.pdf
+Sindh,Tharparkar,2025-11-17,136,Weekly_Report-47-2025.pdf
+Sindh,Thatta,2025-11-17,1,Weekly_Report-47-2025.pdf
+Sindh,Umerkot,2025-11-17,0,Weekly_Report-47-2025.pdf
+Sindh,Badin,2025-11-24,4,Weekly_Report-48-2025.pdf
+Sindh,Dadu,2025-11-24,0,Weekly_Report-48-2025.pdf
+Sindh,Ghotki,2025-11-24,0,Weekly_Report-48-2025.pdf
+Sindh,Hyderabad,2025-11-24,285,Weekly_Report-48-2025.pdf
+Sindh,Jacobabad,2025-11-24,0,Weekly_Report-48-2025.pdf
+Sindh,Jamshoro,2025-11-24,136,Weekly_Report-48-2025.pdf
+Sindh,Kamber,2025-11-24,0,Weekly_Report-48-2025.pdf
+Sindh,Karachi Central,2025-11-24,31,Weekly_Report-48-2025.pdf
+Sindh,Karachi East,2025-11-24,1,Weekly_Report-48-2025.pdf
+Sindh,Karachi Keamari,2025-11-24,1,Weekly_Report-48-2025.pdf
+Sindh,Karachi Korangi,2025-11-24,48,Weekly_Report-48-2025.pdf
+Sindh,Karachi Malir,2025-11-24,14,Weekly_Report-48-2025.pdf
+Sindh,Karachi South,2025-11-24,5,Weekly_Report-48-2025.pdf
+Sindh,Karachi West,2025-11-24,0,Weekly_Report-48-2025.pdf
+Sindh,Kashmore,2025-11-24,0,Weekly_Report-48-2025.pdf
+Sindh,Khairpur,2025-11-24,1,Weekly_Report-48-2025.pdf
+Sindh,Larkana,2025-11-24,0,Weekly_Report-48-2025.pdf
+Sindh,Matiari,2025-11-24,33,Weekly_Report-48-2025.pdf
+Sindh,Mirpurkhas,2025-11-24,0,Weekly_Report-48-2025.pdf
+Sindh,Naushero Feroze,2025-11-24,0,Weekly_Report-48-2025.pdf
+Sindh,Sanghar,2025-11-24,0,Weekly_Report-48-2025.pdf
+Sindh,Shaheed Benazirabad,2025-11-24,0,Weekly_Report-48-2025.pdf
+Sindh,Shikarpur,2025-11-24,0,Weekly_Report-48-2025.pdf
+Sindh,Sujawal,2025-11-24,0,Weekly_Report-48-2025.pdf
+Sindh,Sukkur,2025-11-24,0,Weekly_Report-48-2025.pdf
+Sindh,Tando Allahyar,2025-11-24,3,Weekly_Report-48-2025.pdf
+Sindh,Tando Muhammad Khan,2025-11-24,2,Weekly_Report-48-2025.pdf
+Sindh,Tharparkar,2025-11-24,239,Weekly_Report-48-2025.pdf
+Sindh,Thatta,2025-11-24,0,Weekly_Report-48-2025.pdf
+Sindh,Umerkot,2025-11-24,1,Weekly_Report-48-2025.pdf
+Sindh,Badin,2025-12-08,1,IDSRS_Weekly_Report-50-2025.pdf
+Sindh,Dadu,2025-12-08,0,IDSRS_Weekly_Report-50-2025.pdf
+Sindh,Ghotki,2025-12-08,0,IDSRS_Weekly_Report-50-2025.pdf
+Sindh,Hyderabad,2025-12-08,151,IDSRS_Weekly_Report-50-2025.pdf
+Sindh,Jacobabad,2025-12-08,0,IDSRS_Weekly_Report-50-2025.pdf
+Sindh,Jamshoro,2025-12-08,124,IDSRS_Weekly_Report-50-2025.pdf
+Sindh,Kamber,2025-12-08,0,IDSRS_Weekly_Report-50-2025.pdf
+Sindh,Karachi Central,2025-12-08,31,IDSRS_Weekly_Report-50-2025.pdf
+Sindh,Karachi East,2025-12-08,2,IDSRS_Weekly_Report-50-2025.pdf
+Sindh,Karachi Keamari,2025-12-08,0,IDSRS_Weekly_Report-50-2025.pdf
+Sindh,Karachi Korangi,2025-12-08,18,IDSRS_Weekly_Report-50-2025.pdf
+Sindh,Karachi Malir,2025-12-08,6,IDSRS_Weekly_Report-50-2025.pdf
+Sindh,Karachi South,2025-12-08,2,IDSRS_Weekly_Report-50-2025.pdf
+Sindh,Karachi West,2025-12-08,0,IDSRS_Weekly_Report-50-2025.pdf
+Sindh,Kashmore,2025-12-08,0,IDSRS_Weekly_Report-50-2025.pdf
+Sindh,Khairpur,2025-12-08,2,IDSRS_Weekly_Report-50-2025.pdf
+Sindh,Larkana,2025-12-08,0,IDSRS_Weekly_Report-50-2025.pdf
+Sindh,Matiari,2025-12-08,16,IDSRS_Weekly_Report-50-2025.pdf
+Sindh,Mirpurkhas,2025-12-08,2,IDSRS_Weekly_Report-50-2025.pdf
+Sindh,Naushero Feroze,2025-12-08,0,IDSRS_Weekly_Report-50-2025.pdf
+Sindh,Sanghar,2025-12-08,2,IDSRS_Weekly_Report-50-2025.pdf
+Sindh,Shaheed Benazirabad,2025-12-08,0,IDSRS_Weekly_Report-50-2025.pdf
+Sindh,Shikarpur,2025-12-08,0,IDSRS_Weekly_Report-50-2025.pdf
+Sindh,Sujawal,2025-12-08,0,IDSRS_Weekly_Report-50-2025.pdf
+Sindh,Sukkur,2025-12-08,0,IDSRS_Weekly_Report-50-2025.pdf
+Sindh,Tando Allahyar,2025-12-08,0,IDSRS_Weekly_Report-50-2025.pdf
+Sindh,Tando Muhammad Khan,2025-12-08,0,IDSRS_Weekly_Report-50-2025.pdf
+Sindh,Tharparkar,2025-12-08,71,IDSRS_Weekly_Report-50-2025.pdf
+Sindh,Thatta,2025-12-08,0,IDSRS_Weekly_Report-50-2025.pdf
+Sindh,Umerkot,2025-12-08,1,IDSRS_Weekly_Report-50-2025.pdf
+Sindh,Badin,2026-01-05,0,IDSRS_Weekly_Report-02-2026-updated_(1).pdf
+Sindh,Dadu,2026-01-05,0,IDSRS_Weekly_Report-02-2026-updated_(1).pdf
+Sindh,Ghotki,2026-01-05,0,IDSRS_Weekly_Report-02-2026-updated_(1).pdf
+Sindh,Hyderabad,2026-01-05,0,IDSRS_Weekly_Report-02-2026-updated_(1).pdf
+Sindh,Jacobabad,2026-01-05,0,IDSRS_Weekly_Report-02-2026-updated_(1).pdf
+Sindh,Jamshoro,2026-01-05,117,IDSRS_Weekly_Report-02-2026-updated_(1).pdf
+Sindh,Kamber,2026-01-05,0,IDSRS_Weekly_Report-02-2026-updated_(1).pdf
+Sindh,Karachi Central,2026-01-05,10,IDSRS_Weekly_Report-02-2026-updated_(1).pdf
+Sindh,Karachi East,2026-01-05,0,IDSRS_Weekly_Report-02-2026-updated_(1).pdf
+Sindh,Karachi Keamari,2026-01-05,0,IDSRS_Weekly_Report-02-2026-updated_(1).pdf
+Sindh,Karachi Korangi,2026-01-05,2,IDSRS_Weekly_Report-02-2026-updated_(1).pdf
+Sindh,Karachi Malir,2026-01-05,4,IDSRS_Weekly_Report-02-2026-updated_(1).pdf
+Sindh,Karachi South,2026-01-05,0,IDSRS_Weekly_Report-02-2026-updated_(1).pdf
+Sindh,Karachi West,2026-01-05,0,IDSRS_Weekly_Report-02-2026-updated_(1).pdf
+Sindh,Kashmore,2026-01-05,0,IDSRS_Weekly_Report-02-2026-updated_(1).pdf
+Sindh,Khairpur,2026-01-05,0,IDSRS_Weekly_Report-02-2026-updated_(1).pdf
+Sindh,Larkana,2026-01-05,0,IDSRS_Weekly_Report-02-2026-updated_(1).pdf
+Sindh,Matiari,2026-01-05,2,IDSRS_Weekly_Report-02-2026-updated_(1).pdf
+Sindh,Mirpurkhas,2026-01-05,0,IDSRS_Weekly_Report-02-2026-updated_(1).pdf
+Sindh,Naushero Feroze,2026-01-05,0,IDSRS_Weekly_Report-02-2026-updated_(1).pdf
+Sindh,Sanghar,2026-01-05,0,IDSRS_Weekly_Report-02-2026-updated_(1).pdf
+Sindh,Shaheed Benazirabad,2026-01-05,0,IDSRS_Weekly_Report-02-2026-updated_(1).pdf
+Sindh,Shikarpur,2026-01-05,0,IDSRS_Weekly_Report-02-2026-updated_(1).pdf
+Sindh,Sujawal,2026-01-05,0,IDSRS_Weekly_Report-02-2026-updated_(1).pdf
+Sindh,Sukkur,2026-01-05,0,IDSRS_Weekly_Report-02-2026-updated_(1).pdf
+Sindh,Tando Allahyar,2026-01-05,0,IDSRS_Weekly_Report-02-2026-updated_(1).pdf
+Sindh,Tando Muhammad Khan,2026-01-05,0,IDSRS_Weekly_Report-02-2026-updated_(1).pdf
+Sindh,Tharparkar,2026-01-05,26,IDSRS_Weekly_Report-02-2026-updated_(1).pdf
+Sindh,Thatta,2026-01-05,0,IDSRS_Weekly_Report-02-2026-updated_(1).pdf
+Sindh,Umerkot,2026-01-05,1,IDSRS_Weekly_Report-02-2026-updated_(1).pdf
+Sindh,Badin,2026-05-11,0,Weekly_Report-20-2026.pdf
+Sindh,Dadu,2026-05-11,0,Weekly_Report-20-2026.pdf
+Sindh,Ghotki,2026-05-11,0,Weekly_Report-20-2026.pdf
+Sindh,Hyderabad,2026-05-11,3,Weekly_Report-20-2026.pdf
+Sindh,Jacobabad,2026-05-11,0,Weekly_Report-20-2026.pdf
+Sindh,Jamshoro,2026-05-11,10,Weekly_Report-20-2026.pdf
+Sindh,Kamber,2026-05-11,0,Weekly_Report-20-2026.pdf
+Sindh,Karachi Central,2026-05-11,4,Weekly_Report-20-2026.pdf
+Sindh,Karachi East,2026-05-11,0,Weekly_Report-20-2026.pdf
+Sindh,Karachi Keamari,2026-05-11,0,Weekly_Report-20-2026.pdf
+Sindh,Karachi Korangi,2026-05-11,0,Weekly_Report-20-2026.pdf
+Sindh,Karachi Malir,2026-05-11,0,Weekly_Report-20-2026.pdf
+Sindh,Karachi South,2026-05-11,0,Weekly_Report-20-2026.pdf
+Sindh,Karachi West,2026-05-11,0,Weekly_Report-20-2026.pdf
+Sindh,Kashmore,2026-05-11,0,Weekly_Report-20-2026.pdf
+Sindh,Khairpur,2026-05-11,0,Weekly_Report-20-2026.pdf
+Sindh,Larkana,2026-05-11,0,Weekly_Report-20-2026.pdf
+Sindh,Matiari,2026-05-11,0,Weekly_Report-20-2026.pdf
+Sindh,Mirpurkhas,2026-05-11,0,Weekly_Report-20-2026.pdf
+Sindh,Naushero Feroze,2026-05-11,0,Weekly_Report-20-2026.pdf
+Sindh,Sanghar,2026-05-11,0,Weekly_Report-20-2026.pdf
+Sindh,Shaheed Benazirabad,2026-05-11,0,Weekly_Report-20-2026.pdf
+Sindh,Shikarpur,2026-05-11,0,Weekly_Report-20-2026.pdf
+Sindh,Sujawal,2026-05-11,0,Weekly_Report-20-2026.pdf
+Sindh,Sukkur,2026-05-11,0,Weekly_Report-20-2026.pdf
+Sindh,Tando Allahyar,2026-05-11,0,Weekly_Report-20-2026.pdf
+Sindh,Tando Muhammad Khan,2026-05-11,0,Weekly_Report-20-2026.pdf
+Sindh,Tharparkar,2026-05-11,247,Weekly_Report-20-2026.pdf
+Sindh,Thatta,2026-05-11,1,Weekly_Report-20-2026.pdf
+Sindh,Umerkot,2026-05-11,2,Weekly_Report-20-2026.pdf
