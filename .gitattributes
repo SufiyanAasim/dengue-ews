@@ -1,0 +1,12 @@
+# Normalise line endings so data fingerprints match on every OS
+* text=auto eol=lf
+
+*.bat  text eol=crlf
+*.ps1  text eol=crlf
+
+*.png  binary
+*.jpg  binary
+*.pdf  binary
+*.docx binary
+*.parquet binary
+*.zip  binary
