@@ -14,7 +14,7 @@ const RAIL_EXPANDED = 244;
 const RAIL_COLLAPSED = 52;
 
 /** Release codename shown next to the version in the rail footer. */
-const RELEASE_NAME = "Tablet";
+const RELEASE_NAME = "Antibiotic";
 
 function readFlag(key: string, fallback: boolean): boolean {
   try {

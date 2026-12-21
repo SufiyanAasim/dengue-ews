@@ -13,7 +13,7 @@ import dengue_ews.numerics
 
 def test_package_version_and_subpackages() -> None:
     """Verify top-level package version and all subpackage imports succeed."""
-    assert dengue_ews.__version__ == "2.0.0"
+    assert dengue_ews.__version__ == "3.0.0"
     for mod in (
         dengue_ews.numerics,
         dengue_ews.model,

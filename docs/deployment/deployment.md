@@ -34,7 +34,7 @@ frontend's origin (CORS) and the frontend must know the backend's URL at build t
       several minutes on the free plan; `BACKTEST_WORKERS=1` keeps memory low).
    5. Stores the latest forecast and risk level.
 5. Check `https://<your-service>.onrender.com/api/v1/health`. It should return
-   `{"status": "ok", "database": "connected", "code_version": "2.0.0"}`.
+   `{"status": "ok", "database": "connected", "code_version": "3.0.0"}`.
 
 The raw source files in `data/raw/` are not in git and are **not** needed in production.
 

@@ -34,7 +34,7 @@ data/processed/*.parquet
 data/processed/backtests/*
 !data/processed/backtests/ablation_summary.json
 !data/processed/backtests/season_holdout.json
-!data/processed/backtests/backtest_2.0.0_35220cea7408.json
+!data/processed/backtests/backtest_3.0.0_42fe111cddbc.json
 
 # Source documents kept locally only
 docs/source/

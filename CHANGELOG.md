@@ -7,11 +7,44 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-22
+
+Codename **Antibiotic** (Product Redesign). The dashboard is rebuilt around the current
+situation, predictions and warnings; the technical work moves into Data & Methodology. The
+API, model, numerical methods and back-test results are unchanged.
+
+### Added
+
+- Six-section navigation: Overview, Dengue Trends, Predictions, Risk Map, Early Warnings, and
+  Data & Methodology.
+- Overview with a generated situation summary, the warning level and its meaning, four key
+  figures, reported and predicted cases on one chart, observations, preparedness
+  considerations and "About this prediction".
+- Historical demonstration mode notice on every main page, and the area and latest data date
+  in the top bar.
+- Dengue Trends, Risk Map (coverage table, no invented sub-national levels), Early Warnings
+  (track record and lead times), Mathematical Models and Technical Parameters pages.
+- What, why, implementation and limitations at the top of every numerical method page.
+
 ### Changed
 
-- The `Deployments` workflow is split into `Deploy Production` (pushes to `main`) and
-  `Deploy Preview` (pull requests), so each run shows only its own job instead of a
-  skipped one.
+- **Breaking:** page addresses moved (Forecast is now Predictions at `/predictions`; data,
+  quality, comparison, thresholds, back-test and method pages are under `/methodology`). Old
+  addresses redirect.
+- Predictions keeps the calibration, peak root and burden integrals in an expandable
+  *Technical details* section, and explains that the capacity box does not change the
+  warning level.
+- Restrained visual style: solid surfaces, no glows, gradients or decorative animation.
+- Years on Dengue Trends follow the ISO week-year rule.
+- End-to-end tests and screenshots cover the new pages and redirects.
+- The end-to-end workflow drops the runner's Microsoft apt source before installing browsers.
+- Back-test cache regenerated for 3.0.0 (`backtest_3.0.0_42fe111cddbc.json`); results match
+  2.0.0.
+
+### Removed
+
+- **Breaking:** the animated background, cursor spotlight, run-details pill, and the
+  Overview's series toggles, `1`/`2`/`3`/`D` shortcuts and provenance panel.
 
 ## [2.0.0] - 2026-12-21
 
@@ -32,6 +65,8 @@ Codename **Tablet** (Live Deployment). The API runs on Render and the dashboard 
   deployment (after checking the live API and dashboard answer) and each pull request as a
   `preview` deployment.
 - The sidebar footer shows the release name: `Dengue-EWS v2.0.0 'Tablet'`.
+- The deployment workflow is split into `Deploy Production` (pushes to `main`) and
+  `Deploy Preview` (pull requests), so each run shows only its own job.
 
 ### Changed
 
@@ -104,6 +139,7 @@ Codename **Tablet** (Live Deployment). The API runs on Render and the dashboard 
 - Unused `temp_delta_c` and `rain_scale` fields from `POST /api/v1/forecast` (they had no
   effect; use `POST /api/v1/scenario`).
 
-[Unreleased]: https://github.com/SufiyanAasim/dengue-ews/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/SufiyanAasim/dengue-ews/compare/v3.0.0...HEAD
+[3.0.0]: https://github.com/SufiyanAasim/dengue-ews/compare/v2.0.0...v3.0.0
 [2.0.0]: https://github.com/SufiyanAasim/dengue-ews/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/SufiyanAasim/dengue-ews/releases/tag/v1.0.0
