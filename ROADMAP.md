@@ -12,15 +12,16 @@ Planned work, roughly in priority order. Dates are targets, not promises.
 
 ## Next: data
 
-- Add district and provincial weekly series for Karachi and Sindh from the NIH weekly bulletins,
-  and test whether a local model beats the national one (decision D1).
-- Automate the weather update so the climatology includes the newest year.
+- Obtain weekly counts for Karachi for at least three seasons, for example from the Sindh Health
+  Department, and add the city as a region with its own forecast.
+- Replace the satellite rainfall with station data where it exists.
 
 ## Next: model
 
 - Choose the calibration settings with nested cross-validation over more seasons; out of sample
   the current model only matches persistence.
-- Compare the host–vector model with simple statistical forecasts that use past cases and weather.
+- Test weather again in the provincial forecast when two more seasons are available.
+- Reduce the underestimate in outbreak weeks.
 - Give calibrated prediction intervals instead of the range of past errors.
 
 ## Next: product
