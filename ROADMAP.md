@@ -2,24 +2,31 @@
 
 Planned work, roughly in priority order. Dates are targets, not promises.
 
-## v1.1 — data
+## Released
 
-- Add district-level series for Karachi and Sindh as more weekly seasons become public, and
-  re-evaluate whether a city-level model beats the national proxy (decision D1).
-- Automate the NASA POWER update so the climatology includes the newest year.
+| Version | Name | What it delivered |
+| --- | --- | --- |
+| [v3.0.0](docs/releases/v3.0.0.md) | **Antibiotic** | Dashboard redesigned around the situation, predictions and warnings |
+| [v2.0.0](docs/releases/v2.0.0.md) | **Tablet** | Live deployment on Render and Vercel |
+| [v1.0.0](docs/releases/v1.0.0.md) | **Syrup** | Model, numerical methods, back-test, API and first dashboard |
 
-## v1.2 — model
+## Next: data
 
-- Calibrate the window length, decay and prior weight with nested cross-validation across more
-  seasons; the current out-of-sample check only matches persistence.
-- Add an extrinsic-incubation delay compartment and compare it with the current analytic
-  survival term.
-- Probabilistic forecasts (ensemble over the $\beta_0$ profile) to replace empirical error ranges.
+- Add district and provincial weekly series for Karachi and Sindh from the NIH weekly bulletins,
+  and test whether a local model beats the national one (decision D1).
+- Automate the weather update so the climatology includes the newest year.
 
-## v1.3 — product
+## Next: model
 
-- Downloadable PDF situation report for a selected week.
-- Urdu translation of the planner pages.
+- Choose the calibration settings with nested cross-validation over more seasons; out of sample
+  the current model only matches persistence.
+- Compare the host–vector model with simple statistical forecasts that use past cases and weather.
+- Give calibrated prediction intervals instead of the range of past errors.
+
+## Next: product
+
+- Downloadable situation report for a selected week.
+- Urdu translation of the main pages.
 - Accessibility audit (WCAG 2.2 AA).
 
 ## Not planned

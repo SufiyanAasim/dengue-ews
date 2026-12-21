@@ -18,7 +18,7 @@ Thanks for helping improve the Dengue Early Warning System. This guide covers th
 ## Workflow
 
 1. Open an issue first for anything larger than a small fix.
-2. Branch from `develop`: `feature/<name>`, `bugfix/<name>`, `docs/<name>`, `refactor/<name>`.
+2. Branch from `main`: `feature/<name>`, `bugfix/<name>`, `docs/<name>`, `refactor/<name>`.
 3. Commit with [Conventional Commits](https://www.conventionalcommits.org/):
 
    ```text
@@ -34,7 +34,7 @@ Thanks for helping improve the Dengue Early Warning System. This guide covers th
    cd frontend && npm run lint && npm run typecheck && npm test
    ```
 
-5. Open a pull request into `develop` using the template. CI must pass.
+5. Open a pull request into `main` using the template. CI must pass.
 6. Add a line under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md).
 
 ## Code style
