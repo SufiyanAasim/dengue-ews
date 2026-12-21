@@ -13,9 +13,9 @@
    - Interpolation (Runge phenomenon), Euler vs. RK4 (convergence orders), Golden Section calibration, Newton-Raphson vs. Bisection thresholds, Bisection peak, Trapezoid & Simpson 1/3+3/8 burden.
    - *Tables/Figures:* SciPy cross-check table (`docs/development/verification-report.md`), `docs/images/09_*.png`–`16_*.png`.
 5. **Chronological Back-Testing, Ablations & Early-Warning Evaluation**
-   - Strict no-look-ahead architecture, persistence & seasonal-naive baselines, empirical `back-test error range`, D6 ablations, D12 heuristic risk timeline, honest verdict (`no demonstrated skill`).
+   - Strict no-look-ahead architecture, persistence & seasonal-naive baselines, empirical `back-test error range`, D6 ablations, D12 heuristic risk timeline, honest verdict (`moderate skill (not yet accurate)`).
    - *Tables/Figures:* Per-season/horizon tables (`docs/guides/backtest-report.md`), `docs/images/05_compare.png`, `docs/images/08_backtest.png`.
 6. **Software Engineering, API, Database & CI**
-   - PostgreSQL + SQLAlchemy 2.0 + Alembic (11 tables), FastAPI `/api/v1`, React 18 + Plotly.js + KaTeX, load-test benchmarks (`docs/development/performance.md`), verification matrix (`docs/development/verification-matrix.md`).
+   - PostgreSQL + SQLAlchemy 2.0 + Alembic (12 tables), FastAPI `/api/v1`, React 18 + Plotly.js + KaTeX, load-test benchmarks (`docs/development/performance.md`), verification matrix (`docs/development/verification-matrix.md`).
 7. **Conclusions, Limitations & Future Work**
    - Summary of verified numerical accuracy vs. epidemiological forecast limits when using national/proxy data.
