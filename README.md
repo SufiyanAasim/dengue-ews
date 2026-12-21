@@ -8,7 +8,7 @@
 [![Release](https://img.shields.io/badge/release-Syrup%20%E2%80%94%20Foundation-8A2BE2?style=flat)](docs/releases/v1.0.0.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.12%20%7C%203.13-3776ab?style=flat&logo=python&logoColor=white)](docs/development/development.md)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?style=flat&logo=fastapi&logoColor=white)](docs/api/api.md)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.168-009688?style=flat&logo=fastapi&logoColor=white)](docs/api/api.md)
 [![React](https://img.shields.io/badge/React-18-61dafb?style=flat&logo=react&logoColor=black)](frontend/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791?style=flat&logo=postgresql&logoColor=white)](render.yaml)
 [![Tests](https://img.shields.io/badge/tests-76%20passing%20%7C%2095%25%20cov-16a34a?style=flat)](tests/)

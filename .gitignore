@@ -27,6 +27,7 @@ data/interim/*.csv
 # Processed data: the two weekly CSVs are tracked so a fresh deploy works
 # without the raw files. Everything else here is rebuilt.
 data/processed/*.parquet
+!data/processed/weekly_pakistan_national.parquet
 # Back-test caches: only the default-configuration run and the two summaries
 # are tracked, so a fresh deploy starts without recomputing the back-test.
 # Update the file name below after regenerating (scripts/run_backtest.py).
