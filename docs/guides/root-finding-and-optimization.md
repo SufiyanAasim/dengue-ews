@@ -1,6 +1,6 @@
 # Root-Finding & Optimization Engines (`numerics/roots.py`, `numerics/optimize.py`)
 
-All algorithms are implemented from scratch using Labs 4, 5, and 13 of the Bahria University Numerical Analysis Lab Manual (`NA.pdf`), hardened with explicit bracketing, derivative, divergence, and NaN guards.
+All algorithms are implemented from scratch, hardened with explicit bracketing, derivative, divergence, and NaN guards.
 
 ---
 

@@ -49,7 +49,7 @@ The proposal defines 12 core functionalities across four groups (`A` Data, `B` S
 
 ## 3. Numerical Method to Lab Manual (`NA.pdf`) Mapping
 
-Every numerical algorithm implemented in `dengue_ews.numerics` maps directly to a lab experiment in Bahria University's Numerical Analysis Lab Manual (`GSL-321`, `NA.pdf`):
+Every numerical algorithm implemented in `dengue_ews.numerics` maps directly to a lab experiment of the course:
 
 | Numerical Method | Project Usage | Lab Manual Reference | Lab Title in `NA.pdf` |
 | :--- | :--- | :--- | :--- |

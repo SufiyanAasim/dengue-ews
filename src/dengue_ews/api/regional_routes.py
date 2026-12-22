@@ -67,7 +67,7 @@ def _check_region(code: str, *, forecast: bool = False) -> None:
         raise ProblemDetailError(
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             title="No Forecast For This Region",
-            detail=f"{REGIONS[code].name} has no weekly series that supports a forecast.",
+            detail=f"{REGIONS[code].name} did not report in most weeks, so there is no forecast.",
         )
 
 
@@ -136,6 +136,7 @@ def _describe(db: Session, code: str, t: int | None = None) -> dict[str, Any]:
     return {
         "region": code,
         "name": spec.name,
+        "basis": spec.basis,
         "population": spec.population,
         "origin": o.origin.isoformat(),
         "current_cases": o.current,
@@ -152,6 +153,7 @@ def _describe(db: Session, code: str, t: int | None = None) -> dict[str, Any]:
         "possible_level": o.possible_level,
         "trend": o.trend,
         "warning": o.warning,
+        "high_chance": _number(o.high_chance, 2),
         "first_week_high": o.first_week_high.isoformat() if o.first_week_high else None,
         "peak_week": o.peak_week.isoformat() if o.peak_week else None,
         "forecast": [
@@ -170,12 +172,35 @@ def _describe(db: Session, code: str, t: int | None = None) -> dict[str, Any]:
     }
 
 
+def _last_season(
+    cases: FloatArray, last: str, carry_over: dict[str, dict[str, float | None]]
+) -> dict[str, Any] | None:
+    """What a region without a forecast reported in the same weeks of its newest full season."""
+    t = (date.fromisoformat(last) - START).days // 7
+    full = np.full(t + 1, np.nan)
+    full[: min(len(cases), t + 1)] = cases[: t + 1]
+    found = rf.last_season(full, t)
+    if found is None:
+        return None
+    lag, seen = found
+    factors = [v for v in carry_over.get(str(lag), {}).values() if v is not None]
+    return {
+        "years_back": lag // 52,
+        "weeks": [
+            {"week_start": _week(t + h), "reported_in": _week(t + h - lag), "cases": float(v)}
+            for h, v in enumerate(seen, start=1)
+        ],
+        "typical_factor": [round(min(factors), 1), round(max(factors), 1)] if factors else None,
+    }
+
+
 @router.get("/outlook")
 def outlook(db: DbDep) -> dict[str, Any]:
     """Current situation, forecast, risk level and warning for every region."""
     evaluation = _stored("evaluation.json")
     quality = _stored("quality.json")
     regions = [_describe(db, code) for code, spec in REGIONS.items() if spec.forecast]
+    last = max(r["origin"] for r in regions)
     others = []
     for code, spec in REGIONS.items():
         if spec.forecast:
@@ -190,24 +215,22 @@ def outlook(db: DbDep) -> dict[str, Any]:
                 "last_reported_cases": float(s.iloc[-1]) if len(s) else None,
                 "weeks_reported": info["weeks_reported"],
                 "weeks_in_run": info["weeks_in_run"],
-                "reason": (
-                    "Too few cases reported for a useful forecast"
-                    if info["weeks_missing"] == 0
-                    else "Reports are missing for most weeks"
-                ),
+                "population": spec.population,
+                "last_season": _last_season(_cases(db, code), last, evaluation["carry_over"]),
             }
         )
-    last = max(r["origin"] for r in regions)
     week_end = date.fromisoformat(last) + timedelta(days=6)
     return {
         "latest_week": last,
         "days_since_week_end": (datetime.now(UTC).date() - week_end).days,
         "interval": rf.INTERVAL,
         "warning_window_weeks": rf.WARNING_WINDOW,
+        "alert_chance": rf.ALERT_CHANCE,
         "level_percentiles": dict(rf.LEVEL_PERCENTILES),
+        "level_minimum": rf.MIN_LIMITS,
         "model": evaluation["models"][evaluation["selected"]],
         "regions": regions,
-        "not_forecast": others,
+        "reference": others,
     }
 
 
@@ -265,7 +288,7 @@ def evaluation(region: str = Query()) -> dict[str, Any]:
     result["region"] = region
     result.update({k: v for k, v in stored["regions"][region].items() if k != "paths"})
     check = OUT_DIR / "host_vector_check.json"
-    result["host_vector"] = _stored(check.name)[region] if check.exists() else None
+    result["host_vector"] = _stored(check.name).get(region) if check.exists() else None
     return result
 
 
