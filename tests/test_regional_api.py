@@ -83,11 +83,20 @@ def test_national_endpoints_stay_national(client) -> None:
 
 def test_outlook(client) -> None:
     body = client.get(f"{BASE}/outlook").json()
-    assert [r["region"] for r in body["regions"]] == ["sindh", "kp", "balochistan"]
-    assert {r["region"] for r in body["not_forecast"]} == {"punjab", "islamabad"}
+    assert [r["region"] for r in body["regions"]] == ["sindh", "kp", "balochistan", "islamabad"]
+    assert [r["basis"] for r in body["regions"]] == ["model", "model", "model", "trial"]
+    (punjab,) = body["reference"]
+    season = punjab["last_season"]
+    assert punjab["region"] == "punjab" and punjab["last_reported_week"] == "2025-03-31"
+    assert season["years_back"] == 2 and len(season["weeks"]) == 12
+    # The counts printed in the bulletins of that season, not estimates
+    reported = client.get("/api/v1/data/cases?region=punjab").json()
+    by_week = {r["week_start"]: r["reported_cases"] for r in reported}
+    assert all(by_week[w["reported_in"]] == w["cases"] for w in season["weeks"])
     for r in body["regions"]:
         assert len(r["forecast"]) == 12
-        assert r["warning"] in {"none", "watch", "warning"}
+        assert r["warning"] in {"none", "watch", "alert", "warning"}
+        assert 0 <= r["high_chance"] <= 1
         for p in r["forecast"]:
             assert p["lower"] <= p["cases"] <= p["upper"]
             assert p["reported"] is None
@@ -125,6 +134,8 @@ def test_series_keeps_unreported_weeks_empty(client) -> None:
 def test_evaluation_and_quality(client) -> None:
     body = client.get(f"{BASE}/evaluation?region=sindh").json()
     assert body["selected"] == "seasonal_growth" and "paths" not in body
+    assert body["candidates"]["chosen_model"] == "seasonal_growth"
+    assert client.get(f"{BASE}/evaluation?region=islamabad").json()["host_vector"] is None
     assert set(body["all"]) == {"1-4", "5-8", "9-12"}
     assert client.get(f"{BASE}/quality").json()["bulletins_read"] >= 209
 
