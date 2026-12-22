@@ -52,7 +52,7 @@ curl https://<api-host>/api/v1/health
 ```
 
 ```json
-{"status": "ok", "database": "connected", "code_version": "3.0.0"}
+{"status": "ok", "database": "connected", "code_version": "4.0.0"}
 ```
 
 ### `GET /risk/current`
@@ -157,18 +157,25 @@ Model, persistence, seasonal-naive and actual values for one back-test origin.
 
 ## Provincial forecast endpoints
 
-Regions are `sindh`, `kp`, `balochistan` (with forecast), `punjab` and `islamabad` (data only).
+Regions are `sindh`, `kp`, `balochistan` (forecast), `islamabad` (trial forecast) and `punjab` (data
+only).
 Method and rules: [regional-forecast.md](../guides/regional-forecast.md).
 
 ### `GET /regional/outlook`
 
-Newest forecast, level and warning of every province, and the reason where there is none.
+Newest forecast, level and warning of every province.
+
+- `regions`: areas with a forecast. `basis` is `model` or `trial`. `warning` is `none`, `watch`,
+  `alert` or `warning`. `high_chance` is the share of past errors that would lift one of the next
+  four weeks to High.
+- `reference`: areas without a forecast (Punjab), with the last reported week and `last_season`, the
+  counts of the same twelve weeks in the newest season that was reported in full.
 
 ### `POST /regional/forecast`
 
 | Field | Type | Default | Meaning |
 | :--- | :--- | :--- | :--- |
-| `region` | string | required | `sindh`, `kp` or `balochistan` |
+| `region` | string | required | `sindh`, `kp`, `balochistan` or `islamabad` |
 | `origin` | date | newest week | Monday; only data up to this week is used |
 | `horizon_weeks` | 1–12 | 12 | Weeks ahead |
 
