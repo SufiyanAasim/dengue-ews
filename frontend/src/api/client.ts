@@ -373,7 +373,7 @@ export interface HealthResponse {
 }
 
 export type Level = "Normal" | "Elevated" | "High" | "Critical";
-export type WarningState = "none" | "watch" | "warning";
+export type WarningState = "none" | "watch" | "alert" | "warning";
 export type RegionCode = "sindh" | "kp" | "balochistan" | "punjab" | "islamabad";
 
 export interface RegionalForecastPoint {
@@ -388,6 +388,8 @@ export interface RegionalForecastPoint {
 export interface RegionOutlook {
   region: RegionCode;
   name: string;
+  /** "trial": the model runs, but expecting no cases was the better guess in the back-test. */
+  basis: "model" | "trial";
   population: number;
   origin: string;
   current_cases: number;
@@ -404,6 +406,8 @@ export interface RegionOutlook {
   possible_level: Level;
   trend: "increasing" | "decreasing" | "stable";
   warning: WarningState;
+  /** Share of past forecast errors that would lift one of the next four weeks to High. */
+  high_chance: number | null;
   first_week_high: string | null;
   peak_week: string | null;
   forecast: RegionalForecastPoint[];
@@ -414,18 +418,28 @@ export interface OutlookResponse {
   days_since_week_end: number;
   interval: number;
   warning_window_weeks: number;
+  alert_chance: number;
   level_percentiles: Record<Exclude<Level, "Normal">, number>;
+  level_minimum: Record<Exclude<Level, "Normal">, number>;
   model: string;
   regions: RegionOutlook[];
-  not_forecast: Array<{
-    region: RegionCode;
-    name: string;
-    last_reported_week: string | null;
-    last_reported_cases: number | null;
-    weeks_reported: number;
-    weeks_in_run: number;
-    reason: string;
-  }>;
+  reference: ReferenceRegion[];
+}
+
+/** A region whose reports have too many gaps for a forecast: its last full season instead. */
+export interface ReferenceRegion {
+  region: RegionCode;
+  name: string;
+  population: number;
+  last_reported_week: string | null;
+  last_reported_cases: number | null;
+  weeks_reported: number;
+  weeks_in_run: number;
+  last_season: {
+    years_back: number;
+    weeks: Array<{ week_start: string; reported_in: string; cases: number }>;
+    typical_factor: [number, number] | null;
+  } | null;
 }
 
 export interface RegionalForecastResponse extends RegionOutlook {
@@ -479,14 +493,19 @@ export interface RegionalEvaluation {
   test: ScoreTable;
   all: ScoreTable;
   outbreak_weeks: Record<string, Omit<ModelScore, "mae_skill" | "log_skill">>;
+  always_zero_mae: Record<HorizonGroup, number>;
   coverage: Record<HorizonGroup, { n: number; coverage: number | null }>;
   warnings: {
     weeks_checked: number;
     warning: Confusion;
-    warning_or_watch: Confusion;
+    alert_or_warning: Confusion;
+    any_signal: Confusion;
     current_level_only: Confusion;
-    from_quiet_weeks: { warning: Confusion; warning_or_watch: Confusion };
-    outbreak_starts: Array<{ week_start: string; lead_weeks: number }>;
+    from_quiet_weeks: Record<"warning" | "alert_or_warning" | "any_signal", Confusion>;
+    outbreak_starts: Array<{
+      week_start: string;
+      lead_weeks: Record<"warning" | "alert_or_warning" | "any_signal", number>;
+    }>;
   };
   warning_history: Array<{
     week_start: string;
@@ -497,6 +516,13 @@ export interface RegionalEvaluation {
     peak_next_4: number | null;
     high_reached: boolean | null;
   }>;
+  candidates: {
+    labels: Record<string, string>;
+    scores: Record<string, Record<"validation" | "test", { log_skill: number; mae_skill: number }>>;
+    chosen_model: string;
+    chosen_alert: number | null;
+    locked_from: string;
+  };
   host_vector: { failed_fits: number; all: ScoreTable } | null;
 }
 

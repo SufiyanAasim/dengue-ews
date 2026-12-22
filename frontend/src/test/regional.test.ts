@@ -7,6 +7,7 @@ import {
   headline,
   nowSentence,
   preparedness,
+  referenceSentences,
   seasonSentence,
   timingSentence,
   weekEnd,
@@ -25,6 +26,7 @@ function region(over: Partial<RegionOutlook> = {}): RegionOutlook {
   return {
     region: "sindh",
     name: "Sindh",
+    basis: "model",
     population: 1,
     origin: "2026-11-16",
     current_cases: 238,
@@ -41,6 +43,7 @@ function region(over: Partial<RegionOutlook> = {}): RegionOutlook {
     possible_level: "High",
     trend: "decreasing",
     warning: "watch",
+    high_chance: 0.3,
     first_week_high: null,
     peak_week: null,
     forecast: [230, 220, 210, 200].map((c, i) => point(i + 1, c)),
@@ -53,10 +56,12 @@ const outlook = (regions: RegionOutlook[]): OutlookResponse => ({
   days_since_week_end: 30,
   interval: 0.8,
   warning_window_weeks: 4,
+  alert_chance: 0.5,
   level_percentiles: { Elevated: 75, High: 90, Critical: 97.5 },
+  level_minimum: { Elevated: 5, High: 10, Critical: 20 },
   model: "m",
   regions,
-  not_forecast: [],
+  reference: [],
 });
 
 describe("regional sentences", () => {
@@ -111,6 +116,43 @@ describe("regional sentences", () => {
       "Cases are still high in Sindh. Watch for Sindh.",
     );
     expect(headline(outlook([region({ warning: "none" })]))).toContain("No outbreak warning");
+  });
+
+  it("explains an alert by the chance of reaching High and ranks it below a warning", () => {
+    const alert = region({ region: "kp", name: "Khyber Pakhtunkhwa", warning: "alert", high_chance: 0.62 });
+    expect(timingSentence(alert)).toContain("within four weeks is about 60%");
+    const trial = region({ region: "islamabad", name: "Islamabad", basis: "trial", warning: "warning" });
+    const o = outlook([trial, region(), alert]);
+    expect(byUrgency(o).map((r) => r.region)).toEqual(["kp", "sindh", "islamabad"]);
+    expect(headline(o)).toContain("Outbreak alert for Khyber Pakhtunkhwa.");
+    const high = region({ ...alert, current_level: "High" });
+    expect(headline(outlook([high]))).toBe("Cases are still high in Khyber Pakhtunkhwa.");
+    expect(preparedness(high).join(" ")).not.toContain("rise");
+  });
+
+  it("calls the last reported season what it is, not a forecast", () => {
+    const text = referenceSentences({
+      region: "punjab",
+      name: "Punjab",
+      population: 1,
+      last_reported_week: "2025-03-31",
+      last_reported_cases: 303,
+      weeks_reported: 50,
+      weeks_in_run: 182,
+      last_season: {
+        years_back: 2,
+        weeks: [
+          { week_start: "2026-11-23", reported_in: "2024-11-25", cases: 1341 },
+          { week_start: "2027-02-08", reported_in: "2025-02-10", cases: 609 },
+        ],
+        typical_factor: [1.8, 3],
+      },
+    }).join(" ");
+    expect(text).toContain("50 of 182 weeks");
+    expect(text).toContain("no level, warning or forecast is given");
+    expect(text).toContain("2024–25");
+    expect(text).toContain("609 to 1,341");
+    expect(text).toContain("This is no forecast");
   });
 
   it("suggests extra preparation only when there is a signal", () => {

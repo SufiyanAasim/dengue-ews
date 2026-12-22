@@ -1,7 +1,7 @@
 /**
  * Sentences and labels for the provincial forecasts. Every figure comes from the API response.
  */
-import type { Level, OutlookResponse, RegionOutlook, WarningState } from "../api/client";
+import type { Level, OutlookResponse, ReferenceRegion, RegionOutlook, WarningState } from "../api/client";
 import { formatCases, formatWeek } from "./situation";
 
 export const LEVELS: Level[] = ["Normal", "Elevated", "High", "Critical"];
@@ -16,12 +16,14 @@ export const LEVEL_COLOR: Record<Level, string> = {
 export const WARNING_LABEL: Record<WarningState, string> = {
   none: "No warning",
   watch: "Watch",
+  alert: "Alert",
   warning: "Warning",
 };
 
 export const WARNING_COLOR: Record<WarningState, string> = {
   none: "var(--positive-solid)",
   watch: "var(--warning-solid)",
+  alert: "var(--level-high)",
   warning: "var(--critical-solid)",
 };
 
@@ -77,6 +79,10 @@ export function timingSentence(r: RegionOutlook): string {
           r.first_week_high,
         )}${end}.`;
   }
+  if (r.warning === "alert")
+    return `The expected path stays below the High level (${formatCases(
+      r.limits.High,
+    )} cases a week), but going by past errors the chance of a week at that level within four weeks is about ${chanceText(r)}.`;
   if (r.warning === "watch")
     return `The expected path stays below the High level (${formatCases(
       r.limits.High,
@@ -86,9 +92,16 @@ export function timingSentence(r: RegionOutlook): string {
   } weeks.`;
 }
 
+/** Chance of reaching High, rounded to 5% because it rests on a limited number of past errors. */
+export function chanceText(r: RegionOutlook): string {
+  return r.high_chance === null ? "unknown" : `${Math.round(r.high_chance * 20) * 5}%`;
+}
+
+const isHigh = (r: RegionOutlook) => r.current_level === "High" || r.current_level === "Critical";
+
 export function preparedness(r: RegionOutlook): string[] {
   const steps = stepsFor(r);
-  if (r.warning !== "warning" && (r.current_level === "High" || r.current_level === "Critical"))
+  if (r.warning !== "warning" && isHigh(r))
     steps.unshift("Reported cases are still high. Keep current measures in place until new bulletins confirm the expected fall.");
   return steps;
 }
@@ -100,6 +113,17 @@ function stepsFor(r: RegionOutlook): string[] {
       "Mosquito-control teams can be directed to the districts with the most recent cases.",
       "Compare each new bulletin with the forecast range; cases above it mean the situation is worse than expected.",
     ];
+  if (r.warning === "alert" && isHigh(r))
+    return [
+      "Plan for the High level to last: past errors make another week at that level about as likely as not.",
+      "Direct mosquito control to the districts with the most recent cases.",
+    ];
+  if (r.warning === "alert")
+    return [
+      `Prepare for more cases in ${r.name}: confirm that extra staff, beds and test kits can be made available within four weeks.`,
+      "Check mosquito breeding sites in the districts with the most recent cases.",
+      "Follow the next bulletins closely: a week above the forecast would confirm the rise.",
+    ];
   if (r.warning === "watch")
     return [
       "Follow the next bulletins closely: a week above the forecast range would be an early sign of a rise.",
@@ -110,9 +134,10 @@ function stepsFor(r: RegionOutlook): string[] {
 
 /** Regions ordered by how much attention they need. */
 export function byUrgency(outlook: OutlookResponse): RegionOutlook[] {
-  const rank: Record<WarningState, number> = { warning: 2, watch: 1, none: 0 };
+  const rank: Record<WarningState, number> = { warning: 3, alert: 2, watch: 1, none: 0 };
   return [...outlook.regions].sort(
     (a, b) =>
+      Number(a.basis === "trial") - Number(b.basis === "trial") ||
       rank[b.warning] - rank[a.warning] ||
       LEVELS.indexOf(b.current_level) - LEVELS.indexOf(a.current_level) ||
       b.current_cases - a.current_cases,
@@ -125,12 +150,44 @@ export function headline(outlook: OutlookResponse): string {
     names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
   const parts = [];
   const high = outlook.regions
-    .filter((r) => r.warning !== "warning" && (r.current_level === "High" || r.current_level === "Critical"))
+    .filter((r) => r.warning !== "warning" && isHigh(r))
     .map((r) => r.name);
   const warned = named("warning");
+  // A province that is already High is named above; "alert" would sound like a new outbreak.
+  const alerted = named("alert").filter((name) => !high.includes(name));
   const watched = named("watch");
   if (warned.length) parts.push(`Outbreak warning for ${join(warned)}.`);
   if (high.length) parts.push(`Cases are still high in ${join(high)}.`);
+  if (alerted.length) parts.push(`Outbreak alert for ${join(alerted)}.`);
   if (watched.length) parts.push(`Watch for ${join(watched)}.`);
   return parts.length ? parts.join(" ") : "No outbreak warning for any forecast province.";
+}
+
+/** "2024–25" or "2025": the calendar years in which a run of weeks was reported. */
+export function seasonLabel(weeks: Array<{ reported_in: string }>): string {
+  const first = weeks[0].reported_in.slice(0, 4);
+  const last = weeks[weeks.length - 1].reported_in.slice(0, 4);
+  return first === last ? first : `${first}–${last.slice(2)}`;
+}
+
+export function referenceSentences(r: ReferenceRegion): string[] {
+  const out = [
+    `${r.name} has a figure in only ${r.weeks_reported} of ${r.weeks_in_run} weeks since May 2023${
+      r.last_reported_week && r.last_reported_cases !== null
+        ? `, the last one for the week of ${formatWeek(r.last_reported_week)} (${formatCases(r.last_reported_cases)} suspected cases)`
+        : ""
+    }. Its present situation is not known, so no level, warning or forecast is given.`,
+  ];
+  if (r.last_season) {
+    const { weeks, typical_factor: f } = r.last_season;
+    const counts = weeks.map((w) => w.cases);
+    out.push(
+      `In the same twelve weeks of ${seasonLabel(weeks)}, the last season it reported in full, it had ${formatCases(
+        Math.min(...counts),
+      )} to ${formatCases(Math.max(...counts))} cases a week.${
+        f ? ` This is no forecast: in the other provinces, counts that many years apart typically differ by a factor of ${f[0]} to ${f[1]}.` : ""
+      }`,
+    );
+  }
+  return out;
 }
