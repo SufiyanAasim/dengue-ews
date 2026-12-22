@@ -80,7 +80,10 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
         );
       }
 
-      if (WAKE_RETRY_STATUSES.has(res.status) && Date.now() - started < MAX_WAKE_WAIT_MS) {
+      // A 504 in our own error format comes from an API that is awake: the calculation took too long.
+      const ownTimeout =
+        res.status === 504 && (res.headers.get("content-type") ?? "").includes("application/problem+json");
+      if (!ownTimeout && WAKE_RETRY_STATUSES.has(res.status) && Date.now() - started < MAX_WAKE_WAIT_MS) {
         await sleep(Math.min(2000 * attempt, 8000));
         continue;
       }
