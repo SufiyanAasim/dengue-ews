@@ -16,10 +16,13 @@ test.describe("Dengue EWS real-stack dashboard", () => {
     await expect(page.getByRole("heading", { level: 1, name: /Dengue situation/i })).toBeVisible();
     await expect(page.getByTestId("bulletin-notice")).toContainText("suspected cases");
     const provinces = page.getByTestId("province-table").locator("tbody tr");
-    await expect(provinces).toHaveCount(outlook.regions.length + outlook.not_forecast.length);
+    await expect(provinces).toHaveCount(outlook.regions.length + outlook.reference.length);
     for (const r of outlook.regions)
       await expect(provinces.filter({ hasText: r.name })).toContainText(n(r.current_cases));
-    await expect(provinces.filter({ hasText: "Punjab" })).toContainText("No forecast");
+    await provinces.filter({ hasText: "Punjab" }).getByRole("button").click();
+    await expect(page.getByTestId("reference-table").locator("tbody tr")).toHaveCount(12);
+    await page.getByTestId("province-table").getByRole("button", { name: "Islamabad" }).click();
+    await expect(page.getByTestId("trial-note")).toBeVisible();
     await page.getByTestId("province-table").getByRole("button", { name: kp.name }).click();
     await expect(page.getByTestId("stat-last-week")).toContainText(n(kp.current_cases));
     await expect(page.getByTestId("situation-summary")).toContainText(`${kp.name} reported`);
@@ -59,6 +62,19 @@ test.describe("Dengue EWS real-stack dashboard", () => {
     await page.waitForTimeout(600);
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "04_forecast.png"), fullPage: true });
 
+    // Islamabad runs as a trial; Punjab shows its last reported season instead of a forecast.
+    await page.getByRole("radio", { name: "Islamabad" }).click();
+    await expect(page.getByTestId("trial-note")).toBeVisible();
+    await expect(page.getByTestId("forecast-table").locator("tbody tr").first()).toBeVisible();
+    await page.getByRole("radio", { name: "Punjab" }).click();
+    const season = outlook.reference[0].last_season.weeks;
+    await expect(page.getByTestId("reference-table").locator("tbody tr").first()).toContainText(n(season[0].cases));
+    await expect(page.getByRole("button", { name: "Run forecast" })).toHaveCount(0);
+    await page.waitForTimeout(400);
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, "23_punjab.png"), fullPage: true });
+    await page.getByRole("radio", { name: kp.name }).click();
+    await page.getByLabel("Start week (data up to)").selectOption(past.origin);
+
     // A rejected request is shown as an alert instead of failing silently.
     const bad = await request.post(`${API}/regional/forecast`, { data: { ...past, origin: "1999-01-04" } });
     expect(bad.status()).toBe(422);
@@ -81,17 +97,17 @@ test.describe("Dengue EWS real-stack dashboard", () => {
     await page.waitForTimeout(500);
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "19_risk_map.png"), fullPage: true });
     await page.getByTestId("province-map").getByRole("button", { name: /Punjab/ }).press("Enter");
-    await expect(page.getByTestId("map-detail")).toContainText("No level or forecast is given");
+    await expect(page.getByTestId("map-detail")).toContainText("no level, warning or forecast is given");
     await page.getByRole("radio", { name: "Sindh" }).click();
     await expect(page.getByTestId("karachi-note")).toContainText("far too few");
 
-    // 5. Early Warnings: one card per province and two rows each in the track record.
+    // 5. Early Warnings: one card per province and three rows each in the track record.
     await nav.getByRole("link", { name: "Early Warnings" }).click();
     for (const r of outlook.regions) {
-      const label = { none: "No warning", watch: "Watch", warning: "Warning" }[r.warning as "none"];
+      const label = { none: "No warning", watch: "Watch", alert: "Alert", warning: "Warning" }[r.warning as "none"];
       await expect(page.getByTestId(`warning-${r.region}`)).toContainText(label);
     }
-    await expect(page.getByTestId("warning-track-record").locator("tbody tr")).toHaveCount(outlook.regions.length * 2);
+    await expect(page.getByTestId("warning-track-record").locator("tbody tr")).toHaveCount(outlook.regions.length * 3);
     await page.waitForTimeout(500);
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "18_warnings.png"), fullPage: true });
 

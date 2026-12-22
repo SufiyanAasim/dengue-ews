@@ -1,19 +1,19 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import type { CaseRow, Level, OutlookResponse, RegionCode, RegionalForecastPoint, WarningState } from "../api/client";
-import { LEVEL_COLOR, WARNING_COLOR, WARNING_LABEL, weekEnd } from "../lib/regional";
-import { formatWeek } from "../lib/situation";
+import type { CaseRow, Level, OutlookResponse, ReferenceRegion, RegionCode, RegionalForecastPoint, WarningState } from "../api/client";
+import { LEVEL_COLOR, WARNING_COLOR, WARNING_LABEL, referenceSentences, seasonLabel, weekEnd } from "../lib/regional";
+import { formatCases, formatWeek } from "../lib/situation";
 import type { PredictedPoint } from "./ForecastChart";
 
 export const FORECAST_REGIONS: Array<{ code: RegionCode; name: string }> = [
   { code: "sindh", name: "Sindh" },
   { code: "kp", name: "Khyber Pakhtunkhwa" },
   { code: "balochistan", name: "Balochistan" },
+  { code: "islamabad", name: "Islamabad" },
 ];
 export const ALL_REGIONS: Array<{ code: RegionCode; name: string }> = [
   ...FORECAST_REGIONS,
   { code: "punjab", name: "Punjab" },
-  { code: "islamabad", name: "Islamabad" },
 ];
 
 /** Region from the address, or the given default when it is missing or not one of `options`. */
@@ -72,13 +72,64 @@ export function Figures({ items }: { items: Array<{ label: string; value: ReactN
   return (
     <section aria-label="Key figures" className="grid grid-cols-2 divide-hair border-y border-hair sm:divide-x lg:grid-cols-4">
       {items.map((f) => (
-        <div key={f.label} className="min-w-0 px-4 py-3 first:pl-0" data-testid={f.testId}>
+        <div key={f.label} className="min-w-0 px-4 py-3 first:pl-0 max-lg:odd:pl-0" data-testid={f.testId}>
           <div className="text-[12px] font-medium text-ink-muted">{f.label}</div>
           <div className="mt-1 text-[1.35rem] font-semibold leading-tight text-ink tabular-nums">{f.value}</div>
           {f.note && <div className="mt-0.5 text-[12px] text-ink-soft">{f.note}</div>}
         </div>
       ))}
     </section>
+  );
+}
+
+/** Shown wherever a trial forecast appears. */
+export function TrialNote({ name }: { name: string }) {
+  return (
+    <p className="callout callout-warning max-w-4xl text-[13px] leading-relaxed" data-testid="trial-note">
+      <strong>Trial forecast.</strong> {name} reports very few cases, most weeks none. When past weeks were replayed,
+      simply expecting no cases was closer than this forecast. Rely on the reported counts.
+    </p>
+  );
+}
+
+/** A region without a forecast: what is known, and its last full season in the same weeks. */
+export function ReferenceDetail({ r }: { r: ReferenceRegion }) {
+  const season = r.last_season;
+  return (
+    <div className="space-y-4" data-testid={`reference-${r.region}`}>
+      <div className="max-w-3xl space-y-2 text-[15px] leading-relaxed text-ink">
+        {referenceSentences(r).map((s) => (
+          <p key={s}>{s}</p>
+        ))}
+      </div>
+      {season && (
+        <div className="w-fit max-w-full overflow-x-auto rounded-lg border border-hair">
+          <table className="data-table tabular-nums" data-testid="reference-table">
+            <thead>
+              <tr>
+                <th>Coming week</th>
+                <th>Same week in {seasonLabel(season.weeks)}</th>
+                <th className="text-right">Suspected cases reported then</th>
+              </tr>
+            </thead>
+            <tbody>
+              {season.weeks.map((w) => (
+                <tr key={w.week_start}>
+                  <td>{formatWeek(w.week_start)}</td>
+                  <td>{formatWeek(w.reported_in)}</td>
+                  <td className="text-right font-medium text-ink">{formatCases(w.cases)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      <p className="text-[13px]">
+        <Link to={`/trends?region=${r.region}`} className="text-telemetry underline-offset-2 hover:underline">
+          All reported weeks of {r.name}
+        </Link>
+      </p>
+    </div>
   );
 }
 

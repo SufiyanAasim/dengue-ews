@@ -8,7 +8,10 @@ import {
   BulletinNotice,
   Figures,
   LevelTag,
+  ALL_REGIONS,
+  ReferenceDetail,
   RegionTabs,
+  TrialNote,
   WarningTag,
   toCaseRows,
   toPredicted,
@@ -37,10 +40,10 @@ export function OverviewPage({ dark }: { dark: boolean }) {
   if (outlook.error) return <ErrorState error={outlook.error} onRetry={outlook.reload} />;
   const data = outlook.data;
   const r = data?.regions.find((x) => x.region === code);
-  if (!data || !r) return <EmptyState message="No regional data loaded yet." />;
+  const ref = data?.reference.find((x) => x.region === code);
+  if (!data || (!r && !ref)) return <EmptyState message="No regional data loaded yet." />;
 
-  const next4 = r.forecast.slice(0, 4);
-  const season = seasonSentence(r);
+  const next4 = r?.forecast.slice(0, 4) ?? [];
 
   return (
     <div className="space-y-8">
@@ -51,7 +54,7 @@ export function OverviewPage({ dark }: { dark: boolean }) {
             Weekly suspected cases by province, with forecasts for the next 12 weeks
           </p>
         </div>
-        <Link to={`/predictions?region=${r.region}`} className="btn">
+        <Link to={`/predictions?region=${code}`} className="btn">
           Explore predictions <ArrowRight aria-hidden="true" className="btn-trail h-3.5 w-3.5" />
         </Link>
       </header>
@@ -78,15 +81,16 @@ export function OverviewPage({ dark }: { dark: boolean }) {
             </thead>
             <tbody>
               {byUrgency(data).map((x) => (
-                <tr key={x.region} aria-current={x.region === r.region ? "true" : undefined}>
+                <tr key={x.region} aria-current={x.region === code ? "true" : undefined}>
                   <td>
                     <button
                       type="button"
                       onClick={() => setChosen(x.region)}
-                      className={`text-left underline-offset-2 hover:underline ${x.region === r.region ? "font-semibold text-ink" : "text-telemetry"}`}
+                      className={`text-left underline-offset-2 hover:underline ${x.region === code ? "font-semibold text-ink" : "text-telemetry"}`}
                     >
                       {x.name}
                     </button>
+                    {x.basis === "trial" && <span className="ml-2 text-[11.5px] text-ink-muted">trial forecast</span>}
                   </td>
                   <td className="text-right font-medium text-ink">{formatCases(x.current_cases)}</td>
                   <td className="text-right">{x.previous_cases === null ? "—" : formatCases(x.previous_cases)}</td>
@@ -100,15 +104,23 @@ export function OverviewPage({ dark }: { dark: boolean }) {
                   </td>
                 </tr>
               ))}
-              {data.not_forecast.map((x) => (
-                <tr key={x.region} className="text-ink-muted">
-                  <td>{x.name}</td>
-                  <td className="text-right">
-                    {x.last_reported_week === data.latest_week && x.last_reported_cases !== null
-                      ? formatCases(x.last_reported_cases)
-                      : "not reported"}
+              {data.reference.map((x) => (
+                <tr key={x.region} aria-current={x.region === code ? "true" : undefined}>
+                  <td>
+                    <button
+                      type="button"
+                      onClick={() => setChosen(x.region)}
+                      className={`text-left underline-offset-2 hover:underline ${x.region === code ? "font-semibold text-ink" : "text-telemetry"}`}
+                    >
+                      {x.name}
+                    </button>
                   </td>
-                  <td colSpan={5}>No forecast: {x.reason.charAt(0).toLowerCase() + x.reason.slice(1)}</td>
+                  <td className="text-right text-ink-muted">not reported</td>
+                  <td colSpan={5} className="text-ink-muted">
+                    {x.last_reported_week && x.last_reported_cases !== null
+                      ? `Last figure: ${formatCases(x.last_reported_cases)}, week of ${formatWeek(x.last_reported_week)}. No level or forecast.`
+                      : "No level or forecast."}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -118,19 +130,27 @@ export function OverviewPage({ dark }: { dark: boolean }) {
 
       <Section
         id="detail"
-        title={r.name}
-        actions={<RegionTabs value={r.region} onChange={setChosen} />}
+        title={(r ?? ref)!.name}
+        actions={<RegionTabs value={(r ?? ref)!.region} onChange={setChosen} options={ALL_REGIONS} />}
       >
+        {ref && <ReferenceDetail r={ref} />}
+        {r && (
+        <>
+        {r.basis === "trial" && <TrialNote name={r.name} />}
         <div className="max-w-3xl space-y-2 text-[15px] leading-relaxed text-ink" data-testid="situation-summary">
           <p>
-            {nowSentence(r)} {season}
+            {nowSentence(r)} {seasonSentence(r)}
           </p>
           <p>
             {forecastSentence(r)} {timingSentence(r)}
           </p>
         </div>
+        </>
+        )}
       </Section>
 
+      {r && (
+      <>
       <Figures
         items={[
           {
@@ -194,6 +214,8 @@ export function OverviewPage({ dark }: { dark: boolean }) {
           </Link>
         </p>
       </Section>
+      </>
+      )}
     </div>
   );
 }

@@ -95,7 +95,7 @@ export function ValidationPage() {
       <Section
         id="choice"
         title="Choosing the model"
-        description={`Average improvement over “no change” in log error, all three provinces, forecasts made and checked before ${formatWeek(e.test_start)}.`}
+        description={`Average improvement over “no change” in log error, Sindh, Khyber Pakhtunkhwa and Balochistan together, forecasts made and checked before ${formatWeek(e.test_start)}.`}
       >
         <div className="w-fit max-w-full overflow-x-auto rounded-lg border border-hair">
           <table className="data-table tabular-nums" data-testid="model-choice">
@@ -114,6 +114,47 @@ export function ValidationPage() {
         </div>
         <p className="max-w-3xl text-[13px] text-ink-soft">
           Past weather gives practically the same result, so the simpler model is used.
+        </p>
+      </Section>
+
+      <Section
+        id="changes"
+        title="Changes that were tried"
+        description="Forecasts have been too low in outbreaks, so seven versions were compared. A change had to gain at least one point in log error on the earlier weeks, in two of three provinces, without a larger error in cases."
+      >
+        <div className="w-fit max-w-full overflow-x-auto rounded-lg border border-hair">
+          <table className="data-table tabular-nums" data-testid="candidate-table">
+            <thead>
+              <tr>
+                <th>Version</th>
+                <th className="text-right">Log skill, earlier weeks</th>
+                <th className="text-right">MAE skill, earlier weeks</th>
+                <th className="text-right">Log skill, test season</th>
+              </tr>
+            </thead>
+            <tbody>
+              {Object.entries(e.candidates.labels).map(([m, label]) => {
+                const s = e.candidates.scores[m];
+                return (
+                  <tr key={m}>
+                    <td className="text-ink">
+                      {label}
+                      {m === e.candidates.chosen_model && (
+                        <span className="ml-2 text-[11px] font-semibold text-positive">used</span>
+                      )}
+                    </td>
+                    <td className="text-right">{(s.validation.log_skill * 100).toFixed(1)}%</td>
+                    <td className="text-right">{(s.validation.mae_skill * 100).toFixed(1)}%</td>
+                    <td className="text-right">{(s.test.log_skill * 100).toFixed(1)}%</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p className="max-w-3xl text-[13px] text-ink-soft">
+          No change passed, so the model stayed as it was. The test-season column played no part in the choice. The
+          “alert” signal was chosen the same way.
         </p>
       </Section>
 

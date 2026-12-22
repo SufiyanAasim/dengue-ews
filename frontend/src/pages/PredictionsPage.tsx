@@ -7,10 +7,12 @@ import { OriginSelect } from "../components/OriginSelect";
 import { Section } from "../components/Provenance";
 import {
   BulletinNotice,
-  FORECAST_REGIONS,
+  ALL_REGIONS,
   Figures,
   LevelTag,
+  ReferenceDetail,
   RegionTabs,
+  TrialNote,
   WarningTag,
   regionFrom,
   toCaseRows,
@@ -22,11 +24,13 @@ import { forecastSentence, nowSentence, timingSentence } from "../lib/regional";
 import { formatCases, formatWeek } from "../lib/situation";
 
 const HORIZONS = [1, 4, 8, 12];
+/** Errors below 10 cases keep one decimal, or the columns would look equal. */
+const caseError = (v: number) => (v < 10 ? v.toFixed(1) : formatCases(v));
 const GROUPS = ["1-4", "5-8", "9-12"] as const;
 
 export function PredictionsPage({ dark }: { dark: boolean }) {
   const [params, setParams] = useSearchParams();
-  const region = regionFrom(params.get("region"), FORECAST_REGIONS);
+  const region = regionFrom(params.get("region"), ALL_REGIONS);
   const [origin, setOrigin] = useState("");
   const [horizon, setHorizon] = useState(12);
   const [run, setRun] = useState<{ key: string; result: RegionalForecastResponse } | null>(null);
@@ -35,7 +39,7 @@ export function PredictionsPage({ dark }: { dark: boolean }) {
 
   const outlook = useApiQuery(() => api.getOutlook(), []);
   const series = useApiQuery(() => api.getSeries(region), [region]);
-  const evaluation = useApiQuery(() => api.getEvaluation(region), [region]);
+  const evaluation = useApiQuery(() => (region === "punjab" ? Promise.resolve(null) : api.getEvaluation(region)), [region]);
 
   const latest = outlook.data?.regions.find((r) => r.region === region);
   const start = origin || latest?.origin || "";
@@ -60,6 +64,34 @@ export function PredictionsPage({ dark }: { dark: boolean }) {
 
   if (outlook.loading || series.loading) return <LoadingState label="Loading forecasts…" />;
   for (const q of [outlook, series]) if (q.error) return <ErrorState error={q.error} onRetry={q.reload} />;
+  const reference = outlook.data?.reference.find((r) => r.region === region);
+  const tabs = (
+    <RegionTabs
+      value={region}
+      options={ALL_REGIONS}
+      onChange={(c) => {
+        setParams({ region: c }, { replace: true });
+        setOrigin("");
+        setError(null);
+      }}
+    />
+  );
+  if (outlook.data && reference)
+    return (
+      <div className="space-y-8">
+        <header>
+          <h1 className="text-[1.5rem] font-semibold tracking-tight text-ink">Predictions</h1>
+          <p className="mt-1 max-w-3xl text-[13px] leading-relaxed text-ink-soft">
+            There is no forecast for {reference.name}. This is what its reports can support.
+          </p>
+        </header>
+        <BulletinNotice outlook={outlook.data} />
+        {tabs}
+        <Section id="reference" title={`${reference.name}: the same weeks in its last reported season`}>
+          <ReferenceDetail r={reference} />
+        </Section>
+      </div>
+    );
   if (!outlook.data || !series.data || !latest) return <EmptyState message="No regional data loaded yet." />;
 
   const weeks = evaluation.data ? series.data.weeks.filter((w) => w >= evaluation.data!.first_origin).reverse() : [latest.origin];
@@ -81,14 +113,7 @@ export function PredictionsPage({ dark }: { dark: boolean }) {
       <BulletinNotice outlook={outlook.data} />
 
       <section aria-label="Forecast settings" className="space-y-4 rounded-lg border border-hair p-4">
-        <RegionTabs
-          value={region}
-          onChange={(c) => {
-            setParams({ region: c }, { replace: true });
-            setOrigin("");
-            setError(null);
-          }}
-        />
+        {tabs}
         <div className="grid items-end gap-4 sm:grid-cols-3">
           <OriginSelect weeks={weeks} value={start} onChange={setOrigin} label="Start week (data up to)" />
           <label className="block space-y-1 text-xs">
@@ -118,6 +143,7 @@ export function PredictionsPage({ dark }: { dark: boolean }) {
         )}
       </section>
 
+      {latest.basis === "trial" && <TrialNote name={latest.name} />}
       {error && <ErrorState error={error} onRetry={runForecast} />}
       {!shown && !error && (
         <EmptyState message={`Press “Run forecast” to fit the model on the weeks up to ${formatWeek(start)}.`} />
@@ -230,6 +256,7 @@ export function PredictionsPage({ dark }: { dark: boolean }) {
                   <th className="text-right">This forecast</th>
                   <th className="text-right">No change</th>
                   <th className="text-right">Same week last year</th>
+                  {latest.basis === "trial" && <th className="text-right">Expecting no cases</th>}
                   <th className="text-right">Weeks inside the range</th>
                 </tr>
               </thead>
@@ -237,9 +264,12 @@ export function PredictionsPage({ dark }: { dark: boolean }) {
                 {GROUPS.map((g) => (
                   <tr key={g}>
                     <td>{g.replace("-", "–")}</td>
-                    <td className="text-right">{formatCases(scores[g].seasonal_growth.mae)}</td>
-                    <td className="text-right">{formatCases(scores[g].persistence.mae)}</td>
-                    <td className="text-right">{formatCases(scores[g].seasonal_naive.mae)}</td>
+                    <td className="text-right">{caseError(scores[g].seasonal_growth.mae)}</td>
+                    <td className="text-right">{caseError(scores[g].persistence.mae)}</td>
+                    <td className="text-right">{caseError(scores[g].seasonal_naive.mae)}</td>
+                    {latest.basis === "trial" && (
+                      <td className="text-right">{caseError(evaluation.data!.always_zero_mae[g])}</td>
+                    )}
                     <td className="text-right">
                       {evaluation.data!.coverage[g].coverage === null
                         ? "—"

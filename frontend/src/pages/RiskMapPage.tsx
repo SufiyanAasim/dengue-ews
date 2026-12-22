@@ -3,10 +3,10 @@ import { Link } from "react-router-dom";
 import { api, type RegionCode } from "../api/client";
 import { DistrictMap, ProvinceMap, type AreaFill } from "../components/PakistanMap";
 import { Section } from "../components/Provenance";
-import { BulletinNotice, LevelTag, RegionTabs, WarningTag } from "../components/Regional";
+import { BulletinNotice, LevelTag, RegionTabs, TrialNote, WarningTag } from "../components/Regional";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateViews";
 import { useApiQuery } from "../hooks/useApi";
-import { LEVELS, LEVEL_COLOR, forecastSentence, nowSentence } from "../lib/regional";
+import { LEVELS, LEVEL_COLOR, forecastSentence, nowSentence, referenceSentences } from "../lib/regional";
 import { formatCases, formatWeek } from "../lib/situation";
 
 const DISTRICT_REGIONS: Array<{ code: RegionCode; name: string }> = [
@@ -49,13 +49,13 @@ export function RiskMapPage() {
       r.region,
       { fill: LEVEL_COLOR[r.current_level], label: `${r.current_level}, ${formatCases(r.current_cases)} suspected cases` },
     ]),
-    ...data.not_forecast.map((r) => [
+    ...data.reference.map((r) => [
       r.region,
-      { fill: "var(--text-muted)", opacity: 0.3, label: "no level; reports are too few or missing" },
+      { fill: "var(--text-muted)", opacity: 0.3, label: "no level; most weeks are not reported" },
     ]),
   ]);
   const region = data.regions.find((r) => r.region === selected);
-  const other = data.not_forecast.find((r) => r.region === selected);
+  const other = data.reference.find((r) => r.region === selected);
   const d = districts.data;
   const shaded = d ? districtFills(d.districts) : null;
 
@@ -96,6 +96,7 @@ export function RiskMapPage() {
               </div>
               <p className="text-[13.5px] leading-relaxed text-ink">{nowSentence(region)}</p>
               <p className="text-[13.5px] leading-relaxed text-ink">{forecastSentence(region)}</p>
+              {region.basis === "trial" && <TrialNote name={region.name} />}
               <Link to={`/predictions?region=${region.region}`} className="text-[13px] text-telemetry underline-offset-2 hover:underline">
                 Forecast for {region.name}
               </Link>
@@ -104,11 +105,14 @@ export function RiskMapPage() {
           {other && (
             <>
               <h2 className="text-[17px] font-semibold text-ink">{other.name}</h2>
-              <p className="text-[13.5px] leading-relaxed text-ink">
-                {other.reason}: {other.weeks_reported} of {other.weeks_in_run} weeks since May 2023 have a figure
-                {other.last_reported_week && `, the last one for the week of ${formatWeek(other.last_reported_week)}`}. No
-                level or forecast is given.
-              </p>
+              {referenceSentences(other).map((s) => (
+                <p key={s} className="text-[13.5px] leading-relaxed text-ink">
+                  {s}
+                </p>
+              ))}
+              <Link to={`/predictions?region=${other.region}`} className="text-[13px] text-telemetry underline-offset-2 hover:underline">
+                Same weeks in the last reported season
+              </Link>
             </>
           )}
           <p className="text-[12.5px] text-ink-soft">

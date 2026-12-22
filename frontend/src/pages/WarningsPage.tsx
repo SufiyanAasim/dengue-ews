@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { api, type Confusion, type RegionOutlook } from "../api/client";
 import { Section } from "../components/Provenance";
-import { BulletinNotice, FORECAST_REGIONS, LevelTag, WarningTag } from "../components/Regional";
+import { BulletinNotice, FORECAST_REGIONS, LevelTag, TrialNote, WarningTag } from "../components/Regional";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateViews";
 import { useApiQuery } from "../hooks/useApi";
 import {
@@ -11,6 +11,7 @@ import {
   forecastSentence,
   headline,
   preparedness,
+  referenceSentences,
   timingSentence,
   withChange,
 } from "../lib/regional";
@@ -20,8 +21,8 @@ const pct = (v: number | null) => (v === null ? "—" : `${Math.round(v * 100)}%
 
 function reliabilityText(name: string, c: Confusion): string {
   const made = c.hits + c.false_alarms;
-  return `In the back-test, ${c.hits} of ${made} weeks with a warning or watch for ${name} were followed by a High week within four weeks. ${
-    c.misses === 0 ? "No High week came without a signal" : `${c.misses} weeks before a High week had no signal`
+  return `In the back-test, ${c.hits} of ${made} weeks with an alert or warning for ${name} were followed by a High week within four weeks. ${
+    c.misses === 0 ? "No High week came without one" : `${c.misses} weeks before a High week had at most a watch`
   }.`;
 }
 
@@ -56,6 +57,11 @@ function WarningCard({ r, record }: { r: RegionOutlook; record: Confusion | unde
           Level now: <LevelTag level={r.current_level} />
         </span>
       </div>
+      {r.basis === "trial" && (
+        <div className="mt-3">
+          <TrialNote name={r.name} />
+        </div>
+      )}
       <dl className="mt-3 max-w-4xl text-[13.5px] leading-relaxed">
         {rows.map(([k, v]) => (
           <div key={k} className="grid gap-x-3 border-t border-hair py-2 sm:grid-cols-[9.5rem_1fr]">
@@ -104,7 +110,17 @@ export function WarningsPage() {
 
       <div className="space-y-4">
         {byUrgency(data).map((r) => (
-          <WarningCard key={r.region} r={r} record={record(r.region)?.warning_or_watch} />
+          <WarningCard key={r.region} r={r} record={record(r.region)?.alert_or_warning} />
+        ))}
+        {data.reference.map((r) => (
+          <article key={r.region} className="rounded-lg border border-hair border-l-4 p-5" data-testid={`warning-${r.region}`}>
+            <h2 className="text-[16px] font-semibold text-ink">{r.name}</h2>
+            <div className="mt-2 max-w-4xl space-y-1.5 text-[13.5px] leading-relaxed text-ink">
+              {referenceSentences(r).map((s) => (
+                <p key={s}>{s}</p>
+              ))}
+            </div>
+          </article>
         ))}
       </div>
 
@@ -135,7 +151,7 @@ export function WarningsPage() {
                   <td>
                     {l === "Normal"
                       ? "Below the Elevated limit"
-                      : `Higher than ${data.level_percentiles[l]}% of all weeks so far`}
+                      : `Higher than ${data.level_percentiles[l]}% of all weeks so far, and at least ${data.level_minimum[l]} cases`}
                   </td>
                   {data.regions.map((r) => (
                     <td key={r.region} className="text-right">
@@ -153,10 +169,14 @@ export function WarningsPage() {
             {data.warning_window_weeks} weeks.
           </li>
           <li>
+            <strong>Alert</strong>: the expected number stays below it, but going by the errors of past forecasts the
+            chance of reaching it is at least {Math.round(data.alert_chance * 100)}%.
+          </li>
+          <li>
             <strong>Watch</strong>: only the upper end of the forecast range reaches it.
           </li>
           <li>
-            <strong>No warning</strong>: neither does.
+            <strong>No warning</strong>: none of these.
           </li>
         </ul>
       </Section>
@@ -179,9 +199,9 @@ export function WarningsPage() {
                     <th>Province</th>
                     <th>Signal</th>
                     <th className="text-right">Weeks given</th>
-                    <th className="text-right">Followed by a High week</th>
-                    <th className="text-right">Weeks before a High week that had the signal</th>
-                    <th className="text-right">False alarms among quiet weeks</th>
+                    <th className="text-right">Right</th>
+                    <th className="text-right">High weeks caught</th>
+                    <th className="text-right">False alarm rate</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -190,12 +210,13 @@ export function WarningsPage() {
                     return (
                       [
                         ["Warning", e.warnings.warning],
-                        ["Warning or watch", e.warnings.warning_or_watch],
+                        ["Alert or warning", e.warnings.alert_or_warning],
+                        ["Any signal", e.warnings.any_signal],
                       ] as Array<[string, Confusion]>
                     ).map(([label, c]) => (
                       <tr key={`${e.region}-${label}`}>
-                        <td>{name}</td>
-                        <td>{label}</td>
+                        <td className="whitespace-nowrap">{name}</td>
+                        <td className="whitespace-nowrap">{label}</td>
                         <td className="text-right">{c.hits + c.false_alarms}</td>
                         <td className="text-right">
                           {c.hits} ({pct(c.precision)})
@@ -211,8 +232,9 @@ export function WarningsPage() {
               </table>
             </div>
             <p className="max-w-3xl text-[13px] leading-relaxed text-ink-soft">
-              A watch misses little but is often a false alarm; a warning is usually right but often comes only once
-              cases are already high. The record covers {evaluations[0]?.warnings.weeks_checked ?? "—"} weeks and only
+              “Right” means that a High week followed within four weeks. The false alarm rate is the share of quiet
+              weeks that had the signal. A warning is usually right but often comes only once cases are already high. An alert comes earlier and is
+              wrong more often. A watch misses little but is often a false alarm. The record covers {evaluations[0]?.warnings.weeks_checked ?? "—"} weeks and only
               one or two outbreak starts per province, so these rates are rough.{" "}
               <Link to="/methodology/validation" className="text-telemetry underline-offset-2 hover:underline">
                 Validation details
