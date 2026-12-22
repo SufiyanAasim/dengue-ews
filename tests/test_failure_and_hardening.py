@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import os
 from pathlib import Path
 
@@ -136,3 +137,34 @@ def test_edge_cases_capacity_zero_too_little_training_extreme_scenario_and_rate_
         with eng.connect() as conn:
             assert conn.execute(text("SELECT 1")).scalar() == 1
     eng.dispose()
+
+
+def test_refused_and_failed_answers_carry_the_cors_header(monkeypatch) -> None:
+    """Without it the browser hides a 429, 500 or 504 and the dashboard shows a network error."""
+    origin = "http://dashboard.test"
+    settings = get_settings().model_copy(
+        update={"frontend_origin": origin, "request_timeout_seconds": 0.05}
+    )
+    monkeypatch.setattr("dengue_ews.api.app.get_settings", lambda: settings)
+    app = create_app(rate_limit_per_minute=3)
+
+    @app.get("/slow")
+    async def slow() -> None:
+        await asyncio.sleep(5)
+
+    @app.get("/broken")
+    async def broken() -> None:
+        raise RuntimeError("secret detail")
+
+    with TestClient(app) as client:
+        expected = {"/slow": 504, "/broken": 500, "/openapi.json": 200, "/health": 429}
+        for path, code in expected.items():
+            r = client.get(path, headers={"Origin": origin})
+            assert r.status_code == code
+            assert r.headers["access-control-allow-origin"] == origin
+            if code != 200:
+                assert r.headers["content-type"].startswith("application/problem+json")
+                assert r.json()["request_id"]
+                assert "secret" not in r.text
+        r = client.get("/slow", headers={"Origin": "https://example.com"})
+        assert "access-control-allow-origin" not in r.headers

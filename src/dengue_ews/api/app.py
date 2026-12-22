@@ -48,15 +48,6 @@ def create_app(*, rate_limit_per_minute: int | None = None) -> FastAPI:
         lifespan=lifespan,
     )
 
-    app.add_middleware(
-        CORSMiddleware,
-        allow_origins=settings.cors_origins,
-        allow_origin_regex=settings.frontend_origin_regex,
-        allow_credentials=False,
-        allow_methods=["*"],
-        allow_headers=["*"],
-    )
-
     @app.middleware("http")
     async def request_context_middleware(request: Request, call_next) -> Response:  # type: ignore[no-untyped-def]
         req_id = request.headers.get("X-Request-ID", uuid.uuid4().hex[:12])
@@ -72,7 +63,10 @@ def create_app(*, rate_limit_per_minute: int | None = None) -> FastAPI:
             return _problem_response(
                 status_code=status.HTTP_429_TOO_MANY_REQUESTS,
                 title="Rate Limit Exceeded",
-                detail=f"Exceeded {limit_rpm} requests per minute.",
+                detail=(
+                    f"More than {limit_rpm} requests in one minute. "
+                    "Wait a minute and try again."
+                ),
                 request_id=req_id,
             )
         bucket.append(now)
@@ -87,7 +81,18 @@ def create_app(*, rate_limit_per_minute: int | None = None) -> FastAPI:
             return _problem_response(
                 status_code=status.HTTP_504_GATEWAY_TIMEOUT,
                 title="Request Timeout",
-                detail=f"Request exceeded {settings.request_timeout_seconds}s timeout.",
+                detail=(
+                    f"The calculation took longer than {settings.request_timeout_seconds:.0f} "
+                    "seconds and was stopped. Try again, or choose fewer weeks."
+                ),
+                request_id=req_id,
+            )
+        except Exception:
+            logger.exception("Unhandled error in request %s", req_id)
+            return _problem_response(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                title="Internal Server Error",
+                detail="An unexpected error occurred.",
                 request_id=req_id,
             )
         elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
@@ -104,6 +109,17 @@ def create_app(*, rate_limit_per_minute: int | None = None) -> FastAPI:
             )
         )
         return response
+
+    # Added last so that it is the outermost layer: the 429, 500 and 504 answers above need the
+    # CORS header too, or the browser hides them from the dashboard.
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_origins,
+        allow_origin_regex=settings.frontend_origin_regex,
+        allow_credentials=False,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
 
     register_exception_handlers(app)
     app.include_router(router)
