@@ -7,7 +7,9 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
-The main pages move from the national series that ended in 2017 to provincial data up to
+## [4.0.0] - 2026-12-22
+
+Codename **Painkiller** (Provincial Forecasts). The main pages move from the national series that ended in 2017 to provincial data up to
 November 2026.
 
 ### Added
@@ -16,6 +18,10 @@ November 2026.
   for Sindh and Khyber Pakhtunkhwa, weather for six cities, and population from the 2023 census.
 - Forecasts 1–12 weeks ahead for Sindh, Khyber Pakhtunkhwa and Balochistan, with ranges, levels
   and outbreak warnings, chosen by a rolling back-test against four alternatives.
+- **Alert** level between watch and warning, given when past errors make a High week at least 50%
+  likely.
+- Trial forecast for Islamabad, and the last reported season of Punjab for the same weeks.
+- Six blends and corrections of the forecast, tested with rules fixed beforehand; none was adopted.
 - Seven `/api/v1/regional` endpoints; `region` parameter on `/data/cases` and `/data/weather`.
 - Weather and Forecast Validation pages; province and district maps.
 - Gaussian elimination with partial pivoting in `numerics/`.
@@ -27,8 +33,10 @@ November 2026.
 
 - Overview, Dengue Trends, Predictions, Risk Map and Early Warnings use the provincial data.
   *Run forecast* fits the model on the server for the chosen week.
-- The national pages (2013–2017) moved to `/methodology/national`. `/predictions/scenario`
+- **Breaking:** the national pages (2013–2017) moved to `/methodology/national`. `/predictions/scenario`
   redirects.
+
+- Back-test cache regenerated for 4.0.0 (`backtest_4.0.0_fcf137703ab8.json`); results match 3.0.0.
 
 ### Fixed
 
@@ -170,7 +178,8 @@ Codename **Tablet** (Live Deployment). The API runs on Render and the dashboard 
 - Unused `temp_delta_c` and `rain_scale` fields from `POST /api/v1/forecast` (they had no
   effect; use `POST /api/v1/scenario`).
 
-[Unreleased]: https://github.com/SufiyanAasim/dengue-ews/compare/v3.0.0...HEAD
+[Unreleased]: https://github.com/SufiyanAasim/dengue-ews/compare/v4.0.0...HEAD
+[4.0.0]: https://github.com/SufiyanAasim/dengue-ews/compare/v3.0.0...v4.0.0
 [3.0.0]: https://github.com/SufiyanAasim/dengue-ews/compare/v2.0.0...v3.0.0
 [2.0.0]: https://github.com/SufiyanAasim/dengue-ews/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/SufiyanAasim/dengue-ews/releases/tag/v1.0.0

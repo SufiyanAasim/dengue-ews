@@ -5,6 +5,7 @@ configuration or page-address changes, `MINOR` for new features, `PATCH` for fix
 
 | Version | Name | Notes |
 | --- | --- | --- |
+| v4.0.0 | **Painkiller** | [Provincial Forecasts](docs/releases/v4.0.0.md) |
 | v3.0.0 | **Antibiotic** | [Product Redesign](docs/releases/v3.0.0.md) |
 | v2.0.0 | **Tablet** | [Live Deployment](docs/releases/v2.0.0.md) |
 | v1.0.0 | **Syrup** | [Foundation](docs/releases/v1.0.0.md) |

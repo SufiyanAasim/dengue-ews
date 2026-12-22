@@ -34,7 +34,7 @@ data/processed/*.parquet
 data/processed/backtests/*
 !data/processed/backtests/ablation_summary.json
 !data/processed/backtests/season_holdout.json
-!data/processed/backtests/backtest_3.0.0_42fe111cddbc.json
+!data/processed/backtests/backtest_4.0.0_fcf137703ab8.json
 
 # Copyrighted course material kept locally only
 docs/source/
