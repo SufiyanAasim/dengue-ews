@@ -7,6 +7,16 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Security
+
+- pytest updated from 8.3.4 to 9.2.0, which fixes its handling of temporary folders
+  (GHSA-6w46-j5rx-g56g). It is a test tool and not part of the running app.
+
+### Changed
+
+- Dependabot proposes React packages together and leaves new major versions of the build tools to a
+  manual upgrade, because the bundled update could not be installed.
+
 ## [4.0.0] - 2026-12-22
 
 Codename **Painkiller** (Provincial Forecasts). The main pages move from the national series that ended in 2017 to provincial data up to
