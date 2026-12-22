@@ -2,7 +2,7 @@
 
 The dashboard is for public-health planners and students. It shows suspected dengue cases by
 province from the weekly bulletins of the National Institute of Health (NIH), forecasts the next
-12 weeks for Sindh, Khyber Pakhtunkhwa and Balochistan, and says when an outbreak is likely.
+12 weeks for Sindh, Khyber Pakhtunkhwa, Balochistan and, as a trial, Islamabad, and says when an outbreak is likely.
 
 > **Read this first.** Bulletins appear some weeks after the week they describe. Every main page
 > shows the date and age of the newest one, and part of the forecast period has usually passed
@@ -30,15 +30,21 @@ province from the weekly bulletins of the National Institute of Health (NIH), fo
 | Normal | Below that |
 
 A **warning** means that the expected number of cases reaches the High level within four weeks. A
-**watch** means that only the upper end of the range does. A watch misses little but is often a
-false alarm; a warning is usually right but often comes when cases are already high.
+**watch** means that only the upper end of the range does. Between them, an **alert** means that the
+expected number stays below High, but past errors make reaching it at least 50% likely.
+
+A warning is usually right but often comes when cases are already high. An alert comes earlier and
+is wrong more often. A watch misses little but is often a false alarm.
 
 The levels compare a province with its own past. They do not compare provinces with each other and
 say nothing about hospital capacity.
 
-### Areas without a forecast
+### Areas with little data
 
-- **Punjab** did not report in most weeks, and **Islamabad** has too few cases.
+- **Islamabad** has a trial forecast. It reports so few cases that expecting none was closer in the
+  past. Rely on the reported counts.
+- **Punjab** has not reported since the week of 31 March 2025. The Overview and Predictions pages show
+  what it reported in the same weeks of 2024–25. That is not a forecast.
 - **Karachi**: its districts appear in 11 bulletins only. The Risk Map shows those counts. No
   Karachi forecast is made or estimated from the Sindh total.
 
