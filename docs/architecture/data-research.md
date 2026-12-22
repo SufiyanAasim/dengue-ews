@@ -28,6 +28,18 @@ A weekly series for Karachi that is long enough for a forecast was **not found**
 | Humanitarian Data Exchange | No dengue data for Pakistan | Only boundaries used |
 | Sindh Health Department | Figures only in newspapers, with changing definitions | Not used |
 
+### Punjab and Islamabad
+
+- **Punjab** has a figure in 50 of 182 weeks. The last is for the week of 31 March 2025. One season
+  is not enough to fit or test a model, and nothing in the bulletins shows the present level.
+  The app shows the counts of the same weeks of 2024–25 and says that they are no forecast.
+- Those counts may say little about 2026. A news report gives 57 confirmed cases for the whole
+  province in September 2026 ([ARY News](https://arynews.tv/punjab-reports-57-dengue-cases-in-september-rawalpindi-most-affected)).
+  Confirmed cases in the news and suspected cases in the bulletins are different things, so the
+  two are not joined.
+- **Islamabad** is complete but has 291 cases in all, more than half of them in September 2024. It
+  has a trial forecast, clearly marked.
+
 ### Karachi and Sindh
 
 - **Sindh**: a complete weekly series since May 2023, so it has a forecast.

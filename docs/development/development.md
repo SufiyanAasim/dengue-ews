@@ -93,7 +93,8 @@ If NIH changes the layout of the bulletins, the totals check in
    [data dictionary](../../data/metadata/data_dictionary.md)) by extending
    `src/dengue_ews/data/regional.py`. Record the source in `data/raw/MANIFEST.json`.
 2. Add the region and its weather points to `src/dengue_ews/data/regions.py`. Set
-   `forecast=True` only if it reports every week and has more than a year of data.
+   `basis="model"` only if it reports every week, has more than a year of data and beats simple rules;
+   otherwise use `"trial"` or `"reference"`.
 3. Run `python scripts/refresh_data.py` and read the evaluation report before showing a forecast.
 4. Add it to the region lists in `frontend/src/components/Regional.tsx` and to `RegionCode` in
    `frontend/src/api/client.ts`.
