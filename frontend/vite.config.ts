@@ -13,14 +13,14 @@ export default defineConfig({
     },
   },
   build: {
-    // Plotly alone is about 1 MB minified; it gets its own long-cached chunk.
-    chunkSizeWarningLimit: 1200,
+    // Plotly alone is about 1.2 MB minified; it gets its own long-cached chunk.
+    chunkSizeWarningLimit: 1300,
     rollupOptions: {
       output: {
         manualChunks: {
           plotly: ["plotly.js-basic-dist-min", "react-plotly.js/factory"],
           katex: ["katex"],
-          react: ["react", "react-dom", "react-router-dom"],
+          react: ["react", "react-dom", "react-dom/client", "react-router-dom"],
         },
       },
     },
