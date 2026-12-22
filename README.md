@@ -7,8 +7,8 @@
 **Dengue forecasts and outbreak warnings for the provinces of Pakistan, from official weekly bulletins, with measured errors, from-scratch numerical methods and a traceable technical workspace**
 
 [![Python](https://img.shields.io/badge/Python-3.12%20%7C%203.13-0f766e?style=flat&logo=python&logoColor=white)](docs/development/development.md)
-[![Version](https://img.shields.io/badge/version-v3.0.0-0f766e?style=flat)](docs/releases/v3.0.0.md)
-[![Release](https://img.shields.io/badge/name-Antibiotic-167fa8?style=flat)](docs/releases/v3.0.0.md)
+[![Version](https://img.shields.io/badge/version-v4.0.0-0f766e?style=flat)](docs/releases/v4.0.0.md)
+[![Release](https://img.shields.io/badge/name-Painkiller-167fa8?style=flat)](docs/releases/v4.0.0.md)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.168-009688?style=flat&logo=fastapi&logoColor=white)](docs/api/api.md)
 [![React](https://img.shields.io/badge/React-18-61dafb?style=flat&logo=react&logoColor=black)](frontend/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791?style=flat&logo=postgresql&logoColor=white)](render.yaml)
@@ -20,7 +20,7 @@ Read the current dengue situation by province in plain language, see expected ca
 for the next 1–12 weeks, check how often past warnings were right, and follow every
 number back to its bulletin, method and test.
 
-[**Web app**](https://dengue-ews.vercel.app) · [**Antibiotic notes**](docs/releases/v3.0.0.md) · [**API docs**](https://dengue-ews-api.onrender.com/docs) · [**API health**](https://dengue-ews-api.onrender.com/api/v1/health) · [**User guide**](docs/guides/user-guide.md) · [**Changelog**](CHANGELOG.md) · [**Roadmap**](ROADMAP.md) · [**Report a bug**](.github/ISSUE_TEMPLATE/bug_report.yml)
+[**Web app**](https://dengue-ews.vercel.app) · [**Painkiller notes**](docs/releases/v4.0.0.md) · [**API docs**](https://dengue-ews-api.onrender.com/docs) · [**API health**](https://dengue-ews-api.onrender.com/api/v1/health) · [**User guide**](docs/guides/user-guide.md) · [**Changelog**](CHANGELOG.md) · [**Roadmap**](ROADMAP.md) · [**Report a bug**](.github/ISSUE_TEMPLATE/bug_report.yml)
 
 </div>
 
@@ -31,8 +31,8 @@ number back to its bulletin, method and test.
 > (NIH) and ends with the week to 22 November 2026; bulletins appear some weeks late. Counts are
 > **suspected** cases. The forecasts have smaller errors than "next weeks = this week" for all three
 > provinces, but the gain in the first four weeks is small (10–22%) and **they have been too low
-> during outbreaks**. There is no forecast for Karachi, because weekly data for the city covers only
-> 11 weeks. **Not for clinical or emergency use.**
+> during outbreaks**. Islamabad has only a trial forecast, Punjab has not reported since March 2025,
+> and Karachi has no forecast because weekly data for the city covers only 11 weeks. **Not for clinical or emergency use.**
 
 Built for the Numerical Analysis course (GSC 321 / GSL-321) at Bahria University, Karachi Campus.
 
@@ -49,7 +49,9 @@ Built for the Numerical Analysis course (GSC 321 / GSL-321) at Bahria University
 
 ### 📈 Forecasts with measured error
 
-- Expected weekly cases for the next **1–12 weeks** in Sindh, Khyber Pakhtunkhwa and Balochistan.
+- Expected weekly cases for the next **1–12 weeks** in Sindh, Khyber Pakhtunkhwa and Balochistan, and
+  as a trial in Islamabad.
+- For Punjab, the counts of the same weeks in its last reported season, marked as no forecast.
 - **Run forecast** fits the model on the server for any start week since May 2024, using only the
   weeks up to it, and shows what was reported afterwards.
 - A range built from the errors of earlier forecasts, the direction, and the expected peak week.
@@ -59,11 +61,11 @@ Built for the Numerical Analysis course (GSC 321 / GSL-321) at Bahria University
 ### 🚨 Early warnings with a track record
 
 - **Normal / Elevated / High / Critical** from each province's own past.
-- A **warning** when the expected cases reach the High level within four weeks, a **watch** when only
-  the upper end of the range does.
-- In the back-test, 44 of 48 weeks with a warning were followed by a High week within four weeks, but
-  20 of 64 weeks before a High week had only a watch. A watch was a false alarm in many weeks; both
-  records are shown per province.
+- A **warning** when the expected cases reach the High level within four weeks, an **alert** when
+  past errors make that at least 50% likely, a **watch** when only the upper end of the range does.
+- Back-test for the three main provinces: 44 of 48 weeks with a warning were followed by a High week
+  within four weeks, but it caught only 44 of 64 such weeks. Alerts and warnings together caught 57
+  of 64, with 14 false alarms in 71 weeks. The record is shown per province.
 
 ### 🗺️ Map and districts
 
@@ -188,12 +190,13 @@ provincial data it was less accurate than the regression, so it does not make th
 
 | Version | Name | Milestone | Highlights |
 | --- | --- | --- | --- |
+| [v4.0.0](docs/releases/v4.0.0.md) | **Painkiller** | Provincial forecasts | NIH data to November 2026, forecasts and outbreak warnings by province, alert level, map and weather pages, data refresh |
 | [v3.0.0](docs/releases/v3.0.0.md) | **Antibiotic** | Product redesign | Generated situation summary, Predictions, Early Warnings track record, honest Risk Map, Data & Methodology workspace |
 | [v2.0.0](docs/releases/v2.0.0.md) | **Tablet** | Live deployment | API and database on Render, dashboard on Vercel, deployment workflows, Docker setup removed |
 | [v1.0.0](docs/releases/v1.0.0.md) | **Syrup** | Foundation | Host–vector model, from-scratch numerics, 82-origin back-test, 34-endpoint API, first dashboard |
 
-Tags use the exact version (`v3.0.0`) and the tag message carries the name
-(`v3.0.0 — Antibiotic`). Render and Vercel deploy `main`; the version that is live right now is
+Tags use the exact version (`v4.0.0`) and the tag message carries the name
+(`v4.0.0 — Painkiller`). Render and Vercel deploy `main`; the version that is live right now is
 the `code_version` in [`/api/v1/health`](https://dengue-ews-api.onrender.com/api/v1/health) and in
 the dashboard's sidebar footer. The free Render instance sleeps when idle, so the first request
 can take about a minute.
@@ -399,8 +402,8 @@ npm run lint && npm run typecheck && npm test && npm run build
 npx playwright test                                      # needs the API and dashboard running
 ```
 
-113 backend tests pass, with 96% line coverage of `numerics/`; the ones that read the raw NIH
-bulletins are skipped where those files are absent. The dashboard has 16 unit and component tests and
+120 backend tests pass, with 96% line coverage of `numerics/`; the ones that read the raw NIH
+bulletins are skipped where those files are absent. The dashboard has 18 unit and component tests and
 5 end-to-end tests that compare the pages with the running API. The
 [verification matrix](docs/development/verification-matrix.md) links each requirement to its tests.
 
@@ -486,7 +489,6 @@ Data keeps its own licence: NIH bulletins (public official reports), Open-Meteo 
 - **Population and map**: Pakistan Bureau of Statistics, Census 2023; OCHA HDX administrative boundaries.
 - **Cross-check**: NOAA GHCN-Daily station PKM00041780 (Jinnah International Airport, Karachi).
 - **Thermal traits**: Mordecai et al. (2017), *PLOS Neglected Tropical Diseases*, doi:10.1371/journal.pntd.0005568.
-- **Methods**: Bahria University Numerical Analysis Lab Manual (GSL-321).
 
 ---
 

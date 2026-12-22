@@ -25,7 +25,7 @@ The original whole-history fit (from a $10^{-6}$ seed at the start of 2013) was 
 - **What the system MUST NOT be used for:** Clinical diagnosis, individual patient triage, or sole operational resource allocation without local surveillance verification.
 
 ## 3.4 Provincial Forecast (2023 onwards)
-The figures above belong to the national study. The forecasts on the main pages come from a regression per province, evaluated separately: [regional-evaluation.md](regional-evaluation.md). In short: smaller errors than "no change" for all three provinces, by a small margin in the first four weeks; too low in outbreak weeks; and only one or two outbreak starts per province to judge the warnings.
+The figures above belong to the national study. The forecasts on the main pages come from a regression per province, evaluated separately: [regional-evaluation.md](regional-evaluation.md). In short: smaller errors than "no change" for all three provinces, by a small margin in the first four weeks; too low in outbreak weeks; a trial only for Islamabad and no forecast for Punjab; and only one or two outbreak starts per province to judge the warnings.
 
 ## 3.5 Complete Method-to-Feature Mapping Table
 

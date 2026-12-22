@@ -124,3 +124,9 @@ All numerical values cited below come from `docs/results.json`.
     It was tested. Over the three provinces together it gave no gain, most likely because the season terms already carry the usual weather. It helped in Khyber Pakhtunkhwa at 1–4 weeks, so it should be tested again with more seasons.
 48. **How do you make sure that the back-test does not see the future?**
     Every past forecast gets the series cut at its start week, and the levels and error ranges are built from the same cut. A test changes later values and checks that the forecast stays the same.
+49. **What is an alert, and how was its 50% threshold chosen?**
+    Past forecast errors are added to the current forecast; the alert is given when at least half of them lift one of the next four weeks to High. The rule for choosing was fixed first, and only weeks before the test season decided.
+50. **Why did you not use the blended forecast, although it was better in the test season?**
+    It was worse on the weeks reserved for choosing. Picking it because of the test season would turn the test into part of the training. It is scored again on weeks that did not exist yet.
+51. **Why does Punjab have no forecast although it is the largest province?**
+    It reported 50 of 182 weeks, none since March 2025. The app shows its last full season for the same weeks and says that this is no forecast.
