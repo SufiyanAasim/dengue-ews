@@ -6,7 +6,7 @@ The method and the warning rules are described in [regional-forecast.md](regiona
 
 ## Design
 
-- Data: 182 weeks, 2023-05-29 to 2026-11-16, for Sindh, Khyber Pakhtunkhwa and Balochistan.
+- Data: 182 weeks, 2023-05-29 to 2026-11-16, for Sindh, Khyber Pakhtunkhwa and Balochistan, and as a trial for Islamabad.
 - Rolling origin: a forecast is made from every week since 2024-05-27, fitted only on weeks up to that origin, for 1 to 12 weeks ahead.
 - Weeks before 2025-11-24 were used to choose the model. Weeks from then on are the test season. They were looked at while the system was being built, so they are not a fully blind test.
 - Skill is 1 − error / error of “no change” (last value repeated). Above zero is better. The log version uses the error of log(1 + cases), which gives small and large weeks equal weight.
@@ -22,7 +22,43 @@ Mean log skill over the three provinces and three horizon groups, earlier weeks 
 | Same week last year | -5.5% |
 | No change (last value) | +0.0% |
 
-Past weather did not improve the result, so the simpler model is used. Leaving rainfall out of the weather inputs, because of the errors in the satellite product, does not change this.
+Past weather did not improve the result, so the simpler model is used. Leaving rainfall out of the weather inputs, because of the errors in the satellite product, does not change this. Islamabad takes no part in this choice.
+
+## Changes that were tested
+
+Two weaknesses were known: forecasts that are too low in outbreaks, and warnings that come late. The rules for accepting a change were written down before the first comparison, and only weeks before the test season were used to decide. They are in [`regional_candidates.py`](../../src/dengue_ews/forecast/regional_candidates.py).
+
+**Forecast.** A change had to gain at least one point of log skill, be better in two of the three provinces, and not lower the MAE skill:
+
+| Version | Log, earlier | MAE, earlier | Log, test | MAE, test |
+| :--- | ---: | ---: | ---: | ---: |
+| Current model (used) | +20.9% | +13.1% | +43.4% | +37.5% |
+| Half model, half last year | +14.6% | -4.7% | +35.3% | +28.3% |
+| Share of last year growing to one half at 12 weeks | +21.2% | +11.7% | +42.6% | +36.5% |
+| Share of last year learned from past errors | +18.9% | -11.8% | +45.7% | +41.2% |
+| Current model, corrected by its median past error | +16.2% | +14.0% | +42.2% | +37.9% |
+| Half and half, corrected | +12.3% | +8.2% | +34.5% | +31.9% |
+| Learned share, corrected | +15.6% | +3.1% | +44.8% | +42.9% |
+
+No version passed, so the model stayed as it was.
+
+**Alert.** A signal between watch and warning, given when past errors put the chance of a High week within four weeks at or above a threshold. In weeks that were not yet High, at least half of the signals had to be right, and at least 20 points more of the High weeks had to be caught than by the warning:
+
+| Weeks, signals | Hits | False alarms | Misses | Precision | Sensitivity |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Earlier weeks, Warning only | 3 | 0 | 5 | 100% | 38% |
+| Earlier weeks, With alert from 30% | 8 | 17 | 0 | 32% | 100% |
+| Earlier weeks, With alert from 40% | 7 | 12 | 1 | 37% | 88% |
+| Earlier weeks, With alert from 50% (used) | 7 | 7 | 1 | 50% | 88% |
+| Test season, Warning only | 4 | 1 | 13 | 80% | 24% |
+| Test season, With alert from 30% | 16 | 8 | 1 | 67% | 94% |
+| Test season, With alert from 40% | 13 | 5 | 4 | 72% | 76% |
+| Test season, With alert from 50% (used) | 11 | 3 | 6 | 79% | 65% |
+
+The 50% threshold was chosen with 7 of 14 signals right, which is a small number. These weeks come from few outbreaks and neighbouring weeks are alike, so the rates are rough.
+
+**Blind test.** Weeks from 2026-11-23 on did not exist in the data when this was decided.
+None has been reported yet. `scripts/refresh_data.py` adds them to this report.
 
 ## Sindh
 
@@ -82,10 +118,18 @@ Event: at least one of the next four weeks at or above the High limit. 106 weeks
 | Signal | Hits | False alarms | Misses | Correctly quiet | Sensitivity | Precision | False alarm rate |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Warning | 11 | 2 | 9 | 84 | 55% | 85% | 2% |
-| Warning or watch | 20 | 31 | 0 | 55 | 100% | 39% | 36% |
+| Alert or warning | 20 | 10 | 0 | 76 | 100% | 67% | 12% |
+| Any signal | 20 | 31 | 0 | 55 | 100% | 39% | 36% |
 | Level already High | 10 | 2 | 10 | 84 | 50% | 83% | 2% |
 
-Starting from weeks that were not yet High, a full warning came before 2 of 10 such weeks. Outbreak starts: week of 2025-10-06 (a warning or watch 4 weeks before), week of 2026-10-05 (a warning or watch 4 weeks before). Four weeks is the longest lead that is measured.
+Starting from weeks that were not yet High, a full warning came before 2 of 10 such weeks, and an alert or warning before 10.
+
+Weeks between the first signal and an outbreak start (four is the longest measured):
+
+| Outbreak start | Warning | Alert or warning | Any signal |
+| :--- | ---: | ---: | ---: |
+| 2025-10-06 | 2 | 4 | 4 |
+| 2026-10-05 | 2 | 4 | 4 |
 
 ## Khyber Pakhtunkhwa
 
@@ -147,10 +191,18 @@ Event: at least one of the next four weeks at or above the High limit. 106 weeks
 | Signal | Hits | False alarms | Misses | Correctly quiet | Sensitivity | Precision | False alarm rate |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Warning | 25 | 1 | 5 | 75 | 83% | 96% | 1% |
-| Warning or watch | 30 | 11 | 0 | 65 | 100% | 73% | 14% |
+| Alert or warning | 28 | 1 | 2 | 75 | 93% | 97% | 1% |
+| Any signal | 30 | 11 | 0 | 65 | 100% | 73% | 14% |
 | Level already High | 22 | 1 | 8 | 75 | 73% | 96% | 1% |
 
-Starting from weeks that were not yet High, a full warning came before 4 of 8 such weeks. Outbreak starts: week of 2025-08-25 (a warning or watch 4 weeks before), week of 2026-09-07 (a warning or watch 4 weeks before). Four weeks is the longest lead that is measured.
+Starting from weeks that were not yet High, a full warning came before 4 of 8 such weeks, and an alert or warning before 6.
+
+Weeks between the first signal and an outbreak start (four is the longest measured):
+
+| Outbreak start | Warning | Alert or warning | Any signal |
+| :--- | ---: | ---: | ---: |
+| 2025-08-25 | 2 | 3 | 4 |
+| 2026-09-07 | 2 | 3 | 4 |
 
 ## Balochistan
 
@@ -188,6 +240,8 @@ Starting from weeks that were not yet High, a full warning came before 4 of 8 su
 | 9–12 wk, Same week last year | 478 | 45.9 | 179.0 | 124% | 18.1 | -31% | +20% |
 | 9–12 wk, No change (last value) | 478 | 35.0 | 85.2 | 136% | 3.8 | +0% | +0% |
 
+Expecting no cases at all had a smaller MAE at 5–8 weeks ahead (18.2 against 19.3), because most weeks have few or no cases. A small MAE there does not mean that outbreaks are seen.
+
 ### Outbreak weeks
 
 Weeks at or above the High limit known when the forecast was made:
@@ -210,10 +264,87 @@ Event: at least one of the next four weeks at or above the High limit. 106 weeks
 | Signal | Hits | False alarms | Misses | Correctly quiet | Sensitivity | Precision | False alarm rate |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Warning | 8 | 1 | 6 | 91 | 57% | 89% | 1% |
-| Warning or watch | 14 | 13 | 0 | 79 | 100% | 52% | 14% |
+| Alert or warning | 9 | 3 | 5 | 89 | 64% | 75% | 3% |
+| Any signal | 14 | 13 | 0 | 79 | 100% | 52% | 14% |
 | Level already High | 7 | 1 | 7 | 91 | 50% | 88% | 1% |
 
-Starting from weeks that were not yet High, a full warning came before 1 of 7 such weeks. Outbreak starts: week of 2026-04-06 (a warning or watch 4 weeks before). Four weeks is the longest lead that is measured.
+Starting from weeks that were not yet High, a full warning came before 1 of 7 such weeks, and an alert or warning before 2.
+
+Weeks between the first signal and an outbreak start (four is the longest measured):
+
+| Outbreak start | Warning | Alert or warning | Any signal |
+| :--- | ---: | ---: | ---: |
+| 2026-04-06 | none | none | 4 |
+
+## Islamabad
+
+### Test season
+
+| Horizon, model | Weeks | MAE | RMSE | sMAPE | Bias | Skill MAE | Skill log |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1–4 wk, Seasonal growth regression | 198 | 0.5 | 1.3 | 126% | -0.0 | -5% | -22% |
+| 1–4 wk, Same regression with past weather | 198 | 0.5 | 1.3 | 129% | -0.0 | -5% | -23% |
+| 1–4 wk, Same week last year | 198 | 0.4 | 1.3 | 31% | -0.1 | +13% | +17% |
+| 1–4 wk, No change (last value) | 198 | 0.5 | 1.4 | 34% | -0.1 | +0% | +0% |
+| 5–8 wk, Seasonal growth regression | 182 | 0.6 | 1.2 | 120% | 0.1 | -29% | -56% |
+| 5–8 wk, Same regression with past weather | 182 | 0.6 | 1.2 | 117% | 0.1 | -29% | -57% |
+| 5–8 wk, Same week last year | 182 | 0.5 | 1.4 | 34% | -0.2 | -4% | -3% |
+| 5–8 wk, No change (last value) | 182 | 0.4 | 1.3 | 29% | -0.2 | +0% | +0% |
+| 9–12 wk, Seasonal growth regression | 166 | 0.6 | 1.3 | 123% | 0.2 | -30% | -48% |
+| 9–12 wk, Same regression with past weather | 166 | 0.6 | 1.3 | 123% | 0.2 | -30% | -48% |
+| 9–12 wk, Same week last year | 166 | 0.5 | 1.5 | 37% | -0.2 | -2% | +2% |
+| 9–12 wk, No change (last value) | 166 | 0.5 | 1.5 | 33% | -0.3 | +0% | +0% |
+
+### All past forecasts
+
+| Horizon, model | Weeks | MAE | RMSE | sMAPE | Bias | Skill MAE | Skill log |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1–4 wk, Seasonal growth regression | 510 | 2.3 | 10.2 | 131% | -0.8 | +15% | -9% |
+| 1–4 wk, Same regression with past weather | 510 | 2.5 | 10.8 | 130% | -0.6 | +9% | -14% |
+| 1–4 wk, Same week last year | 510 | 3.8 | 13.6 | 56% | 0.0 | -41% | -33% |
+| 1–4 wk, No change (last value) | 510 | 2.7 | 11.4 | 53% | -0.1 | +0% | +0% |
+| 5–8 wk, Seasonal growth regression | 494 | 2.5 | 9.8 | 135% | -1.3 | +35% | +0% |
+| 5–8 wk, Same regression with past weather | 494 | 2.5 | 9.8 | 130% | -1.3 | +35% | +0% |
+| 5–8 wk, Same week last year | 494 | 3.9 | 13.9 | 57% | 0.0 | -2% | +5% |
+| 5–8 wk, No change (last value) | 494 | 3.8 | 13.5 | 59% | -0.1 | +0% | +0% |
+| 9–12 wk, Seasonal growth regression | 478 | 2.9 | 10.0 | 142% | -0.9 | +32% | -4% |
+| 9–12 wk, Same regression with past weather | 478 | 2.9 | 10.0 | 142% | -0.9 | +32% | -4% |
+| 9–12 wk, Same week last year | 478 | 4.1 | 14.1 | 57% | 0.0 | +5% | +17% |
+| 9–12 wk, No change (last value) | 478 | 4.3 | 14.4 | 65% | -0.1 | +0% | +0% |
+
+Expecting no cases at all had a smaller MAE at 1–4, 5–8, 9–12 weeks ahead (2.1 against 2.3, 2.2 against 2.5, 2.2 against 2.9), because most weeks have few or no cases. A small MAE there does not mean that outbreaks are seen.
+
+**This is a trial forecast.** It is shown with a note that the reported counts are the better guide.
+
+### Outbreak weeks
+
+Weeks at or above the High limit known when the forecast was made:
+
+| Model | Weeks | MAE | Bias |
+| :--- | ---: | ---: | ---: |
+| Seasonal growth regression | 84 | 30 | -26 |
+| Same regression with past weather | 84 | 31 | -25 |
+| No change (last value) | 84 | 35 | -20 |
+| Same week last year | 84 | 30 | -30 |
+
+### Range
+
+The 80% range contained 83% of weeks at 1–4 weeks, 83% of weeks at 5–8 weeks, 93% of weeks at 9–12 weeks.
+
+### Warnings
+
+Event: at least one of the next four weeks at or above the High limit. 106 weeks checked.
+
+| Signal | Hits | False alarms | Misses | Correctly quiet | Sensitivity | Precision | False alarm rate |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Warning | 1 | 1 | 2 | 102 | 33% | 50% | 1% |
+| Alert or warning | 1 | 2 | 2 | 101 | 33% | 33% | 2% |
+| Any signal | 3 | 4 | 0 | 99 | 100% | 43% | 4% |
+| Level already High | 3 | 1 | 0 | 102 | 100% | 75% | 1% |
+
+Starting from weeks that were not yet High, a full warning came before 0 of 0 such weeks, and an alert or warning before 0.
+
+No outbreak started in the weeks that were checked.
 
 ## Host–vector model on the same data
 

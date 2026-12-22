@@ -6,13 +6,14 @@ Measured results are in the [evaluation report](regional-evaluation.md), the dat
 
 ## What is forecast
 
-Suspected dengue cases per week, 1 to 12 weeks ahead, for **Sindh, Khyber Pakhtunkhwa and
-Balochistan**. These provinces have reported every week since 29 May 2023.
+Suspected dengue cases per week, 1 to 12 weeks ahead. Sindh, Khyber Pakhtunkhwa, Balochistan and
+Islamabad have reported every week since 29 May 2023.
 
-| Area | Forecast | Reason |
+| Area | What is shown | Reason |
 | :--- | :--- | :--- |
-| Punjab | No | Reports are missing for most weeks |
-| Islamabad | No | Too few cases |
+| Sindh, Khyber Pakhtunkhwa, Balochistan | Forecast, level and warnings | Complete series with enough cases to test the model |
+| Islamabad | The same, marked as a **trial** | 146 of 182 weeks had no case. Expecting no cases at all was closer than the forecast in the back-test |
+| Punjab | The counts of the same weeks in its last full season (2024–25), without level, warning or forecast | 50 of 182 weeks reported, none since the week of 31 March 2025 |
 | Karachi and other districts | No | District figures exist in few weeks (11 for Karachi). The observed counts are shown on the Risk Map; nothing is estimated from the provincial total |
 
 ## Method
@@ -33,6 +34,15 @@ $(X^\top X + 0.1\,n I)\,b = X^\top z$ by
 for this project. The forecast growth is limited to a factor of $e^{3}$, about 20.
 
 At every week only data up to that week is used, both for the coefficients and for the levels.
+
+### Changes that were tried
+
+Forecasts have been too low in outbreaks. Six variants were compared with the model: blends with
+the same week last year and corrections by the median past error. The rules were fixed first and
+only weeks before 24 November 2025 decided. None passed, so the model stayed as it was. The learned
+blend did better in the test season, which could not count, because that season had been seen
+already. Weeks from 23 November 2026 on are the blind test for all of them. Figures: evaluation
+report, *Changes that were tested*.
 
 ### Range
 
@@ -66,6 +76,9 @@ A province is compared with its own weekly counts from May 2023 up to the start 
 | High | At or above the 90th percentile |
 | Critical | At or above the 97.5th percentile |
 
+A level also needs at least 5, 10 or 20 cases a week. This only matters for Islamabad, where the 90th
+percentile is 2.
+
 The 75th percentile is the usual upper line of an endemic channel, a common way to mark unusual
 weeks in dengue surveillance ([study of dengue outbreak definitions](https://pmc.ncbi.nlm.nih.gov/articles/PMC4429239/)).
 The two higher levels are this project's choice. No official Pakistani limits were found.
@@ -78,8 +91,18 @@ disease is or how full the hospitals are.
 | Signal | Rule, for the next four weeks |
 | :--- | :--- |
 | Warning | The expected number of cases reaches the High limit |
+| Alert | The expected number stays below it, but the chance of reaching it is at least 50% |
 | Watch | Only the upper end of the range reaches it |
-| No warning | Neither |
+| No warning | None of these |
+
+**The chance** is counted, not modelled. Every earlier forecast has a set of four errors, one for
+each of the next four weeks. Each set is added to the current forecast; the chance is the share of
+sets that lift at least one week to High. Only forecasts whose four weeks had passed are used, and
+at least 20 are needed.
+
+**Why 50%.** Of 30, 40 and 50%, only 50% had at least half of its signals right in weeks that were
+not yet High. On the earlier weeks it caught 7 of 8 such weeks before a High week, the warning alone
+3. In the test season it was 11 against 4 of 17. The choice rests on 14 signals, so it is rough.
 
 - **Outbreak timing**: the first week in which the expected cases reach the High limit.
 - **Peak week**: given only when the forecast rises to at least 1.2 times the current level and
@@ -114,6 +137,7 @@ warnings), [`forecast/regional_backtest.py`](../../src/dengue_ews/forecast/regio
 - Suspected cases, not confirmed infections. A change in reporting looks like a change in disease.
 - Four seasons of data. A year unlike all of them will be forecast badly.
 - Forecasts have been too low in outbreak weeks. Read the upper end of the range.
-- A full warning often comes only when cases are already high; a watch comes earlier but is more
+- A full warning often comes only when cases are already high. An alert comes earlier but is wrong
+  more often, and it caught few of the outbreak weeks in Balochistan. A watch misses little but is
   often a false alarm.
 - Bulletins appear some weeks late, so part of the forecast period has always passed.

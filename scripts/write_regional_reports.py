@@ -14,6 +14,7 @@ from typing import Any
 from dengue_ews.data.manifest import REPO_ROOT
 from dengue_ews.data.regional import OUT_DIR
 from dengue_ews.data.regions import REGIONS
+from dengue_ews.forecast.regional import ALERT_CHANCE
 
 QUALITY_REPORT = REPO_ROOT / "data" / "metadata" / "data_quality_report.md"
 EVALUATION_REPORT = REPO_ROOT / "docs" / "guides" / "regional-evaluation.md"
@@ -129,6 +130,86 @@ def _scores(table: dict[str, Any], labels: dict[str, str]) -> str:
     return _table(head, rows)
 
 
+def _share(row: dict[str, Any]) -> str:
+    return f"{row['hits']} of {row['hits'] + row['false_alarms']}"
+
+
+def _changes(c: dict[str, Any], alert_chance: float) -> list[str]:
+    """Section on the changes that were tested against the two known weaknesses."""
+    models = [
+        [
+            label + (" (used)" if m == c["chosen_model"] else ""),
+            *[f"{100 * c['scores'][m]['validation'][k]:+.1f}%" for k in ("log_skill", "mae_skill")],
+            *[f"{100 * c['scores'][m]['test'][k]:+.1f}%" for k in ("log_skill", "mae_skill")],
+        ]
+        for m, label in c["labels"].items()
+    ]
+    signals = []
+    for period, name in (("choice", "Earlier weeks"), ("newest", "Test season")):
+        for key, row in c["alert"][period].items():
+            label = "Warning only" if key == "warning" else f"With alert from {float(key):.0%}"
+            chosen = key != "warning" and float(key) == c["chosen_alert"]
+            signals.append(
+                [f"{name}, {label}{' (used)' if chosen else ''}", row["hits"],
+                 row["false_alarms"], row["misses"], _pct(row["precision"]),
+                 _pct(row["sensitivity"])]
+            )
+    used = c["alert"]["choice"][str(c["chosen_alert"])] if c["chosen_alert"] else None
+    blind = [
+        [REGIONS[code].name, m, s["n"], f"{s['mae']:.1f}"]
+        for code, table in c["blind"].items()
+        for m, s in table.items()
+        if s["n"]
+    ]
+    out = [
+        "## Changes that were tested\n",
+        "Two weaknesses were known: forecasts that are too low in outbreaks, and warnings that "
+        "come late. The rules for accepting a change were written down before the first "
+        "comparison, and only weeks before the test season were used to decide. They are in "
+        "[`regional_candidates.py`](../../src/dengue_ews/forecast/regional_candidates.py).\n",
+        "**Forecast.** A change had to gain at least one point of log skill, be better in two of "
+        "the three provinces, and not lower the MAE skill:\n",
+        _table(["Version", "Log, earlier", "MAE, earlier", "Log, test", "MAE, test"], models),
+        "No version passed, so the model stayed as it was.\n"
+        if c["chosen_model"] == "seasonal_growth"
+        else f"Chosen: {c['labels'][c['chosen_model']]}.\n",
+        "**Alert.** A signal between watch and warning, given when past errors put the chance of a "
+        "High week within four weeks at or above a threshold. In weeks that were not yet High, at "
+        "least half of the signals had to be right, and at least 20 points more of the High weeks "
+        "had to be caught than by the warning:\n",
+        _table(["Weeks, signals", "Hits", "False alarms", "Misses", "Precision", "Sensitivity"],
+               signals),
+    ]
+    if used:
+        out.append(
+            f"The {alert_chance:.0%} threshold was chosen with {_share(used)} signals right, which "
+            "is a small number. These weeks come from few outbreaks and neighbouring weeks are "
+            "alike, so the rates are rough.\n"
+        )
+    out.append(f"**Blind test.** Weeks from {c['locked_from']} on did not exist in the data when "
+               "this was decided.")
+    out.append(
+        "\n" + _table(["Province", "Version", "Weeks", "MAE"], blind)
+        if blind
+        else "None has been reported yet. `scripts/refresh_data.py` adds them to this report.\n"
+    )
+    return out
+
+
+def _starts(starts: list[dict[str, Any]]) -> str:
+    if not starts:
+        return "No outbreak started in the weeks that were checked.\n"
+    rows = [
+        [o["week_start"], *[o["lead_weeks"][k] or "none"
+                            for k in ("warning", "alert_or_warning", "any_signal")]]
+        for o in starts
+    ]
+    return (
+        "Weeks between the first signal and an outbreak start (four is the longest measured):\n\n"
+        + _table(["Outbreak start", "Warning", "Alert or warning", "Any signal"], rows)
+    )
+
+
 def evaluation_report(e: dict[str, Any], hv: dict[str, Any]) -> str:
     labels = e["models"]
     last = date.fromisoformat(e["last_week"])
@@ -141,7 +222,7 @@ def evaluation_report(e: dict[str, Any], hv: dict[str, Any]) -> str:
         "[regional-forecast.md](regional-forecast.md).\n",
         "## Design\n",
         f"- Data: {weeks} weeks, {e['series_start']} to {e['last_week']}, for Sindh, Khyber "
-        "Pakhtunkhwa and Balochistan.\n"
+        "Pakhtunkhwa and Balochistan, and as a trial for Islamabad.\n"
         f"- Rolling origin: a forecast is made from every week since {e['first_origin']}, fitted "
         "only on weeks up to that origin, for 1 to 12 weeks ahead.\n"
         f"- Weeks before {e['test_start']} were used to choose the model. Weeks from then on are "
@@ -155,7 +236,8 @@ def evaluation_report(e: dict[str, Any], hv: dict[str, Any]) -> str:
         _table(["Model", "Log skill"], choice),
         "Past weather did not improve the result, so the simpler model is used. Leaving rainfall "
         "out of the weather inputs, because of the errors in the satellite product, does not "
-        "change this.\n",
+        "change this. Islamabad takes no part in this choice.\n",
+        *_changes(e["candidates"], ALERT_CHANCE),
     ]
     for code, r in e["regions"].items():
         name = REGIONS[code].name
@@ -164,7 +246,8 @@ def evaluation_report(e: dict[str, Any], hv: dict[str, Any]) -> str:
         confusion = []
         for label, key in (
             ("Warning", "warning"),
-            ("Warning or watch", "warning_or_watch"),
+            ("Alert or warning", "alert_or_warning"),
+            ("Any signal", "any_signal"),
             ("Level already High", "current_level_only"),
         ):
             c = w[key]
@@ -173,6 +256,9 @@ def evaluation_report(e: dict[str, Any], hv: dict[str, Any]) -> str:
                  _pct(c["sensitivity"]), _pct(c["precision"]), _pct(c["false_alarm_rate"])]
             )
         quiet = w["from_quiet_weeks"]["warning"]
+        early = w["from_quiet_weeks"]["alert_or_warning"]
+        zero = r["always_zero_mae"]
+        closer = [g for g in GROUPS if zero[g] < r["all"][g]["seasonal_growth"]["mae"]]
         better = [
             g.replace("-", "–")
             for g in GROUPS
@@ -189,6 +275,23 @@ def evaluation_report(e: dict[str, Any], hv: dict[str, Any]) -> str:
             parts.append(
                 f"Last year's count for the same week had a smaller error at {' and '.join(better)}"
                 " weeks ahead.\n"
+            )
+        if closer:
+            parts.append(
+                "Expecting no cases at all had a smaller MAE at "
+                + ", ".join(g.replace("-", "–") for g in closer)
+                + " weeks ahead ("
+                + ", ".join(
+                    f"{zero[g]:.1f} against {r['all'][g]['seasonal_growth']['mae']:.1f}"
+                    for g in closer
+                )
+                + "), because most weeks have few or no cases. A small MAE there does not mean "
+                "that outbreaks are seen.\n"
+            )
+        if REGIONS[code].basis == "trial":
+            parts.append(
+                "**This is a trial forecast.** It is shown with a note that the reported counts "
+                "are the better guide.\n"
             )
         parts += [
             "### Outbreak weeks\n",
@@ -214,12 +317,9 @@ def evaluation_report(e: dict[str, Any], hv: dict[str, Any]) -> str:
                 confusion,
             ),
             "Starting from weeks that were not yet High, a full warning came before "
-            f"{quiet['hits']} of {quiet['hits'] + quiet['misses']} such weeks. Outbreak starts: "
-            + ", ".join(
-                f"week of {o['week_start']} (a warning or watch {o['lead_weeks']} weeks before)"
-                for o in w["outbreak_starts"]
-            )
-            + ". Four weeks is the longest lead that is measured.\n",
+            f"{quiet['hits']} of {quiet['hits'] + quiet['misses']} such weeks, and an alert or "
+            f"warning before {early['hits']}.\n",
+            _starts(w["outbreak_starts"]),
         ]
     rows = []
     for code, r in hv.items():

@@ -151,7 +151,7 @@ Extend the 10 proposal tables with:
 - **Finding:** the NIH weekly bulletins give an unbroken weekly series from 29 May 2023 for Sindh,
   Khyber Pakhtunkhwa, Balochistan and Islamabad, now four seasons.
 - **Decision:** the main pages use this series. Sindh, Khyber Pakhtunkhwa and Balochistan get
-  forecasts and warnings; Punjab (too many missing reports) and Islamabad (too few cases) do not.
+  forecasts and warnings. Punjab and Islamabad: see D18.
   Karachi has district figures in 11 weeks only, so its observed counts are shown and no forecast
   is made or derived from the provincial total.
 - **Model:** ridge regression of log growth on recent growth and season, one per province and
@@ -163,3 +163,18 @@ Extend the 10 proposal tables with:
 - **Consequence:** the national study and the host–vector model are kept, labelled as a study of
   2013–2017, under Data & Methodology. Different case definitions (suspected and confirmed) are
   never joined into one series.
+
+### D18 — Alert Level, Islamabad and Punjab
+- **Problem:** warnings came late, forecasts were too low in outbreaks, and two of five areas showed
+  no result.
+- **Alert:** a level between watch and warning when at least half of the past error sets lift one of
+  the next four weeks to High. The threshold was chosen with rules fixed beforehand, on weeks before
+  24 November 2025.
+- **Forecast:** six blends and corrections were tested by the same procedure. None passed, so the
+  model is unchanged. The code and results stay in the repository
+  (`forecast/regional_candidates.py`).
+- **Islamabad:** gets the forecast as a trial. Levels need at least 5, 10 and 20 cases a week, so that
+  two cases are not called High.
+- **Punjab:** gets no forecast. Its last full season is shown for the same weeks, with how much such
+  counts differ between years in the other provinces.
+- **Blind test:** weeks from 23 November 2026 on are scored separately in the evaluation report.
