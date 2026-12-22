@@ -143,21 +143,25 @@ def test_refused_and_failed_answers_carry_the_cors_header(monkeypatch) -> None:
     """Without it the browser hides a 429, 500 or 504 and the dashboard shows a network error."""
     origin = "http://dashboard.test"
     settings = get_settings().model_copy(
-        update={"frontend_origin": origin, "request_timeout_seconds": 0.05}
+        update={"frontend_origin": origin, "request_timeout_seconds": 1.0}
     )
     monkeypatch.setattr("dengue_ews.api.app.get_settings", lambda: settings)
     app = create_app(rate_limit_per_minute=3)
 
     @app.get("/slow")
     async def slow() -> None:
-        await asyncio.sleep(5)
+        await asyncio.sleep(3)
+
+    @app.get("/fine")
+    async def fine() -> dict[str, bool]:
+        return {"ok": True}
 
     @app.get("/broken")
     async def broken() -> None:
         raise RuntimeError("secret detail")
 
     with TestClient(app) as client:
-        expected = {"/slow": 504, "/broken": 500, "/openapi.json": 200, "/health": 429}
+        expected = {"/slow": 504, "/broken": 500, "/fine": 200, "/health": 429}
         for path, code in expected.items():
             r = client.get(path, headers={"Origin": origin})
             assert r.status_code == code
