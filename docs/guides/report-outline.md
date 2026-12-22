@@ -1,4 +1,4 @@
-# Written Academic Report Outline
+# Written Report Outline
 
 1. **Introduction & Problem Statement**
    - Dengue burden in Pakistan/Karachi, motivation for numerical early-warning systems.
@@ -16,6 +16,6 @@
    - Strict no-look-ahead architecture, persistence & seasonal-naive baselines, empirical `back-test error range`, D6 ablations, D12 heuristic risk timeline, honest verdict (`moderate skill (not yet accurate)`).
    - *Tables/Figures:* Per-season/horizon tables (`docs/guides/backtest-report.md`), `docs/images/05_compare.png`, `docs/images/08_backtest.png`.
 6. **Software Engineering, API, Database & CI**
-   - PostgreSQL + SQLAlchemy 2.0 + Alembic (12 tables), FastAPI `/api/v1`, React 18 + Plotly.js + KaTeX, load-test benchmarks (`docs/development/performance.md`), verification matrix (`docs/development/verification-matrix.md`).
+   - PostgreSQL + SQLAlchemy 2.1 + Alembic (12 tables), FastAPI `/api/v1`, React 19 + Plotly.js + KaTeX, load-test benchmarks (`docs/development/performance.md`), verification matrix (`docs/development/verification-matrix.md`).
 7. **Conclusions, Limitations & Future Work**
    - Summary of verified numerical accuracy vs. epidemiological forecast limits when using national/proxy data.

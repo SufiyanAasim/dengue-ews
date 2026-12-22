@@ -23,12 +23,12 @@ flowchart TB
     subgraph Storage["Persistence"]
         RAW["data/raw/ + MANIFEST.json"]
         PROC["data/processed/"]
-        DB[("PostgreSQL 16<br/>(SQLAlchemy 2.0 + Alembic)")]
+        DB[("PostgreSQL 16<br/>(SQLAlchemy 2.1 + Alembic)")]
     end
 
     subgraph Online["Online Serving & UI"]
         API["api/<br/>FastAPI + Pydantic v2"]
-        UI["frontend/<br/>React 18 + TS + Tailwind + Plotly.js"]
+        UI["frontend/<br/>React 19 + TS + Tailwind + Plotly.js"]
     end
 
     subgraph Verify["Verification (Dev/Test Only)"]
@@ -94,4 +94,4 @@ flowchart TB
 
 ## 4. Stack Confirmation
 
-The proposed stack (Python 3.12, FastAPI, Pydantic v2, Uvicorn, NumPy, Pandas, PostgreSQL 16, SQLAlchemy 2.0, Alembic, React 18 + TypeScript + Vite + Tailwind + Plotly.js, GitHub Actions) is **retained without changes**. Any future deviation will be logged in [DECISIONS.md](decisions.md).
+The proposed stack (Python 3.12, FastAPI, Pydantic v2, Uvicorn, NumPy, Pandas, PostgreSQL 16, SQLAlchemy 2.1, Alembic, React 19 + TypeScript + Vite + Tailwind + Plotly.js, GitHub Actions) is **retained without changes**. Any future deviation will be logged in [DECISIONS.md](decisions.md).

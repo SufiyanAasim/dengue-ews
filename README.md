@@ -176,8 +176,8 @@ provincial data it was less accurate than the regression, so it does not make th
 | Numerics and model | Python 3.12 / 3.13 · NumPy · pandas |
 | Verification | SciPy, only as a reference in tests, audits and the method-page cross-checks |
 | API | FastAPI 0.168 · Pydantic v2 · Uvicorn |
-| Database | PostgreSQL 16 · SQLAlchemy 2.0 · Alembic · psycopg 3 |
-| Dashboard | React 18 · TypeScript 5 · Vite 7 · Tailwind CSS 3 · Plotly.js · KaTeX |
+| Database | PostgreSQL 16 · SQLAlchemy 2.1 · Alembic · psycopg 3 |
+| Dashboard | React 19 · TypeScript 5 · Vite 7 · Tailwind CSS 3 · Plotly.js · KaTeX |
 | Testing | pytest · Vitest · Testing Library · Playwright |
 | Quality | ruff · mypy (strict) · ESLint · static, math and authenticity audits |
 | Delivery | GitHub Actions · Render Blueprint · Vercel |
@@ -400,8 +400,8 @@ npm run lint && npm run typecheck && npm test && npm run build
 npx playwright test                                      # needs the API and dashboard running
 ```
 
-120 backend tests pass, with 96% line coverage of `numerics/`; the ones that read the raw NIH
-bulletins are skipped where those files are absent. The dashboard has 18 unit and component tests and
+122 backend tests pass, with 96% line coverage of `numerics/`; the ones that read the raw NIH
+bulletins are skipped where those files are absent. The dashboard has 20 unit and component tests and
 5 end-to-end tests that compare the pages with the running API. The
 [verification matrix](docs/development/verification-matrix.md) links each requirement to its tests.
 
@@ -425,18 +425,28 @@ timely confirmed case reports, validation on more seasons and review by public-h
   <tr>
     <td align="center">
       <a href="https://github.com/SufiyanAasim">
+        <img src="https://github.com/SufiyanAasim.png" width="72" alt="SufiyanAasim"/><br/>
         <sub><b>M Sufiyan Aasim</b></sub>
       </a><br/>
+      <a href="https://github.com/SufiyanAasim"><sub>@SufiyanAasim</sub></a><br/>
       <sub>Main Author · MLOps Engineer</sub><br/>
       <sub><code>sufiyanaasim@outlook.com</code></sub>
     </td>
     <td align="center">
-      <sub><b>Muhammad Umer Qureshi</b></sub><br/>
+      <a href="https://github.com/UmerCodes19">
+        <img src="https://github.com/UmerCodes19.png" width="72" alt="UmerCodes19"/><br/>
+        <sub><b>Muhammad Umer Qureshi</b></sub>
+      </a><br/>
+      <a href="https://github.com/UmerCodes19"><sub>@UmerCodes19</sub></a><br/>
       <sub>Developer · Numerics, API &amp; DB</sub><br/>
       <sub><code>umerqureshi.dev@gmail.com</code></sub>
     </td>
     <td align="center">
-      <sub><b>Muhammad Umer</b></sub><br/>
+      <a href="https://github.com/MuhammadUmerrrrr">
+        <img src="https://github.com/MuhammadUmerrrrr.png" width="72" alt="MuhammadUmerrrrr"/><br/>
+        <sub><b>Muhammad Umer</b></sub>
+      </a><br/>
+      <a href="https://github.com/MuhammadUmerrrrr"><sub>@MuhammadUmerrrrr</sub></a><br/>
       <sub>Developer · Frontend &amp; Docs</sub><br/>
       <sub><code>muhammadumer99998@gmail.com</code></sub>
     </td>
@@ -449,9 +459,9 @@ timely confirmed case reports, validation on more seasons and review by public-h
 | --- | --- | --- |
 | **Model, calibration & forecasting** | `model/` · `forecast/` · `data/` | M Sufiyan Aasim — [@SufiyanAasim](https://github.com/SufiyanAasim) (`sufiyanaasim@outlook.com`) |
 | **MLOps, audits, CI & deployment** | `.github/workflows/` · `scripts/audit_*.py` · `render.yaml` · `frontend/vercel.json` | M Sufiyan Aasim — [@SufiyanAasim](https://github.com/SufiyanAasim) (`sufiyanaasim@outlook.com`) |
-| **Numerical methods engine** | `src/dengue_ews/numerics/` | Muhammad Umer Qureshi (`umerqureshi.dev@gmail.com`) |
-| **REST API & database layer** | `src/dengue_ews/api/` · `src/dengue_ews/db/` | Muhammad Umer Qureshi (`umerqureshi.dev@gmail.com`) |
-| **React dashboard & documentation** | `frontend/` · `docs/` | Muhammad Umer (`muhammadumer99998@gmail.com`) |
+| **Numerical methods engine** | `src/dengue_ews/numerics/` | Muhammad Umer Qureshi — [@UmerCodes19](https://github.com/UmerCodes19) (`umerqureshi.dev@gmail.com`) |
+| **REST API & database layer** | `src/dengue_ews/api/` · `src/dengue_ews/db/` | Muhammad Umer Qureshi — [@UmerCodes19](https://github.com/UmerCodes19) (`umerqureshi.dev@gmail.com`) |
+| **React dashboard & documentation** | `frontend/` · `docs/` | Muhammad Umer — [@MuhammadUmerrrrr](https://github.com/MuhammadUmerrrrr) (`muhammadumer99998@gmail.com`) |
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md) to get involved.
 
