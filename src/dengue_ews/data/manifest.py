@@ -7,6 +7,7 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+from urllib.parse import parse_qsl, urlsplit, urlunsplit
 
 import requests
 
@@ -56,6 +57,14 @@ def upsert_manifest_entries(
     save_manifest(manifest, manifest_path)
 
 
+def strip_signature(url: str) -> str:
+    """Drop the query of a signed storage link: it holds temporary credentials of the publisher."""
+    parts = urlsplit(url)
+    names = {name.lower() for name, _ in parse_qsl(parts.query, keep_blank_values=True)}
+    signed = any(n.startswith("x-amz-") or n in {"awsaccesskeyid", "signature"} for n in names)
+    return urlunsplit(parts._replace(query="")) if signed else url
+
+
 def download_file(
     url: str,
     dest_path: Path,
@@ -83,7 +92,7 @@ def download_file(
         headers = {"User-Agent": "python-requests (research data download)"}
         resp = requests.get(url, headers=headers, timeout=timeout, stream=True)
         resp.raise_for_status()
-        final_url, status = resp.url, resp.status_code
+        final_url, status = strip_signature(resp.url), resp.status_code
         tmp_path = dest_path.with_suffix(dest_path.suffix + ".part")
         with tmp_path.open("wb") as fh:
             for chunk in resp.iter_content(chunk_size=1024 * 256):

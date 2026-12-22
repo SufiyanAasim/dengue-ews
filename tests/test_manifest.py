@@ -13,6 +13,7 @@ from dengue_ews.data.manifest import (
     REPO_ROOT,
     compute_sha256,
     load_manifest,
+    strip_signature,
 )
 
 IGNORED_RAW_FILES = frozenset({"MANIFEST.json", ".gitkeep"})
@@ -68,3 +69,14 @@ def test_study_config_d1_selection_present() -> None:
         "limitation_statement",
     ):
         assert key in cfg and cfg[key], f"Missing or empty study_config field: {key}"
+
+
+def test_signed_download_links_are_stored_without_credentials() -> None:
+    """Temporary credentials of a storage provider must not end up in the public manifest."""
+    plain = "https://bucket.s3.amazonaws.com/file.zip"
+    for query in ("AWSAccessKeyId=x&Signature=y", "X-Amz-Credential=x&X-Amz-Signature=y"):
+        assert strip_signature(f"{plain}?{query}") == plain
+    normal = "https://power.larc.nasa.gov/api?start=20100101&format=CSV"
+    assert strip_signature(normal) == normal
+    urls = [entry["url"].lower() for entry in load_manifest()["files"]]
+    assert not [u for u in urls if "accesskeyid" in u or "x-amz-" in u]
