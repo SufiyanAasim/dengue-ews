@@ -22,6 +22,7 @@ from dengue_ews.numerics.linear import gaussian_elimination
 
 FloatArray = NDArray[np.float64]
 Level = Literal["Normal", "Elevated", "High", "Critical"]
+Signal = Literal["none", "watch", "alert", "warning"]
 
 MAX_HORIZON = 12
 HISTORY = 8  # weeks before the origin that the features look back on
@@ -29,6 +30,7 @@ MIN_TRAIN_WEEKS = 52
 RIDGE = 0.1  # chosen on origins before the 2025-26 test season
 MAX_LOG_GROWTH = 3.0
 WARNING_WINDOW = 4  # weeks ahead that the risk level and the warnings cover
+ALERT_CHANCE = 0.5  # chosen in regional_candidates.py on weeks before the test season
 INTERVAL = 0.80
 MIN_ERRORS = 20  # past forecast errors needed before an interval is given
 WEEKS_PER_YEAR = 365.25 / 7
@@ -40,6 +42,8 @@ LEVEL_PERCENTILES: tuple[tuple[Level, float], ...] = (
     ("High", 90.0),
     ("Critical", 97.5),
 )
+# With very few cases a percentile can be 0 or 2; a level then needs at least this many a week.
+MIN_LIMITS: dict[str, float] = {"Elevated": 5.0, "High": 10.0, "Critical": 20.0}
 LEVELS: tuple[Level, ...] = ("Normal", "Elevated", "High", "Critical")
 
 
@@ -144,11 +148,27 @@ def error_range(errors: FloatArray, t: int, horizon: int) -> tuple[float, float]
     return float(lo), float(hi)
 
 
+def high_chance(path: FloatArray, errors: FloatArray, t: int, limit: float) -> float | None:
+    """Share of past errors that would lift one of the next four weeks to ``limit``.
+
+    Each past forecast gives its four errors together, so that errors which last for several
+    weeks are not counted as independent. Only forecasts whose four weeks had passed are used.
+    """
+    known = errors[: max(0, t + 1 - WARNING_WINDOW), :WARNING_WINDOW]
+    known = known[np.all(np.isfinite(known), axis=1)]
+    if len(known) < MIN_ERRORS:
+        return None
+    top = np.expm1(np.maximum(0.0, path[:WARNING_WINDOW] + known)).max(axis=1)
+    return float(np.mean((top >= limit) & (top > 0)))
+
+
 def level_limits(cases: FloatArray, t: int) -> dict[str, float]:
     """Lower limits of the Elevated, High and Critical levels from data up to index ``t``."""
     past = cases[: t + 1]
     past = past[np.isfinite(past)]
-    return {name: float(np.percentile(past, p)) for name, p in LEVEL_PERCENTILES}
+    return {
+        name: max(MIN_LIMITS[name], float(np.percentile(past, p))) for name, p in LEVEL_PERCENTILES
+    }
 
 
 def level_of(value: float, limits: dict[str, float]) -> Level:
@@ -175,7 +195,8 @@ class Outlook:
     expected_level: Level
     possible_level: Level
     trend: Literal["increasing", "decreasing", "stable"]
-    warning: Literal["none", "watch", "warning"]
+    warning: Signal
+    high_chance: float | None
     first_week_high: date | None
     peak_week: date | None
 
@@ -201,9 +222,12 @@ def make_outlook(cases: FloatArray, start: date, t: int, errors: FloatArray) -> 
     trend: Literal["increasing", "decreasing", "stable"] = (
         "increasing" if ratio >= 1.2 else "decreasing" if ratio <= 1 / 1.2 else "stable"
     )
-    warning: Literal["none", "watch", "warning"] = "none"
+    chance = high_chance(path, errors, t, limits["High"])
+    warning: Signal = "none"
     if LEVELS.index(expected) >= 2:
         warning = "warning"
+    elif chance is not None and chance >= ALERT_CHANCE:
+        warning = "alert"
     elif LEVELS.index(possible) >= 2:
         warning = "watch"
     high = [w for w, v in zip(weeks, predicted, strict=True) if v >= limits["High"] and v > 0]
@@ -223,9 +247,30 @@ def make_outlook(cases: FloatArray, start: date, t: int, errors: FloatArray) -> 
         possible_level=possible,
         trend=trend,
         warning=warning,
+        high_chance=chance,
         first_week_high=high[0] if high else None,
         peak_week=peak,
     )
+
+
+def last_season(cases: FloatArray, t: int) -> tuple[int, FloatArray] | None:
+    """Counts of the next twelve calendar weeks in the newest year that reported them all.
+
+    Returns the number of weeks back (a multiple of 52) and the counts. This is what was
+    reported then, not a forecast.
+    """
+    for lag in range(52, t + 1, 52):
+        seen = cases[t + 1 - lag : t + 1 - lag + MAX_HORIZON]
+        if len(seen) == MAX_HORIZON and bool(np.all(np.isfinite(seen))):
+            return lag, seen
+    return None
+
+
+def carry_over_factor(cases: FloatArray, lag: int) -> float | None:
+    """Typical factor between a week's count and the count ``lag`` weeks earlier (median)."""
+    size = np.abs(np.log1p(cases[lag:]) - np.log1p(cases[:-lag]))
+    size = size[np.isfinite(size)]
+    return float(np.exp(np.median(size))) if len(size) >= 26 else None
 
 
 def summarise(actual: FloatArray, predicted: FloatArray) -> dict[str, Any]:

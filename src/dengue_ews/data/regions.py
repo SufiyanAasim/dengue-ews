@@ -8,6 +8,12 @@ national report states them as percentages; they are used only for cases per 100
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Literal
+
+# model: tested forecast. trial: complete series with very few cases, so the same model is run
+# but was no better than expecting no cases. reference: too many missing reports for a forecast;
+# the last reported season is shown instead.
+Basis = Literal["model", "trial", "reference"]
 
 
 @dataclass(frozen=True)
@@ -29,7 +35,12 @@ class RegionSpec:
     province: str
     population: int
     weather: tuple[str, ...]
-    forecast: bool  # has an unbroken weekly series with enough cases to forecast
+    basis: Basis
+
+    @property
+    def forecast(self) -> bool:
+        """Whether the model can be run for this region."""
+        return self.basis != "reference"
 
 
 WEATHER_POINTS: dict[str, WeatherPoint] = {
@@ -49,14 +60,14 @@ NATIONAL_POPULATION = 241_499_431
 REGIONS: dict[str, RegionSpec] = {
     r.code: r
     for r in (
-        RegionSpec("sindh", "Sindh", "Sindh", 55_696_147, ("karachi", "hyderabad"), True),
+        RegionSpec("sindh", "Sindh", "Sindh", 55_696_147, ("karachi", "hyderabad"), "model"),
         RegionSpec(
             "kp",
             "Khyber Pakhtunkhwa",
             "Khyber Pakhtunkhwa",
             round(0.1692 * NATIONAL_POPULATION),
             ("peshawar",),
-            True,
+            "model",
         ),
         RegionSpec(
             "balochistan",
@@ -64,7 +75,7 @@ REGIONS: dict[str, RegionSpec] = {
             "Balochistan",
             round(0.0617 * NATIONAL_POPULATION),
             ("turbat",),
-            True,
+            "model",
         ),
         RegionSpec(
             "punjab",
@@ -72,7 +83,7 @@ REGIONS: dict[str, RegionSpec] = {
             "Punjab",
             round(0.5287 * NATIONAL_POPULATION),
             ("lahore",),
-            False,
+            "reference",
         ),
         RegionSpec(
             "islamabad",
@@ -80,7 +91,7 @@ REGIONS: dict[str, RegionSpec] = {
             "Islamabad",
             round(0.0098 * NATIONAL_POPULATION),
             ("islamabad",),
-            False,
+            "trial",
         ),
     )
 }

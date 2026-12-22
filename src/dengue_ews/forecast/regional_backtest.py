@@ -19,6 +19,7 @@ import pandas as pd
 from dengue_ews.data.regional import OUT_DIR, SERIES_START
 from dengue_ews.data.regions import REGIONS
 from dengue_ews.forecast import regional as rf
+from dengue_ews.forecast import regional_candidates as rc
 from dengue_ews.forecast.regional import FloatArray
 
 EVALUATION_PATH = OUT_DIR / "evaluation.json"
@@ -30,6 +31,14 @@ MODEL_LABELS = {
     "with_weather": "Same regression with past weather",
     "seasonal_naive": "Same week last year",
     "persistence": "No change (last value)",
+}
+
+
+# Each signal together with the stronger ones
+SIGNALS = {
+    "warning": ("warning",),
+    "alert_or_warning": ("alert", "warning"),
+    "any_signal": ("watch", "alert", "warning"),
 }
 
 
@@ -152,7 +161,8 @@ def evaluate_warnings(
     """Check each past warning against what was reported in the four weeks after it."""
     n = len(cases)
     history: list[dict[str, Any]] = []
-    forecast_alert, watch_alert, simple_alert, event, onset_case = [], [], [], [], []
+    given: dict[str, list[bool]] = {k: [] for k in SIGNALS}
+    simple_alert, event, onset_case = [], [], []
     for t in range(rf.MIN_TRAIN_WEEKS + rf.MIN_ERRORS, n):
         try:
             o = rf.make_outlook(cases, start, t, errors)
@@ -165,6 +175,7 @@ def evaluate_warnings(
             {
                 "week_start": o.origin.isoformat(),
                 "warning": o.warning,
+                "high_chance": None if o.high_chance is None else round(o.high_chance, 3),
                 "current_level": o.current_level,
                 "expected_level": o.expected_level,
                 "high_limit": round(o.limits["High"], 1),
@@ -174,8 +185,8 @@ def evaluate_warnings(
         )
         if happened is None:
             continue
-        forecast_alert.append(o.warning == "warning")
-        watch_alert.append(o.warning != "none")
+        for key, states in SIGNALS.items():
+            given[key].append(o.warning in states)
         simple_alert.append(o.current >= o.limits["High"])
         event.append(happened)
         onset_case.append(o.current < o.limits["High"])
@@ -188,26 +199,22 @@ def evaluate_warnings(
     for s in range(rf.MIN_TRAIN_WEEKS + rf.MIN_ERRORS + rf.WARNING_WINDOW, n):
         if not high[s] or any(high[s - rf.WARNING_WINDOW : s]):
             continue
-        lead = 0
+        lead = dict.fromkeys(SIGNALS, 0)
         for back in range(1, rf.WARNING_WINDOW + 1):
             row = by_week.get((start + timedelta(weeks=s - back)).isoformat())
-            if row is not None and row["warning"] != "none":
-                lead = back
+            for key, states in SIGNALS.items():
+                if row is not None and row["warning"] in states:
+                    lead[key] = back
         leads.append({"week_start": (start + timedelta(weeks=s)).isoformat(), "lead_weeks": lead})
     return (
         {
             "event": "At least one of the next four weeks at or above the High limit",
             "weeks_checked": len(event),
-            "warning": _confusion(forecast_alert, event),
-            "warning_or_watch": _confusion(watch_alert, event),
+            **{key: _confusion(on, event) for key, on in given.items()},
             "current_level_only": _confusion(simple_alert, event),
             "from_quiet_weeks": {
-                "warning": _confusion(
-                    [forecast_alert[i] for i in onset], [event[i] for i in onset]
-                ),
-                "warning_or_watch": _confusion(
-                    [watch_alert[i] for i in onset], [event[i] for i in onset]
-                ),
+                key: _confusion([on[i] for i in onset], [event[i] for i in onset])
+                for key, on in given.items()
             },
             "outbreak_starts": leads,
         },
@@ -221,15 +228,20 @@ def evaluate_region(region: str, directory: Path = OUT_DIR) -> dict[str, Any]:
     n = len(cases)
     split = (TEST_START - start).days // 7
     paths = rolling_paths(cases, start)
+    benchmarks = _benchmarks(cases)
     models = {
         "seasonal_growth": paths,
         "with_weather": rolling_paths(
             cases, start, weather_anomalies(region, start, n, directory)
         ),
-        **_benchmarks(cases),
+        **benchmarks,
     }
     errors = rf.log_errors(cases, paths)
     warnings, history = evaluate_warnings(cases, start, errors)
+
+    changed = rc.candidate_paths(cases, paths, benchmarks["seasonal_naive"])
+    tried = {**changed, "persistence": benchmarks["persistence"]}
+    first = (date.fromisoformat(history[0]["week_start"]) - start).days // 7
 
     # Weeks at or above the High limit known at the origin, all horizons together
     everything = range(rf.MIN_TRAIN_WEEKS, n)
@@ -246,12 +258,54 @@ def evaluate_region(region: str, directory: Path = OUT_DIR) -> dict[str, Any]:
         "test": compare_models(cases, models, range(split, n), n),
         "all": compare_models(cases, models, everything, n),
         "outbreak_weeks": outbreak,
+        "always_zero_mae": {
+            g: float(np.mean(_pairs(cases, paths, everything, h, n)[0]))
+            for g, h in HORIZON_GROUPS.items()
+        },
         "coverage": interval_coverage(cases, paths, errors, everything),
         "warnings": warnings,
         "warning_history": history,
+        "candidates": {
+            "validation": compare_models(cases, tried, range(rf.MIN_TRAIN_WEEKS, split), split),
+            "test": compare_models(cases, tried, range(split, n), n),
+            "signals": rc.signal_rows(cases, history, split, first),
+            "blind": rc.blind_scores(cases, tried, (rc.LOCKED_FROM - start).days // 7),
+        },
         "paths": [
             None if np.isnan(row[0]) else [round(float(v), 4) for v in row] for row in paths
         ],
+    }
+
+
+def _candidate_summary(found: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """Pool what the regions found about the tested changes and apply the selection rules."""
+    parts = {code: r.pop("candidates") for code, r in found.items()}
+    parts = {code: p for code, p in parts.items() if REGIONS[code].basis == "model"}
+    scores: dict[str, Any] = {}
+    for name in rc.LABELS:
+        scores[name] = {}
+        for period in ("validation", "test"):
+            by = {
+                key: {
+                    code: float(np.mean([p[period][g][name][key] for g in HORIZON_GROUPS]))
+                    for code, p in parts.items()
+                }
+                for key in ("log_skill", "mae_skill")
+            }
+            scores[name][period] = {
+                "log_skill": float(np.mean(list(by["log_skill"].values()))),
+                "mae_skill": float(np.mean(list(by["mae_skill"].values()))),
+                "by_region": by["log_skill"],
+            }
+    alerts = rc.alert_table([row for p in parts.values() for row in p["signals"]])
+    return {
+        "labels": rc.LABELS,
+        "scores": scores,
+        "chosen_model": rc.choose_model(scores),
+        "alert": alerts,
+        "chosen_alert": rc.choose_alert(alerts),
+        "locked_from": rc.LOCKED_FROM.isoformat(),
+        "blind": {code: p["blind"] for code, p in parts.items()},
     }
 
 
@@ -262,11 +316,12 @@ def evaluate(directory: Path = OUT_DIR) -> dict[str, Any]:
     with ProcessPoolExecutor(max_workers=len(codes)) as pool:
         found = list(pool.map(evaluate_region, codes, [directory] * len(codes)))
     regions = dict(zip(codes, found, strict=True))
+    tested = _candidate_summary(regions)
     mean_skill = {
         name: float(
             np.mean(
-                [r["validation"][g][name]["log_skill"] for r in regions.values()
-                 for g in HORIZON_GROUPS]
+                [r["validation"][g][name]["log_skill"] for code, r in regions.items()
+                 for g in HORIZON_GROUPS if REGIONS[code].basis == "model"]
             )
         )
         for name in MODEL_LABELS
@@ -280,6 +335,15 @@ def evaluate(directory: Path = OUT_DIR) -> dict[str, Any]:
         "models": MODEL_LABELS,
         "selected": "seasonal_growth",
         "validation_mean_log_skill": mean_skill,
+        "candidates": tested,
+        "carry_over": {
+            str(lag): {
+                code: rf.carry_over_factor(load_series(code, directory)[1], lag)
+                for code in codes
+                if REGIONS[code].basis == "model"
+            }
+            for lag in (52, 104, 156)
+        },
         "regions": regions,
     }
     (directory / "evaluation.json").write_text(
