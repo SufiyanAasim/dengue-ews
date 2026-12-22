@@ -112,7 +112,7 @@ def upgrade() -> None:
         sa.Column("code_version", sa.String(length=32), nullable=False),
         sa.Column(
             "params",
-            postgresql.JSONB(astext_type=sa.Text()),  # type: ignore[no-untyped-call]
+            postgresql.JSONB(astext_type=sa.Text()),
             nullable=False,
         ),
         sa.CheckConstraint("step_h > 0", name="ck_model_runs_step_h_pos"),
