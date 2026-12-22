@@ -13,6 +13,7 @@ from dengue_ews.data.nih_weekly import read_lab_sindh, read_province_row
 from dengue_ews.data.regional import OUT_DIR, SERIES_START, build_cases, week_start
 from dengue_ews.data.regions import REGIONS
 from dengue_ews.forecast import regional as rf
+from dengue_ews.forecast import regional_candidates as rc
 from dengue_ews.forecast.regional_backtest import evaluate_warnings, load_series
 from dengue_ews.numerics.linear import gaussian_elimination
 
@@ -119,6 +120,39 @@ def test_evaluation_belongs_to_the_tracked_series() -> None:
     assert max(scores, key=scores.get) == evaluation["selected"]
 
 
+def test_tested_changes_follow_the_rules_set_beforehand() -> None:
+    tried = json.loads((OUT_DIR / "evaluation.json").read_text(encoding="utf-8"))["candidates"]
+    assert rc.choose_model(tried["scores"]) == tried["chosen_model"] == "seasonal_growth"
+    assert rc.choose_alert(tried["alert"]) == tried["chosen_alert"] == rf.ALERT_CHANCE
+
+
+def test_candidates_use_only_errors_known_at_the_origin() -> None:
+    _, cases = load_series("kp")
+    rng = np.random.default_rng(1)
+    paths, naive = rng.uniform(0, 6, size=(2, len(cases), rf.MAX_HORIZON))
+    changed = cases.copy()
+    changed[121:] = 9999.0
+    a, b = (rc.candidate_paths(c, paths, naive) for c in (cases, changed))
+    for name in rc.LABELS:
+        np.testing.assert_array_equal(a[name][:121], b[name][:121], err_msg=name)
+
+
+def test_model_choice_needs_a_gain_in_two_provinces_and_no_larger_error() -> None:
+    def row(log: float, mae: float, by: tuple[float, ...]) -> dict:
+        regions = dict(zip("abc", by, strict=True))
+        return {"validation": {"log_skill": log, "mae_skill": mae, "by_region": regions}}
+
+    now = row(0.20, 0.10, (0.2, 0.2, 0.2))
+    good = row(0.22, 0.10, (0.3, 0.3, 0.06))
+    for other, expected in (
+        (good, "x"),
+        (row(0.205, 0.10, (0.3, 0.3, 0.0)), "seasonal_growth"),
+        (row(0.22, 0.10, (0.5, 0.1, 0.06)), "seasonal_growth"),
+        (row(0.22, 0.09, (0.3, 0.3, 0.06)), "seasonal_growth"),
+    ):
+        assert rc.choose_model({"seasonal_growth": now, "x": other}) == expected
+
+
 # --- forecast -------------------------------------------------------------------------------
 
 
@@ -195,6 +229,44 @@ def test_warning_and_watch_rules() -> None:
     assert rf.make_outlook(y, START, trough, none).warning == "none"
     rising = [t for t in range(110, 150) if rf.make_outlook(y, START, t, wide).warning == "watch"]
     assert rising, "a wide error range must be able to raise a watch"
+
+
+def test_chance_uses_whole_past_errors_and_only_known_ones() -> None:
+    path = np.log1p(np.full(rf.MAX_HORIZON, 50.0))
+    errors = np.zeros((60, rf.MAX_HORIZON))
+    errors[:28, 2] = 1.0  # half of the 56 forecasts whose four weeks had passed by week 59
+    assert rf.high_chance(path, errors, 59, 100.0) == pytest.approx(0.5)
+    errors[56:] = 9.0  # their four weeks had not passed
+    assert rf.high_chance(path, errors, 59, 100.0) == pytest.approx(0.5)
+    assert rf.high_chance(path, errors, 20, 100.0) is None
+
+
+def test_alert_stands_between_watch_and_warning() -> None:
+    y = _seasonal_series()
+    t = next(t for t in range(110, 150)
+             if rf.make_outlook(y, START, t, np.zeros((len(y), 12))).warning == "none")
+    limit = rf.level_limits(y, t)["High"]
+    gap = np.log1p(limit) - rf.forecast_path(y, START, t)[:4].max() + 0.05
+    for share, expected in ((0.2, "watch"), (0.6, "alert")):
+        errors = np.zeros((len(y), rf.MAX_HORIZON))
+        errors[: int(share * (t - 3)) + 1] = gap
+        assert rf.make_outlook(y, START, t, errors).warning == expected
+
+
+def test_last_season_needs_twelve_reported_weeks() -> None:
+    y = np.arange(200.0)
+    y[150:] = np.nan
+    lag, seen = rf.last_season(y, 199)
+    assert lag == 104 and seen[0] == 96.0
+    y[100] = np.nan
+    assert rf.last_season(y, 199)[0] == 156
+    assert rf.last_season(np.full(200, np.nan), 199) is None
+
+
+def test_small_counts_need_a_minimum_for_a_level() -> None:
+    few = np.zeros(100)
+    few[::20] = 3.0
+    assert rf.level_limits(few, 99) == {"Elevated": 5.0, "High": 10.0, "Critical": 20.0}
 
 
 def test_warning_record_counts_add_up() -> None:
