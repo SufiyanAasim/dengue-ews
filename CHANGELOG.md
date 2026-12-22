@@ -7,15 +7,26 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- When the API refused a request (too many requests), stopped one that took too long, or failed,
+  the browser hid the answer and the dashboard showed a general network error after retrying for up
+  to 90 seconds. These answers now carry the CORS header, and the dashboard shows the reason at once.
+
 ### Security
 
 - pytest updated from 8.3.4 to 9.2.0, which fixes its handling of temporary folders
   (GHSA-6w46-j5rx-g56g). It is a test tool and not part of the running app.
+- The raw-data manifest no longer keeps the signed part of download links, which held temporary
+  access keys of the publishers' file storage. The download scripts now drop it as well.
 
 ### Changed
 
 - Dependabot proposes React packages together and leaves new major versions of the build tools to a
   manual upgrade, because the bundled update could not be installed.
+- Updated: React 19, Plotly 4, SQLAlchemy 2.1, psycopg 3.3, ruff 0.17, mypy 2.5, Playwright 1.66 and
+  the GitHub Actions used by the pipelines.
+- The README shows the GitHub profiles of all three authors.
 
 ## [4.0.0] - 2026-12-22
 

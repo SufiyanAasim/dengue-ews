@@ -39,8 +39,8 @@ The proposal defines 12 core functionalities across four groups (`A` Data, `B` S
 | **M6** | Peak detector (Qureshi) | Bisection method | Brackets sign change of `d(incidence)/dt` (and `dI/dt`) and halves interval to tolerance. Output: fractional peak week, peak cases, and iteration trace. | `dengue_ews.forecast.peak`, `dengue_ews.numerics.roots` |
 | **M7** | Burden estimator (Umer) | Numerical integration (Trapezoidal, Simpson's 1/3 + 3/8) | Integrates forecast incidence to compute total new cases and weeks above capacity; cross-checked against cumulative incidence ODE state. Output: burden per scenario. | `dengue_ews.forecast.burden`, `dengue_ews.numerics.integrate` |
 | **M8** | Forecast evaluation & early warning (Umer) | Error analysis (MAE, RMSE, relative error) & empirical quantiles | Runs strictly causal back-tests at 1–12 week horizons, computes empirical residual error bands, benchmarks baselines, and evaluates heuristic risk rules. Output: accuracy report and risk level (`Low`–`Critical`). | `dengue_ews.forecast.backtest`, `dengue_ews.forecast.risk` |
-| **M9** | Backend API & database (Qureshi) | Integration of `M1`–`M8` | FastAPI endpoints serving stored offline calibration/back-test runs and light live computations, backed by PostgreSQL + SQLAlchemy 2.0 + Alembic. | `dengue_ews.api`, `dengue_ews.db` |
-| **M10** | Dashboard (Umer) | Visualization of all results | React 18 + TypeScript + Tailwind + Plotly.js UI displaying forecasts, error bands, peaks, risk status, scenario sliders, and animated numerical method traces. | `frontend/` |
+| **M9** | Backend API & database (Qureshi) | Integration of `M1`–`M8` | FastAPI endpoints serving stored offline calibration/back-test runs and light live computations, backed by PostgreSQL + SQLAlchemy 2.1 + Alembic. | `dengue_ews.api`, `dengue_ews.db` |
+| **M10** | Dashboard (Umer) | Visualization of all results | React 19 + TypeScript + Tailwind + Plotly.js UI displaying forecasts, error bands, peaks, risk status, scenario sliders, and animated numerical method traces. | `frontend/` |
 
 ---
 
@@ -61,6 +61,7 @@ Every algorithm is implemented in `dengue_ews.numerics`:
 | **Euler's Method** | Baseline ODE solver for `SIR`/`SI` system (`M2`, `M3`) |
 | **Runge–Kutta 4 (RK4)** | Primary ODE solver (`M2`, `M3`) and `h = 1/256` reference solution |
 | **Golden Section Search** | Calibrating `log(beta0)` (`M4`, `D3`) and locating `R0^2(T)` thermal optimum (`M5`, `D7`) |
+| **Gaussian elimination with partial pivoting** | Provincial ridge regression (added in v4.0.0) |
 
 ---
 
@@ -72,8 +73,8 @@ Every algorithm is implemented in `dengue_ews.numerics`:
 | **Core Numerical & Data** | `numpy`, `pandas` | Pinned in `pyproject.toml`. Only array storage and elementwise math permitted in `numerics/`, `model/`, `forecast/`. |
 | **Verification (Dev/Test Only)** | `scipy` | Listed strictly in `[project.optional-dependencies].dev`; forbidden in production numerical modules. |
 | **Backend API** | FastAPI, Pydantic v2, Uvicorn | REST API with OpenAPI docs (`M9`). |
-| **Database** | PostgreSQL 16, SQLAlchemy 2.0, Alembic | Relational storage for data, runs, traces, and forecasts (`M9`, `D14`). |
-| **Frontend** | React 18 + TypeScript (Vite), Tailwind CSS, Plotly.js | Interactive dashboard (`M10`). |
+| **Database** | PostgreSQL 16, SQLAlchemy 2.1, Alembic | Relational storage for data, runs, traces, and forecasts (`M9`, `D14`). |
+| **Frontend** | React 19 + TypeScript (Vite), Tailwind CSS, Plotly.js | Interactive dashboard (`M10`). |
 | **Data Sources** | OpenDengue, WHO, NASA POWER API | Real historical epidemiological & meteorological data with provenance manifests. |
 | **Quality & CI** | `pytest`, `ruff`, `mypy`, GitHub Actions | Automated lint, type check, AST import guard, and unit tests on every commit. |
 
