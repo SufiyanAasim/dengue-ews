@@ -44,7 +44,7 @@ dev = [
     "matplotlib==3.11.2",
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
-    "httpx==0.28.1",
+    "httpx==0.29.0",
     "ruff==0.17.8",
     "mypy==2.5.0",
 ]
